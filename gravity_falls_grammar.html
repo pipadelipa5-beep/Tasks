@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravity Falls: Mystery Shack Grammar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+  :root {
+    --pine-dark: #14261c;
+    --pine-mid: #1f3d2c;
+    --parchment: #f4ebd9;
+    --parchment-dark: #e6d7b9;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --red-cap: #dc2626;
+    --blue-cap: #2563eb;
+    --ink: #292524;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--pine-dark);
+    background-image: radial-gradient(circle at 20% 20%, #234733 0%, #14261c 70%);
+    margin: 0;
+    padding: 20px 14px;
+    display: flex;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  .journal-page {
+    background-color: var(--parchment);
+    max-width: 760px;
+    width: 100%;
+    border-radius: 18px;
+    border: 5px solid #78350f;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 0 40px rgba(180, 140, 80, 0.25);
+    padding: 26px;
+    position: relative;
+  }
+
+  /* Уголки дневника */
+  .journal-page::before {
+    content: "JOURNAL #3";
+    position: absolute;
+    top: -16px;
+    right: 24px;
+    background: #b45309;
+    color: #fef3c7;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 8px;
+    border: 2px solid #451a03;
+    letter-spacing: 1px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed #a88b63;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .title-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dipper-hat {
+    width: 58px;
+    height: 58px;
+    background: #ffffff;
+    border: 3px solid #1e3a8a;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dipper-hat::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 16px;
+    background: #2563eb;
+  }
+
+  .pine-symbol {
+    font-size: 28px;
+    margin-bottom: 10px;
+    z-index: 1;
+  }
+
+  .title-block h1 {
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    font-size: 24px;
+    color: #451a03;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  .student-fields {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    font-size: 14px;
+    font-weight: 800;
+    color: #57534e;
+  }
+
+  .field input {
+    border: none;
+    border-bottom: 2px solid #92400e;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1c1917;
+    width: 120px;
+    padding: 2px 6px;
+    outline: none;
+  }
+
+  /* Шпаргалка Форда */
+  details.ford-notes {
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.1);
+  }
+
+  details.ford-notes summary {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    color: #92400e;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #fcd34d;
+  }
+
+  .note-card {
+    background: #fef3c7;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-left: 4px solid #b45309;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .note-card strong {
+    display: block;
+    color: #78350f;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .code-tag {
+    background: #ffffff;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+    color: #b91c1c;
+    border: 1px solid #fde68a;
+  }
+
+  /* Заголовки секций */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0 14px;
+  }
+
+  .sec-num {
+    background: #b91c1c;
+    color: #fef2f2;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #7f1d1d;
+    flex-shrink: 0;
+  }
+
+  .section-head h2 {
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    font-size: 20px;
+    color: #1c1917;
+  }
+
+  /* Задание 1: Дневник Диппера (связный текст) */
+  .story-box {
+    background: #fcf8f0;
+    border: 2px solid #b49a73;
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 17px;
+    line-height: 2.2;
+    box-shadow: inset 0 0 15px rgba(180, 154, 115, 0.15);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #15803d;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  }
+
+  .q-idx {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .opt {
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #14532d;
+    transition: 0.15s;
+    user-select: none;
+  }
+
+  .opt:hover {
+    background: #f0fdf4;
+  }
+
+  .opt.selected {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  .sep {
+    color: #86efac;
+    font-weight: 800;
+    margin: 0 2px;
+  }
+
+  .clue-inline {
+    display: inline-block;
+    font-size: 13px;
+    color: #78350f;
+    background: #fef3c7;
+    padding: 0 7px;
+    border-radius: 6px;
+    line-height: 1.5;
+    font-weight: 700;
+    margin-left: 3px;
+  }
+
+  /* Задание 2: Карточки (+, -, ?) */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-card {
+    background: #fcf8f0;
+    border: 2px solid #cbb692;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .char-icon {
+    font-size: 32px;
+    background: #e6d7b9;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #a88b63;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    flex-grow: 1;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .sign-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  .sign-plus { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .sign-minus { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .sign-quest { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+  .hint-text {
+    font-size: 13.5px;
+    color: #78350f;
+    font-weight: 700;
+  }
+
+  .sentence-prompt {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #1c1917;
+    margin-bottom: 10px;
+  }
+
+  .choices-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #ffffff;
+    border: 2px solid #a8a29e;
+    border-radius: 9px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #292524;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .choice-btn:hover {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+
+  .choice-btn.selected {
+    background: #1e3a8a;
+    border-color: #1e3a8a;
+    color: #ffffff;
+  }
+
+  .explain-box {
+    display: none;
+    margin-top: 8px;
+    font-size: 13.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* Проверка */
+  .correct {
+    background-color: #16a34a !important;
+    border-color: #14532d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background-color: #dc2626 !important;
+    border-color: #7f1d1d !important;
+    color: #ffffff !important;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: #b91c1c;
+    color: #ffffff;
+    border: 3px solid #7f1d1d;
+    padding: 13px 28px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(185, 28, 28, 0.35);
+    transition: transform 0.1s;
+  }
+
+  .btn-main:active { transform: scale(0.97); }
+
+  .btn-reset {
+    background: #e7e5e4;
+    color: #44403c;
+    border: 2px solid #a8a29e;
+    box-shadow: none;
+  }
+
+  #final-score {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    border: 2px solid;
+  }
+</style>
+</head>
+<body>
+
+<div class="journal-page">
+  <div class="header">
+    <div class="title-block">
+      <div class="dipper-hat">
+        <span class="pine-symbol">🌲</span>
+      </div>
+      <div>
+        <h1>Mystery Shack Grammar</h1>
+        <p>Present Simple • Present Continuous • There is / There are</p>
+      </div>
+    </div>
+    <div class="student-fields">
+      <div class="field">Agent: <input type="text" placeholder="Your name"></div>
+      <div class="field">Date: <input type="text" placeholder="DD/MM/2026"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка Форда -->
+  <details class="ford-notes" open>
+    <summary>🔍 Секретная шпаргалка из Дневника №3 (нажми, чтобы свернуть/открыть)</summary>
+    <div class="notes-grid">
+      <div class="note-card">
+        <strong>1. Present Simple (Обычно, всегда)</strong>
+        Маркеры: <em>always, usually, often, every day</em>.<br>
+        <b>(+)</b> I/You/We/They + <span class="code-tag">V1</span> | He/She/It + <span class="code-tag">V-s</span><br>
+        <b>(-)</b> <span class="code-tag">don't / doesn't</span> + V1<br>
+        <b>(?)</b> <span class="code-tag">Do / Does</span> + подлежащее + V1?
+      </div>
+      <div class="note-card">
+        <strong>2. Present Continuous (Прямо сейчас)</strong>
+        Маркеры: <em>now, right now, Look!, Listen!</em>.<br>
+        <b>(+)</b> <span class="code-tag">am / is / are</span> + <span class="code-tag">V-ing</span><br>
+        <b>(-)</b> <span class="code-tag">am not / isn't / aren't</span> + V-ing<br>
+        <b>(?)</b> <span class="code-tag">Am / Is / Are</span> + подлежащее + V-ing?
+      </div>
+      <div class="note-card">
+        <strong>3. There is / There are (Где-то что-то есть)</strong>
+        <b>Ед. число (1 предмет):</b> <span class="code-tag">There is</span> / <span class="code-tag">Is there...?</span><br>
+        <b>Мн. число (много):</b> <span class="code-tag">There are</span> / <span class="code-tag">Are there...?</span><br>
+        <em>Важно:</em> смотрим на первое слово после пропуска!
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="section-head">
+    <div class="sec-num">1</div>
+    <h2>Dipper's Secret Note (Выбери правильный вариант в тексте)</h2>
+  </div>
+
+  <div class="story-box">
+    Welcome to Gravity Falls! My name is Dipper, and this is the Mystery Shack. 
+    <span class="pill" data-q="1" data-ans="There are">
+      <span class="q-idx">1</span>
+      <span class="opt" onclick="pickPill(this)">There is</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">There are</span>
+    </span>
+    <span class="clue-inline">💡 много странных вещей (things)</span>
+    many strange things here! Every summer, my sister Mabel and I 
+    <span class="pill" data-q="2" data-ans="work">
+      <span class="q-idx">2</span>
+      <span class="opt" onclick="pickPill(this)">work</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">are working</span>
+    </span>
+    <span class="clue-inline">💡 маркер: Every summer (обычно)</span>
+    for Grunkle Stan. Stan usually 
+    <span class="pill" data-q="3" data-ans="tells">
+      <span class="q-idx">3</span>
+      <span class="opt" onclick="pickPill(this)">tell</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">tells</span>
+    </span>
+    <span class="clue-inline">💡 Stan = he + usually</span>
+    fake stories to tourists, and he 
+    <span class="pill" data-q="4" data-ans="doesn't believe">
+      <span class="q-idx">4</span>
+      <span class="opt" onclick="pickPill(this)">don't believe</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">doesn't believe</span>
+    </span>
+    <span class="clue-inline">💡 отрицание для he</span>
+    in real monsters. But look out the window right now! Mabel 
+    <span class="pill" data-q="5" data-ans="is chasing">
+      <span class="q-idx">5</span>
+      <span class="opt" onclick="pickPill(this)">chases</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">is chasing</span>
+    </span>
+    <span class="clue-inline">💡 маркер: right now!</span>
+    a gnome in the garden, and 
+    <span class="pill" data-q="6" data-ans="there is">
+      <span class="q-idx">6</span>
+      <span class="opt" onclick="pickPill(this)">there is</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">there are</span>
+    </span>
+    <span class="clue-inline">💡 один свитер (a grappling hook)</span>
+    a grappling hook in her hand!
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="section-head">
+    <div class="sec-num">2</div>
+    <h2>Mystery Shack Cases: (+), (-), (?) &amp; There is/are</h2>
+  </div>
+
+  <div class="cards-list">
+    <!-- Вопрос 7 -->
+    <div class="task-card" data-q="7" data-ans="Does Bill Cipher live" data-exp="Это вопрос (?) о постоянном факте (Present Simple). Bill = he, поэтому используем вспомогательный глагол Does + чистый глагол live без -s.">
+      <div class="char-icon">⚠️</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-quest">❓ Вопрос (Present Simple)</span>
+          <span class="hint-text">Подсказка: Спрашиваем вообще (постоянный факт), Bill = he</span>
+        </div>
+        <div class="sentence-prompt">7. ________ in the Mindscape?</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">Do Bill Cipher lives</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Does Bill Cipher live</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Is Bill Cipher living</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- Вопрос 8 -->
+    <div class="task-card" data-q="8" data-ans="aren't sleeping" data-exp="Слово now (сейчас) указывает на Present Continuous. Отрицание (-) для множественного числа (Dipper and Mabel = they) строится через aren't + V-ing.">
+      <div class="char-icon">🔦</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-minus">➖ Отрицание (Present Continuous)</span>
+          <span class="hint-text">Подсказка: Действие происходит прямо сейчас (now), их двое (they)</span>
+        </div>
+        <div class="sentence-prompt">8. It's midnight, but Dipper and Mabel ________ now. They are reading the journal!</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">don't sleep</button>
+          <button class="choice-btn" onclick="pickBtn(this)">isn't sleeping</button>
+          <button class="choice-btn" onclick="pickBtn(this)">aren't sleeping</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- Вопрос 9 -->
+    <div class="task-card" data-q="9" data-ans="Are there" data-exp="В вопросе смотрим на существительное: zombies (зомби — множественное число), поэтому ставим Are there.">
+      <div class="char-icon">🧟</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-quest">❓ Вопрос (There is / There are)</span>
+          <span class="hint-text">Подсказка: Слово «zombies» стоит во множественном числе</span>
+        </div>
+        <div class="sentence-prompt">9. ________ any zombies in the forest tonight?</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">Is there</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Are there</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Do there</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- Вопрос 10 -->
+    <div class="task-card" data-q="10" data-ans="Is Soos fixing" data-exp="Слово Listen! (Послушай!) — маркер момента речи (Present Continuous). Soos = he, вопрос начинаем с Is.">
+      <div class="char-icon">🛠️</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-quest">❓ Вопрос (Present Continuous)</span>
+          <span class="hint-text">Подсказка: Маркер «Listen!» (прямо сейчас), Soos = he</span>
+        </div>
+        <div class="sentence-prompt">10. Listen! What is that noise? ________ the golf cart again?</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">Does Soos fix</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Is Soos fixing</button>
+          <button class="choice-btn" onclick="pickBtn(this)">Are Soos fixing</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- Вопрос 11 -->
+    <div class="task-card" data-q="11" data-ans="doesn't like" data-exp="Маркер never/usually и выражение вкусов/привычек — это Present Simple. Для Wendy (she) отрицание строится через doesn't + V1.">
+      <div class="char-icon">🪓</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-minus">➖ Отрицание (Present Simple)</span>
+          <span class="hint-text">Подсказка: Постоянное отношение (вообще не любит), Wendy = she</span>
+        </div>
+        <div class="sentence-prompt">11. Wendy ________ boring rules, so she often hangs out on the roof.</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">isn't liking</button>
+          <button class="choice-btn" onclick="pickBtn(this)">don't like</button>
+          <button class="choice-btn" onclick="pickBtn(this)">doesn't like</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- Вопрос 12 -->
+    <div class="task-card" data-q="12" data-ans="There isn't" data-exp="После пропуска идёт «a secret room» в единственном числе (артикль a), поэтому выбираем отрицание для единственного числа — There isn't.">
+      <div class="char-icon">🎰</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="sign-badge sign-minus">➖ Отрицание (There is / There are)</span>
+          <span class="hint-text">Подсказка: Слово «a secret room» в единственном числе</span>
+        </div>
+        <div class="sentence-prompt">12. Grunkle Stan says: "________ a secret room behind the vending machine!" (He is lying!)</div>
+        <div class="choices-row">
+          <button class="choice-btn" onclick="pickBtn(this)">There aren't</button>
+          <button class="choice-btn" onclick="pickBtn(this)">There isn't</button>
+          <button class="choice-btn" onclick="pickBtn(this)">It doesn't</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Decode the Journal! 🔦</button>
+    <button class="btn-main btn-reset" onclick="resetAll()">Reset 🔄</button>
+  </div>
+
+  <div id="final-score"></div>
+</div>
+
+<script>
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickBtn(btn) {
+    const row = btn.parentElement;
+    row.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const expBox = row.parentElement.querySelector('.explain-box');
+    expBox.style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 12;
+
+    // Проверка задания 1
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Проверка задания 2
+    document.querySelectorAll('.task-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const exp = card.getAttribute('data-exp');
+      const sel = card.querySelector('.choice-btn.selected');
+      const expBox = card.querySelector('.explain-box');
+
+      if (sel) {
+        expBox.style.display = 'block';
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          expBox.style.background = '#dcfce7';
+          expBox.style.color = '#166534';
+          expBox.innerText = '✅ Верно! ' + exp;
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          expBox.style.background = '#fee2e2';
+          expBox.style.color = '#991b1b';
+          expBox.innerText = '❌ Ошибка. ' + exp;
+        }
+      }
+    });
+
+    const res = document.getElementById('final-score');
+    res.style.display = 'block';
+    if (score === total) {
+      res.style.background = '#dcfce7';
+      res.style.borderColor = '#16a34a';
+      res.style.color = '#14532d';
+      res.innerHTML = `🌲 МИСТИКА РАЗГАДАНА! ${score} из ${total}! Форд бы тобой гордился!`;
+    } else if (score >= 8) {
+      res.style.background = '#fef3c7';
+      res.style.borderColor = '#d97706';
+      res.style.color = '#78350f';
+      res.innerHTML = `🔦 Отличная работа, агент! Твой результат: ${score} из ${total}. Загляни в подсказки под красными карточками!`;
+    } else {
+      res.style.background = '#fee2e2';
+      res.style.borderColor = '#dc2626';
+      res.style.color = '#7f1d1d';
+      res.innerHTML = `⚠️ Билл Шифр пытается тебя запутать! Результат: ${score} из ${total}. Открой шпаргалку Дневника №3 наверху и попробуй снова!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt, .choice-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.explain-box').forEach(el => {
+      el.style.display = 'none';
+    });
+    document.getElementById('final-score').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
