@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartoon Clothes & Questions: Can I / Do you like / Does he/she like</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #fef08a;
+    background-image: radial-gradient(#fde047 3px, transparent 3px), radial-gradient(#facc15 3px, #fef08a 3px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #1e293b;
+    padding: 20px 14px 50px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .worksheet {
+    max-width: 780px;
+    width: 100%;
+    background: #ffffff;
+    border: 4px solid #1e293b;
+    border-radius: 30px;
+    box-shadow: 8px 8px 0px #1e293b;
+    padding: 26px 24px;
+    position: relative;
+  }
+
+  /* Мультяшная шапка */
+  .top-banner {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    border: 3px solid #1e293b;
+    border-radius: 22px;
+    padding: 18px 20px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0px #1e293b;
+    flex-wrap: wrap;
+  }
+
+  .banner-text h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 26px;
+    text-shadow: 2px 2px 0px #1e293b;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .banner-text p {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0f9ff;
+  }
+
+  .student-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .input-box {
+    flex: 1;
+    min-width: 200px;
+    background: #f8fafc;
+    border: 3px solid #1e293b;
+    border-radius: 14px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .input-box input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    width: 100%;
+    outline: none;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #fdf4ff;
+    border: 3px solid #1e293b;
+    border-radius: 20px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    box-shadow: 4px 4px 0px #1e293b;
+  }
+
+  details.cheat-sheet summary {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    color: #a21caf;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.cheat-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cheat-content {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px dashed #e879f9;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .rule-card {
+    background: #ffffff;
+    border: 2px solid #1e293b;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .rule-card strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+
+  .words-strip {
+    grid-column: 1 / -1;
+    background: #fef9c3;
+    border: 2px solid #1e293b;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .word-chip {
+    background: #ec4899;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 2px solid #1e293b;
+  }
+
+  /* Заголовки заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0 14px;
+  }
+
+  .num-badge {
+    background: #fb7185;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 3px solid #1e293b;
+    box-shadow: 3px 3px 0px #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    color: #0f172a;
+  }
+
+  /* Задание 1: Карточки одежды с SVG рисунками */
+  .clothes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .cloth-card {
+    background: #f0fdf4;
+    border: 3px solid #1e293b;
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 4px 4px 0px #1e293b;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .svg-box {
+    background: #ffffff;
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .cloth-hint {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 10px;
+  }
+
+  .choice-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-opt {
+    background: #ffffff;
+    border: 2.5px solid #1e293b;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #1e293b;
+    transition: transform 0.1s, background 0.15s;
+  }
+
+  .btn-opt:hover {
+    background: #e0f2fe;
+  }
+
+  .btn-opt:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px #1e293b;
+  }
+
+  .btn-opt.selected {
+    background: #38bdf8;
+    color: #ffffff;
+  }
+
+  /* Задание 2: Мультяшный диалог в магазине */
+  .story-box {
+    background: #e0f2fe;
+    border: 3px solid #1e293b;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 4px 4px 0px #1e293b;
+    font-size: 16.5px;
+    line-height: 2.1;
+    font-weight: 700;
+  }
+
+  .ru-sub {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.3;
+    margin-top: -4px;
+    margin-bottom: 10px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2.5px solid #1e293b;
+    border-radius: 12px;
+    padding: 2px 6px;
+    margin: 0 3px;
+    box-shadow: 2px 2px 0px #1e293b;
+    vertical-align: middle;
+  }
+
+  .pill-opt {
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 15px;
+    color: #0f172a;
+    user-select: none;
+  }
+
+  .pill-opt:hover {
+    background: #fef08a;
+  }
+
+  .pill-opt.selected {
+    background: #8b5cf6;
+    color: #ffffff;
+  }
+
+  .sep {
+    margin: 0 3px;
+    color: #94a3b8;
+    font-weight: 800;
+  }
+
+  /* Задание 3: Ситуации с персонажами */
+  .sit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sit-card {
+    background: #fff7ed;
+    border: 3px solid #1e293b;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 4px 4px 0px #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .avatar-bubble {
+    width: 56px;
+    height: 56px;
+    background: #ffffff;
+    border: 2.5px solid #1e293b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+
+  .sit-body {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .sit-ru {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #9a3412;
+    margin-bottom: 8px;
+  }
+
+  .feedback-msg {
+    width: 100%;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: none;
+  }
+
+  /* Правильно / Неправильно */
+  .correct {
+    background: #22c55e !important;
+    color: #ffffff !important;
+    border-color: #1e293b !important;
+  }
+
+  .wrong {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #1e293b !important;
+  }
+
+  /* Кнопки проверки */
+  .controls {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    background: #4ade80;
+    color: #0f172a;
+    border: 3px solid #1e293b;
+    border-radius: 16px;
+    padding: 13px 28px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #1e293b;
+    transition: transform 0.1s;
+  }
+
+  .btn-main:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #1e293b;
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    border: 3px solid #1e293b;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 21px;
+    box-shadow: 4px 4px 0px #1e293b;
+  }
+</style>
+</head>
+<body>
+
+<div class="worksheet">
+  <!-- Шапка -->
+  <div class="top-banner">
+    <div class="banner-text">
+      <h1>🎨 Cartoon Fashion Quest!</h1>
+      <p>Одежда + вопросы Can I / Do you like / Does he/she like?</p>
+    </div>
+    <div style="font-size: 42px;">👕👗🧦</div>
+  </div>
+
+  <div class="student-bar">
+    <div class="input-box">🧒 Имя: <input type="text" placeholder="Впиши своё имя"></div>
+    <div class="input-box">⭐ Класс: <input type="text" placeholder="Например, 3А"></div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="cheat-sheet" open>
+    <summary>
+      <span>💡 Подсказка-шпаргалка (нажми, чтобы свернуть)</span>
+      <span>🔽</span>
+    </summary>
+    <div class="cheat-content">
+      <div class="words-strip">
+        <span class="word-chip">dress — платье</span>
+        <span class="word-chip">socks — носки</span>
+        <span class="word-chip">T-shirt — футболка</span>
+        <span class="word-chip">trousers — брюки</span>
+        <span class="word-chip">shorts — шорты</span>
+      </div>
+      <div class="rule-card" style="background:#eff6ff;">
+        <strong style="color:#1d4ed8;">🙋‍♂️ Can I + действие?</strong>
+        «Можно мне...?» — когда просим разрешение.<br>
+        <em>Can I wear this T-shirt?</em> (Можно надеть эту футболку?)
+      </div>
+      <div class="rule-card" style="background:#f0fdf4;">
+        <strong style="color:#15803d;">👉 Do you like...?</strong>
+        «Тебе нравится...?» — спрашиваем друга (<b>you</b>).<br>
+        <em>Do you like these shorts?</em>
+      </div>
+      <div class="rule-card" style="background:#fef2f2;">
+        <strong style="color:#b91c1c;">👦👧 Does he / she like...?</strong>
+        «Ему / ей нравится...?» — для <b>he</b> (он) и <b>she</b> (она) всегда берём <b>Does</b>!
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1: Картинки одежды -->
+  <div class="section-header">
+    <div class="num-badge">1</div>
+    <h2>Посмотри на картинку и выбери слово!</h2>
+  </div>
+
+  <div class="clothes-grid">
+    <!-- 1. Dress -->
+    <div class="cloth-card" data-q="1" data-ans="dress">
+      <div class="svg-box">
+        <svg width="85" height="90" viewBox="0 0 100 100">
+          <path d="M35 15 L65 15 L85 32 L78 40 L63 30 L72 85 L28 85 L37 30 L22 40 L15 32 Z" fill="#f472b6" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="37" y="42" width="26" height="6" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="50" cy="27" r="4" fill="#ffffff"/>
+          <circle cx="44" cy="65" r="4" fill="#ffffff"/>
+          <circle cx="58" cy="70" r="4" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="cloth-hint">Розовое платье с цветочками</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">dress</button>
+        <button class="btn-opt" onclick="pickBtn(this)">shorts</button>
+        <button class="btn-opt" onclick="pickBtn(this)">socks</button>
+      </div>
+    </div>
+
+    <!-- 2. Socks -->
+    <div class="cloth-card" data-q="2" data-ans="socks">
+      <div class="svg-box">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <!-- Левый носок -->
+          <path d="M24 15 L42 15 L42 65 Q42 82 22 82 Q12 82 12 73 Q12 65 24 63 Z" fill="#a3e635" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="24" y="25" width="18" height="7" fill="#facc15"/>
+          <rect x="24" y="40" width="18" height="7" fill="#facc15"/>
+          <!-- Правый носок -->
+          <path d="M58 15 L76 15 L76 63 Q88 65 88 73 Q88 82 78 82 Q58 82 58 65 Z" fill="#a3e635" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="58" y="25" width="18" height="7" fill="#facc15"/>
+          <rect x="58" y="40" width="18" height="7" fill="#facc15"/>
+        </svg>
+      </div>
+      <div class="cloth-hint">Полосатые зелёно-жёлтые носки</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">trousers</button>
+        <button class="btn-opt" onclick="pickBtn(this)">socks</button>
+        <button class="btn-opt" onclick="pickBtn(this)">T-shirt</button>
+      </div>
+    </div>
+
+    <!-- 3. T-shirt -->
+    <div class="cloth-card" data-q="3" data-ans="T-shirt">
+      <div class="svg-box">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <path d="M30 18 L70 18 L90 34 L80 48 L68 39 L68 84 L32 84 L32 39 L20 48 L10 34 Z" fill="#4ade80" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M40 18 Q50 28 60 18" fill="none" stroke="#1e293b" stroke-width="3"/>
+          <circle cx="50" cy="52" r="11" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="cloth-hint">Зелёная футболка</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">dress</button>
+        <button class="btn-opt" onclick="pickBtn(this)">T-shirt</button>
+        <button class="btn-opt" onclick="pickBtn(this)">shorts</button>
+      </div>
+    </div>
+
+    <!-- 4. Trousers -->
+    <div class="cloth-card" data-q="4" data-ans="trousers">
+      <div class="svg-box">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <path d="M30 15 L70 15 L76 86 L55 86 L50 45 L45 86 L24 86 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="30" y1="24" x2="70" y2="24" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="35" cy="55" r="5" fill="#0284c7"/>
+          <circle cx="65" cy="55" r="5" fill="#0284c7"/>
+        </svg>
+      </div>
+      <div class="cloth-hint">Длинные синие брюки</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">trousers</button>
+        <button class="btn-opt" onclick="pickBtn(this)">socks</button>
+        <button class="btn-opt" onclick="pickBtn(this)">dress</button>
+      </div>
+    </div>
+
+    <!-- 5. Shorts -->
+    <div class="cloth-card" data-q="5" data-ans="shorts">
+      <div class="svg-box">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <path d="M26 20 L74 20 L80 64 L54 64 L50 46 L46 64 L20 64 Z" fill="#fb7185" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="26" y1="29" x2="74" y2="29" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="50" y1="29" x2="50" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="cloth-hint">Короткие розовые шорты</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">T-shirt</button>
+        <button class="btn-opt" onclick="pickBtn(this)">shorts</button>
+        <button class="btn-opt" onclick="pickBtn(this)">trousers</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 2: Диалог в магазине -->
+  <div class="section-header">
+    <div class="num-badge" style="background:#38bdf8;">2</div>
+    <h2>В магазине одежды! Нажми на правильный вопрос.</h2>
+  </div>
+
+  <div class="story-box">
+    <strong>👦 Tim:</strong> Look at this cool green T-shirt! Mom,
+    <span class="pill" data-q="6" data-ans="Can I">
+      <span class="pill-opt" onclick="pickPill(this)">Can I</span>
+      <span class="sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">Do you</span>
+    </span> try it on, please?
+    <span class="ru-sub">Тим: Посмотри на эту классную зелёную футболку! Мам, можно мне её примерить?</span>
+
+    <strong>👩 Mom:</strong> Yes, of course! And look at those blue trousers.
+    <span class="pill" data-q="7" data-ans="Do you like">
+      <span class="pill-opt" onclick="pickPill(this)">Do you like</span>
+      <span class="sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">Does she like</span>
+    </span> them?
+    <span class="ru-sub">Мама: Да, конечно! А посмотри на те синие брюки. Они тебе нравятся?</span>
+
+    <strong>👦 Tim:</strong> Yes, I do! They are great! What about my sister Lily?
+    <span class="pill" data-q="8" data-ans="Does she like">
+      <span class="pill-opt" onclick="pickPill(this)">Do you like</span>
+      <span class="sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">Does she like</span>
+    </span> this pink dress?
+    <span class="ru-sub">Тим: Да! Они супер! А как насчёт моей сестры Лили? Ей нравится это розовое платье?</span>
+
+    <strong>👩 Mom:</strong> Yes, she loves pink!
+    <span class="pill" data-q="9" data-ans="Can I">
+      <span class="pill-opt" onclick="pickPill(this)">Does he</span>
+      <span class="sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">Can I</span>
+    </span> buy these funny socks for her too?
+    <span class="ru-sub">Мама: Да, она обожает розовый! Можно мне (могу я) купить ей ещё и эти весёлые носки?</span>
+  </div>
+
+  <!-- ЗАДАНИЕ 3: Выбери правильный вопрос для героя -->
+  <div class="section-header">
+    <div class="num-badge" style="background:#a855f7;">3</div>
+    <h2>Выбери правильный вопрос для каждой ситуации!</h2>
+  </div>
+
+  <div class="sit-list">
+    <!-- Q10 -->
+    <div class="sit-card" data-q="10" data-ans="Can I wear my new shorts?" data-exp="Чтобы попросить разрешение («Можно мне надеть...?»), используем Can I + действие.">
+      <div class="avatar-bubble">🩳</div>
+      <div class="sit-body">
+        <div class="sit-ru">На улице жарко! Попроси у мамы разрешения надеть новые шорты:</div>
+        <div class="choice-row" style="justify-content:flex-start;">
+          <button class="btn-opt" onclick="pickBtn(this)">Can I wear my new shorts?</button>
+          <button class="btn-opt" onclick="pickBtn(this)">Does he like my new shorts?</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="sit-card" data-q="11" data-ans="Does he like this T-shirt?" data-exp="Мы спрашиваем про мальчика (he — он), поэтому вопрос начинается с Does he like...!">
+      <div class="avatar-bubble">👦</div>
+      <div class="sit-body">
+        <div class="sit-ru">Спроси про своего друга (он — he): «Ему нравится эта футболка?»</div>
+        <div class="choice-row" style="justify-content:flex-start;">
+          <button class="btn-opt" onclick="pickBtn(this)">Do you like this T-shirt?</button>
+          <button class="btn-opt" onclick="pickBtn(this)">Does he like this T-shirt?</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="sit-card" data-q="12" data-ans="Do you like my funny socks?" data-exp="Ты обращаешься прямо к подруге на «ты» (you), поэтому нужен вопрос Do you like...!">
+      <div class="avatar-bubble">🧦</div>
+      <div class="sit-body">
+        <div class="sit-ru">Ты показываешь подруге свои полосатые носки и спрашиваешь: «Тебе нравятся мои смешные носки?»</div>
+        <div class="choice-row" style="justify-content:flex-start;">
+          <button class="btn-opt" onclick="pickBtn(this)">Do you like my funny socks?</button>
+          <button class="btn-opt" onclick="pickBtn(this)">Can I my funny socks?</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="sit-card" data-q="13" data-ans="Does she like that dress?" data-exp="Спрашиваем про девочку (she — она), поэтому выбираем Does she like...!">
+      <div class="avatar-bubble">👧</div>
+      <div class="sit-body">
+        <div class="sit-ru">Спроси про девочку (она — she): «Ей нравится то платье?»</div>
+        <div class="choice-row" style="justify-content:flex-start;">
+          <button class="btn-opt" onclick="pickBtn(this)">Does she like that dress?</button>
+          <button class="btn-opt" onclick="pickBtn(this)">Do you like that dress?</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопки управления -->
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Проверить ответы! 🚀</button>
+    <button class="btn-main btn-reset" onclick="resetAll()">Начать заново 🔄</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickBtn(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.btn-opt').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function pickPill(el) {
+    const pill = el.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 13;
+
+    // Задание 1: карточки одежды
+    document.querySelectorAll('.cloth-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const sel = card.querySelector('.btn-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Задание 2: диалог
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Задание 3: ситуации
+    document.querySelectorAll('.sit-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const exp = card.getAttribute('data-exp');
+      const sel = card.querySelector('.btn-opt.selected');
+      const fb = card.querySelector('.feedback-msg');
+      fb.style.display = 'none';
+
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          fb.style.display = 'block';
+          fb.style.background = '#fee2e2';
+          fb.style.color = '#991b1b';
+          fb.innerText = '💡 Подсказка: ' + exp;
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#bbf7d0';
+      banner.style.color = '#14532d';
+      banner.innerText = `🏆 Супер! ${score} из ${total}! Ты настоящий чемпион английского!`;
+    } else if (score >= 9) {
+      banner.style.background = '#fef08a';
+      banner.style.color = '#713f12';
+      banner.innerText = `🌟 Отличная работа! Твой результат: ${score} из ${total}. Исправь красные кнопки!`;
+    } else {
+      banner.style.background = '#fecaca';
+      banner.style.color = '#7f1d1d';
+      banner.innerText = `💪 Не сдавайся! Результат: ${score} из ${total}. Посмотри подсказки и попробуй ещё раз!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.btn-opt, .pill-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-msg').forEach(fb => {
+      fb.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
