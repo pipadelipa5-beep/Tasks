@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Worksheet: Used to / Be used to / Get used to</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #1e293b;
+    padding: 20px 14px 48px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    border: 3px solid #60a5fa;
+  }
+
+  /* Header */
+  .hero-header {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    border-radius: 18px;
+    padding: 22px 20px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  }
+
+  .hero-icons {
+    font-size: 32px;
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+  }
+
+  .hero-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .hero-header p {
+    font-size: 14.5px;
+    font-weight: 600;
+    opacity: 0.92;
+  }
+
+  /* Student Info */
+  .student-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .student-field {
+    flex: 1;
+    min-width: 200px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #475569;
+    font-size: 14.5px;
+  }
+
+  .student-field input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #0f172a;
+    width: 100%;
+    outline: none;
+  }
+
+  /* Cheat Sheet */
+  details.cheatsheet {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 18px;
+    padding: 15px 18px;
+    margin-bottom: 26px;
+  }
+
+  details.cheatsheet summary {
+    font-weight: 800;
+    font-size: 15.5px;
+    color: #1e40af;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.cheatsheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cheat-grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cheat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border-left: 4px solid #2563eb;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cheat-card.c2 {
+    border-left-color: #059669;
+  }
+
+  .cheat-card.c3 {
+    border-left-color: #d97706;
+  }
+
+  .cheat-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    margin-bottom: 3px;
+    color: #0f172a;
+  }
+
+  .cheat-formula {
+    display: inline-block;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+  }
+
+  .cheat-card.c2 .cheat-formula {
+    color: #047857;
+  }
+
+  .cheat-card.c3 .cheat-formula {
+    color: #b45309;
+  }
+
+  /* Task Headers */
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .task-badge {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 17px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .task-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* Task 1: Story Block */
+  .story-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 28px;
+    font-size: 16.5px;
+    line-height: 2.25;
+    color: #1e293b;
+    font-weight: 600;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    border-radius: 10px;
+    padding: 2px 6px;
+    margin: 2px 4px;
+    vertical-align: middle;
+    box-shadow: 0 2px 5px rgba(59, 130, 246, 0.12);
+  }
+
+  .pill-num {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .opt {
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 7px;
+    color: #1e3a8a;
+    font-weight: 700;
+    transition: all 0.15s;
+    user-select: none;
+    font-size: 15.5px;
+  }
+
+  .opt:hover {
+    background: #eff6ff;
+  }
+
+  .opt.selected {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .sep {
+    color: #93c5fd;
+    font-weight: 800;
+    margin: 0 2px;
+  }
+
+  .inline-hint {
+    font-size: 12.5px;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.4;
+  }
+
+  /* Task 2: Cards */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .q-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .q-emoji {
+    font-size: 30px;
+    background: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .q-sentence {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .q-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .choice-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex: 1;
+    min-width: 135px;
+    text-align: center;
+  }
+
+  .choice-btn:hover {
+    border-color: #2563eb;
+  }
+
+  .choice-btn.selected {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  /* Task 3: V1 vs V-ing trap */
+  .verb-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .vf-card {
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .vf-tag {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .vf-sentence {
+    font-size: 16px;
+    font-weight: 700;
+    color: #14532d;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .vf-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  .vf-btn {
+    background: #ffffff;
+    border: 2px solid #86efac;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #166534;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .vf-btn:hover {
+    border-color: #16a34a;
+  }
+
+  .vf-btn.selected {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* Validation States */
+  .correct {
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  .feedback-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #991b1b;
+    line-height: 1.45;
+  }
+
+  /* Controls & Score */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    transition: transform 0.1s;
+  }
+
+  .btn-main:active {
+    transform: scale(0.97);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 14px 22px;
+    font-size: 15.5px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="hero-header">
+    <div class="hero-icons">🕰️ 🔄 ✅ 🏙️</div>
+    <h1>Habits: Past &amp; Present</h1>
+    <p>used to + V1 • am/is/are used to + V-ing • get/got used to + V-ing</p>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-bar">
+    <div class="student-field">👤 Name: <input type="text" placeholder="Your name"></div>
+    <div class="student-field">📅 Date: <input type="text" placeholder="Today"></div>
+  </div>
+
+  <!-- Cheat Sheet -->
+  <details class="cheatsheet" open>
+    <summary>
+      <span>📖 Простая шпаргалка: 3 конструкции (нажми, чтобы свернуть)</span>
+      <span>▼</span>
+    </summary>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <div class="cheat-title">1. Раньше делал, а сейчас нет (прошлое)</div>
+        <div class="cheat-formula">used to + V1 (обычный глагол)</div>
+        <div>Пример: I <b>used to live</b> in a small town. — <i>Раньше я жил в маленьком городе (сейчас нет).</i></div>
+      </div>
+
+      <div class="cheat-card c2">
+        <div class="cheat-title">2. Уже привык (результат — сейчас это нормально)</div>
+        <div class="cheat-formula">am / is / are + used to + V-ing</div>
+        <div>Пример: I <b>am used to waking</b> up early. — <i>Я уже привык вставать рано (мне легко).</i></div>
+      </div>
+
+      <div class="cheat-card c3">
+        <div class="cheat-title">3. Привыкаю / привык (процесс изменений)</div>
+        <div class="cheat-formula">get / got + used to + V-ing</div>
+        <div>Пример: I <b>got used to driving</b> in London. — <i>Я привык водить машину в Лондоне (сначала было трудно, но я втянулся).</i></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- TASK 1 -->
+  <div class="task-header">
+    <div class="task-badge">1</div>
+    <h2>История: Переезд в новый город (выбери нужный вариант)</h2>
+  </div>
+
+  <div class="story-card">
+    Two years ago, Anna 
+    <span class="pill" data-ans="used to live">
+      <span class="pill-num">1</span>
+      <span class="opt" onclick="pickPill(this)">used to live</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">is used to living</span>
+    </span>
+    <span class="inline-hint">раньше жила в деревне</span> in a quiet village. She 
+    <span class="pill" data-ans="used to walk">
+      <span class="pill-num">2</span>
+      <span class="opt" onclick="pickPill(this)">used to walk</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">got used to walking</span>
+    </span>
+    <span class="inline-hint">раньше ходила пешком</span> to work every day. Then she moved to a big city! At first, the city was very noisy, so she slowly 
+    <span class="pill" data-ans="got used to taking">
+      <span class="pill-num">3</span>
+      <span class="opt" onclick="pickPill(this)">used to take</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">got used to taking</span>
+    </span>
+    <span class="inline-hint">привыкла ездить (процесс)</span> the metro. Now Anna loves the city, and she 
+    <span class="pill" data-ans="is used to living">
+      <span class="pill-num">4</span>
+      <span class="opt" onclick="pickPill(this)">used to live</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">is used to living</span>
+    </span>
+    <span class="inline-hint">сейчас уже привыкла жить</span> here!
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="task-header">
+    <div class="task-badge">2</div>
+    <h2>Выбери правильную конструкцию по смыслу</h2>
+  </div>
+
+  <div class="cards-list">
+    <!-- Q5 -->
+    <div class="q-card" data-ans="used to play" data-explain="Речь о прошлом («когда я был ребёнком, раньше играл, а сейчас нет») → used to + V1.">
+      <div class="q-top">
+        <div class="q-emoji">🧸</div>
+        <div>
+          <div class="q-hint">Подсказка: Раньше в детстве я играл в теннис, а сейчас нет</div>
+          <div class="q-sentence">5. When I was a child, I ________ tennis every Sunday.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">used to play</button>
+        <button class="choice-btn" onclick="pickBtn(this)">am used to playing</button>
+        <button class="choice-btn" onclick="pickBtn(this)">get used to playing</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" data-ans="is used to working" data-explain="Он врач и уже привык работать по ночам (состояние сейчас) → is used to + V-ing.">
+      <div class="q-top">
+        <div class="q-emoji">🩺</div>
+        <div>
+          <div class="q-hint">Подсказка: Он врач и уже привык работать по ночам (для него это обычно)</div>
+          <div class="q-sentence">6. Mark is a doctor. He ________ at night.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">used to work</button>
+        <button class="choice-btn" onclick="pickBtn(this)">is used to working</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-ans="got used to speaking" data-explain="Сначала было трудно, но через месяц он привык (процесс адаптации в прошлом) → got used to + V-ing.">
+      <div class="q-top">
+        <div class="q-emoji">🗣️</div>
+        <div>
+          <div class="q-hint">Подсказка: Сначала было трудно, но через месяц он привык говорить по-английски</div>
+          <div class="q-sentence">7. It was hard at first, but after one month he ________ English.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">used to speak</button>
+        <button class="choice-btn" onclick="pickBtn(this)">got used to speaking</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card" data-ans="are used to drinking" data-explain="Они из Италии и уже привыкли пить кофе каждое утро → are used to + V-ing.">
+      <div class="q-top">
+        <div class="q-emoji">☕</div>
+        <div>
+          <div class="q-hint">Подсказка: Они из Италии и уже привыкли пить кофе каждое утро</div>
+          <div class="q-sentence">8. They are from Italy. They ________ coffee every morning.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">used to drink</button>
+        <button class="choice-btn" onclick="pickBtn(this)">are used to drinking</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card" data-ans="getting used to driving" data-explain="Новая машина, и сейчас идёт процесс привыкания (I am getting used to...) → getting used to + V-ing.">
+      <div class="q-top">
+        <div class="q-emoji">🚗</div>
+        <div>
+          <div class="q-hint">Подсказка: Я купил новую машину и сейчас привыкаю её водить (процесс идёт прямо сейчас)</div>
+          <div class="q-sentence">9. I bought a new car, and I am ________ it now.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">used to drive</button>
+        <button class="choice-btn" onclick="pickBtn(this)">getting used to driving</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="task-header">
+    <div class="task-badge">3</div>
+    <h2>Ловушка на форму глагола: V1 или V-ing?</h2>
+  </div>
+
+  <div class="verb-form-grid">
+    <!-- Q10 -->
+    <div class="vf-card" data-ans="eat" data-explain="Перед «used to» НЕТ am/is/are или get/got — это обычное прошлое (раньше ел), поэтому ставим V1 (eat).">
+      <div>
+        <div class="vf-tag">Нет am/is/are и нет get → ставим V1</div>
+        <div class="vf-sentence">10. I used to ________ a lot of sweets, but now I eat fruit.</div>
+      </div>
+      <div>
+        <div class="vf-options">
+          <button class="vf-btn" onclick="pickVf(this)">eat</button>
+          <button class="vf-btn" onclick="pickVf(this)">eating</button>
+        </div>
+        <div class="feedback-note"></div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="vf-card" data-ans="waking" data-explain="Есть глагол «am» (am used to = привык), поэтому после «to» обязательно ставим окончание -ing → waking.">
+      <div>
+        <div class="vf-tag">Есть «am used to» → ставим V-ing</div>
+        <div class="vf-sentence">11. She is a baker, so she is used to ________ up at 5 a.m.</div>
+      </div>
+      <div>
+        <div class="vf-options">
+          <button class="vf-btn" onclick="pickVf(this)">wake</button>
+          <button class="vf-btn" onclick="pickVf(this)">waking</button>
+        </div>
+        <div class="feedback-note"></div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="vf-card" data-ans="wearing" data-explain="Есть слово «got» (got used to = привык), поэтому после «to» ставим окончание -ing → wearing.">
+      <div>
+        <div class="vf-tag">Есть «got used to» → ставим V-ing</div>
+        <div class="vf-sentence">12. Tom quickly got used to ________ glasses.</div>
+      </div>
+      <div>
+        <div class="vf-options">
+          <button class="vf-btn" onclick="pickVf(this)">wear</button>
+          <button class="vf-btn" onclick="pickVf(this)">wearing</button>
+        </div>
+        <div class="feedback-note"></div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="vf-card" data-ans="have" data-explain="Перед «used to» нет am/is/are и нет get/got (раньше у нас была собака) → ставим V1 (have).">
+      <div>
+        <div class="vf-tag">Нет am/is/are и нет get → ставим V1</div>
+        <div class="vf-sentence">13. We used to ________ a big dog when we lived in the house.</div>
+      </div>
+      <div>
+        <div class="vf-options">
+          <button class="vf-btn" onclick="pickVf(this)">have</button>
+          <button class="vf-btn" onclick="pickVf(this)">having</button>
+        </div>
+        <div class="feedback-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Проверить ответы ✨</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickBtn(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const note = parent.parentElement.querySelector('.feedback-note');
+    if (note) note.style.display = 'none';
+  }
+
+  function pickVf(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.vf-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const note = parent.parentElement.querySelector('.feedback-note');
+    if (note) note.style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 13;
+
+    // Task 1
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 2
+    document.querySelectorAll('.q-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const explain = card.getAttribute('data-explain');
+      const sel = card.querySelector('.choice-btn.selected');
+      const note = card.querySelector('.feedback-note');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          note.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 Подсказка: ' + explain;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    // Task 3
+    document.querySelectorAll('.vf-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const explain = card.getAttribute('data-explain');
+      const sel = card.querySelector('.vf-btn.selected');
+      const note = card.querySelector('.feedback-note');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          note.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 Подсказка: ' + explain;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerHTML = `🏆 Отлично! ${score} из ${total}! Все конструкции выбраны верно!`;
+    } else if (score >= 9) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerHTML = `👍 Хороший результат: ${score} из ${total}! Исправь красные карточки и проверь снова.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerHTML = `💪 Результат: ${score} из ${total}. Загляни в шпаргалку наверху и попробуй ещё раз!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt, .choice-btn, .vf-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-note').forEach(n => n.style.display = 'none');
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
