@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Worksheet: How much / How many & Frequency Adverbs</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #0f766e 100%);
+    color: #1e293b;
+    padding: 20px 14px 48px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    border: 4px solid #34d399;
+  }
+
+  /* Header */
+  .hero-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 20px;
+    padding: 20px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .hero-icons {
+    font-size: 36px;
+    letter-spacing: 8px;
+    margin-bottom: 6px;
+  }
+
+  .hero-header h1 {
+    font-size: 23px;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    margin-bottom: 4px;
+  }
+
+  .hero-header p {
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+
+  /* Student Info */
+  .student-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .student-field {
+    flex: 1;
+    min-width: 200px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: #475569;
+    font-size: 15px;
+  }
+
+  .student-field input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    width: 100%;
+    outline: none;
+  }
+
+  /* Cheat Sheet */
+  details.cheatsheet {
+    background: #ecfdf5;
+    border: 2px solid #6ee7b7;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+  }
+
+  details.cheatsheet summary {
+    font-weight: 900;
+    font-size: 16px;
+    color: #065f46;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.cheatsheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cheat-grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cheat-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #a7f3d0;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cheat-box h3 {
+    font-size: 15px;
+    color: #047857;
+    margin-bottom: 6px;
+  }
+
+  .scale-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .scale-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f0fdf4;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  .pct-badge {
+    background: #10b981;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  /* Task Headers */
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .task-badge {
+    background: #0d9488;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .task-header h2 {
+    font-size: 19px;
+    font-weight: 900;
+    color: #1e293b;
+  }
+
+  /* Task 1: Story Block */
+  .story-card {
+    background: #f0fdfa;
+    border: 2px solid #5eead4;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 28px;
+    font-size: 17.5px;
+    line-height: 2.25;
+    color: #134e4a;
+    font-weight: 700;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #14b8a6;
+    border-radius: 12px;
+    padding: 2px 6px;
+    margin: 2px 4px;
+    vertical-align: middle;
+    box-shadow: 0 2px 6px rgba(20, 184, 166, 0.15);
+  }
+
+  .pill-num {
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .opt {
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    color: #115e59;
+    font-weight: 800;
+    transition: all 0.15s;
+    user-select: none;
+    font-size: 16px;
+  }
+
+  .opt:hover {
+    background: #f0fdfa;
+  }
+
+  .opt.selected {
+    background: #0d9488;
+    color: #ffffff;
+  }
+
+  .sep {
+    color: #5eead4;
+    font-weight: 900;
+    margin: 0 2px;
+  }
+
+  .inline-hint {
+    font-size: 13px;
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+    line-height: 1.4;
+  }
+
+  /* Task 2: How much / How many Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .q-emoji {
+    font-size: 32px;
+    background: #ffffff;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .q-sentence {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .q-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex: 1;
+    text-align: center;
+  }
+
+  .choice-btn:hover {
+    border-color: #10b981;
+  }
+
+  .choice-btn.selected {
+    background: #10b981;
+    border-color: #059669;
+    color: #ffffff;
+  }
+
+  /* Task 3: Frequency Adverbs (Affirmative only) */
+  .freq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .freq-card {
+    background: #fefce8;
+    border: 2px solid #fde047;
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .freq-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .freq-badge {
+    background: #fef08a;
+    color: #854d0e;
+    font-size: 13.5px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .freq-sentence {
+    font-size: 17px;
+    font-weight: 800;
+    color: #422006;
+    margin-bottom: 10px;
+  }
+
+  .freq-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .freq-btn {
+    background: #ffffff;
+    border: 2px solid #fde047;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #713f12;
+    cursor: pointer;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .freq-btn:hover {
+    border-color: #eab308;
+  }
+
+  .freq-btn.selected {
+    background: #eab308;
+    border-color: #ca8a04;
+    color: #ffffff;
+  }
+
+  /* Validation States */
+  .correct {
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  .feedback-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Controls & Score */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 900;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+    transition: transform 0.1s;
+  }
+
+  .btn-main:active {
+    transform: scale(0.97);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 15px 22px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="hero-header">
+    <div class="hero-icons">🛒 🍎 🥛 ⏰</div>
+    <h1>Supermarket &amp; Habits</h1>
+    <p>How much / How many &amp; always / often / sometimes / never</p>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-bar">
+    <div class="student-field">🧑‍🎓 Имя: <input type="text" placeholder="Впиши своё имя"></div>
+    <div class="student-field">📅 Дата: <input type="text" placeholder="Сегодня"></div>
+  </div>
+
+  <!-- Cheat Sheet -->
+  <details class="cheatsheet" open>
+    <summary>
+      <span>📖 Памятка-подсказка (нажми, чтобы свернуть/открыть)</span>
+      <span>▼</span>
+    </summary>
+    <div class="cheat-grid">
+      <div class="cheat-box">
+        <h3>1. How many / How much (Сколько?)</h3>
+        <p>🍏 <b>How many</b> — когда предметы <b>можно посчитать поштучно</b> (apples, eggs, books, bananas).<br>
+        💧 <b>How much</b> — когда <b>нельзя посчитать поштучно</b>: жидкости, крупы, время, деньги (milk, water, sugar, money, time).</p>
+      </div>
+      <div class="cheat-box">
+        <h3>2. Наречия частоты (ставим ПЕРЕД глаголом в утверждениях)</h3>
+        <div class="scale-bar">
+          <div class="scale-item"><span><b>always</b> — всегда (каждый день)</span><span class="pct-badge">100%</span></div>
+          <div class="scale-item"><span><b>often</b> — часто (много раз в неделю)</span><span class="pct-badge">70%</span></div>
+          <div class="scale-item"><span><b>sometimes</b> — иногда (время от времени)</span><span class="pct-badge">40%</span></div>
+          <div class="scale-item"><span><b>never</b> — никогда (ни одного раза)</span><span class="pct-badge">0%</span></div>
+        </div>
+        <p style="margin-top:6px; font-size:13px; color:#065f46;">💡 <b>Пример:</b> I <b>always</b> eat breakfast. She <b>never</b> drinks coffee.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- TASK 1 -->
+  <div class="task-header">
+    <div class="task-badge">1</div>
+    <h2>История: Выбери подходящее слово в рассказе</h2>
+  </div>
+
+  <div class="story-card">
+    Tom likes healthy food. He 
+    <span class="pill" data-ans="always">
+      <span class="pill-num">1</span>
+      <span class="opt" onclick="pickPill(this)">always</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">never</span>
+    </span>
+    <span class="inline-hint">100% — каждый день</span> eats fruit for breakfast. Today he goes to the shop. He asks his mom: «Mom, 
+    <span class="pill" data-ans="how many">
+      <span class="pill-num">2</span>
+      <span class="opt" onclick="pickPill(this)">how much</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">how many</span>
+    </span>
+    <span class="inline-hint">бананы можно посчитать</span> bananas do we need?» Mom says: «Buy five bananas, please. And check 
+    <span class="pill" data-ans="how much">
+      <span class="pill-num">3</span>
+      <span class="opt" onclick="pickPill(this)">how much</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">how many</span>
+    </span>
+    <span class="inline-hint">молоко — жидкость</span> milk is in the fridge!» Tom 
+    <span class="pill" data-ans="sometimes">
+      <span class="pill-num">4</span>
+      <span class="opt" onclick="pickPill(this)">sometimes</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">never</span>
+    </span>
+    <span class="inline-hint">40% — иногда по выходным</span> buys chocolate on weekends, but he 
+    <span class="pill" data-ans="never">
+      <span class="pill-num">5</span>
+      <span class="opt" onclick="pickPill(this)">often</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">never</span>
+    </span>
+    <span class="inline-hint">0% — вообще не пьёт</span> drinks sweet cola.
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="task-header">
+    <div class="task-badge">2</div>
+    <h2>Выбери How much или How many</h2>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Q6 -->
+    <div class="q-card" data-ans="How many" data-explain="Apples (яблоки) можно посчитать: 1 яблоко, 2 яблока → How many.">
+      <div class="q-top">
+        <div class="q-emoji">🍎</div>
+        <div>
+          <div class="q-hint">Яблоки (можно посчитать)</div>
+          <div class="q-sentence">6. ________ apples are on the table?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-ans="How much" data-explain="Water (вода) — жидкость, поштучно не считается → How much.">
+      <div class="q-top">
+        <div class="q-emoji">💧</div>
+        <div>
+          <div class="q-hint">Вода (жидкость)</div>
+          <div class="q-sentence">7. ________ water do you drink every day?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card" data-ans="How many" data-explain="Friends (друзья) — людей можно посчитать поштучно → How many.">
+      <div class="q-top">
+        <div class="q-emoji">🧑‍🤝‍🧑</div>
+        <div>
+          <div class="q-hint">Друзья (можно посчитать)</div>
+          <div class="q-sentence">8. ________ friends have you got?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card" data-ans="How much" data-explain="Sugar (сахар) — сыпучий продукт, поштучно не считается → How much.">
+      <div class="q-top">
+        <div class="q-emoji">🍚</div>
+        <div>
+          <div class="q-hint">Сахар (нельзя посчитать поштучно)</div>
+          <div class="q-sentence">9. ________ sugar do you put in your tea?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card" data-ans="How much" data-explain="Money (деньги) в английском языке неисчисляемое слово → How much.">
+      <div class="q-top">
+        <div class="q-emoji">💰</div>
+        <div>
+          <div class="q-hint">Деньги (неисчисляемое слово)</div>
+          <div class="q-sentence">10. ________ money does this toy cost?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card" data-ans="How many" data-explain="Books (книги) можно посчитать: 1 книга, 2 книги → How many.">
+      <div class="q-top">
+        <div class="q-emoji">📚</div>
+        <div>
+          <div class="q-hint">Книги (можно посчитать)</div>
+          <div class="q-sentence">11. ________ books are in your bag?</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">How much</button>
+        <button class="choice-btn" onclick="pickBtn(this)">How many</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="task-header">
+    <div class="task-badge">3</div>
+    <h2>Выбери always / often / sometimes / never (по смыслу)</h2>
+  </div>
+
+  <div class="freq-list">
+    <!-- Q12 -->
+    <div class="freq-card" data-ans="always" data-explain="Каждый день без исключений (100%) — это always (всегда).">
+      <div class="freq-top">
+        <span class="freq-badge">🦷 Подсказка: 100% — каждый день утром и вечером</span>
+      </div>
+      <div class="freq-sentence">12. I ________ brush my teeth in the morning.</div>
+      <div class="freq-options">
+        <button class="freq-btn" onclick="pickFreq(this)">always</button>
+        <button class="freq-btn" onclick="pickFreq(this)">sometimes</button>
+        <button class="freq-btn" onclick="pickFreq(this)">never</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="freq-card" data-ans="never" data-explain="Он терпеть не может рыбу (0%) — значит, никогда её не ест (never).">
+      <div class="freq-top">
+        <span class="freq-badge">🐟 Подсказка: 0% — он терпеть не может рыбу!</span>
+      </div>
+      <div class="freq-sentence">13. Max hates fish. He ________ eats fish.</div>
+      <div class="freq-options">
+        <button class="freq-btn" onclick="pickFreq(this)">always</button>
+        <button class="freq-btn" onclick="pickFreq(this)">often</button>
+        <button class="freq-btn" onclick="pickFreq(this)">never</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="freq-card" data-ans="often" data-explain="4–5 раз в неделю (70%) — это часто (often).">
+      <div class="freq-top">
+        <span class="freq-badge">⚽ Подсказка: 70% — мы играем 4–5 раз в неделю</span>
+      </div>
+      <div class="freq-sentence">14. We ________ play football after school.</div>
+      <div class="freq-options">
+        <button class="freq-btn" onclick="pickFreq(this)">often</button>
+        <button class="freq-btn" onclick="pickFreq(this)">never</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="freq-card" data-ans="sometimes" data-explain="Только по воскресеньям, время от времени (40%) — это иногда (sometimes).">
+      <div class="freq-top">
+        <span class="freq-badge">🥞 Подсказка: 40% — только по воскресеньям</span>
+      </div>
+      <div class="freq-sentence">15. My mom ________ makes pancakes on Sunday.</div>
+      <div class="freq-options">
+        <button class="freq-btn" onclick="pickFreq(this)">sometimes</button>
+        <button class="freq-btn" onclick="pickFreq(this)">never</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Проверить ответы ✨</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickBtn(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const note = parent.parentElement.querySelector('.feedback-note');
+    if (note) note.style.display = 'none';
+  }
+
+  function pickFreq(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const note = parent.parentElement.querySelector('.feedback-note');
+    if (note) note.style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 15;
+
+    // Task 1
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 2
+    document.querySelectorAll('.q-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const explain = card.getAttribute('data-explain');
+      const sel = card.querySelector('.choice-btn.selected');
+      const note = card.querySelector('.feedback-note');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          note.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 Подсказка: ' + explain;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    // Task 3
+    document.querySelectorAll('.freq-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const explain = card.getAttribute('data-explain');
+      const sel = card.querySelector('.freq-btn.selected');
+      const note = card.querySelector('.feedback-note');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          note.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 Подсказка: ' + explain;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerHTML = `🏆 Отлично! ${score} из ${total}! Все ответы верны!`;
+    } else if (score >= 10) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerHTML = `👍 Хороший результат: ${score} из ${total}! Исправь красные карточки и проверь снова.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerHTML = `💪 Результат: ${score} из ${total}. Посмотри в памятку наверху и попробуй ещё раз!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt, .choice-btn, .freq-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-note').forEach(n => n.style.display = 'none');
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
