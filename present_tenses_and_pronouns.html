@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Worksheet: Present Simple, Present Continuous & Object Pronouns</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --accent: #0d9488;
+    --accent-light: #f0fdfa;
+    --accent-border: #99f6e4;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 820px;
+    width: 100%;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .title-block h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+  }
+
+  .title-block p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .meta-inputs {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-field {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-field input {
+    border: none;
+    border-bottom: 2px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 4px 6px;
+    width: 120px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .meta-field input:focus {
+    border-color: var(--primary);
+  }
+
+  /* Cheat Sheet */
+  .cheat-sheet {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .cheat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .cheat-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cheat-toggle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .cheat-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13.5px;
+  }
+
+  .cheat-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .cheat-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #334155;
+  }
+
+  .cheat-box li {
+    margin-bottom: 4px;
+  }
+
+  .pronoun-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .pronoun-table td {
+    padding: 3px 6px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+
+  .pronoun-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pronoun-table strong {
+    color: var(--accent);
+  }
+
+  /* Section Headings */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px 0;
+  }
+
+  .section-badge {
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  /* Task 1: Dialogue Card */
+  .dialogue-card {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .dialogue-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--primary-border);
+    margin-bottom: 20px;
+  }
+
+  .dialogue-banner svg {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .dialogue-banner-text h4 {
+    margin: 0 0 2px 0;
+    font-size: 15px;
+    color: var(--primary);
+  }
+
+  .dialogue-banner-text p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .dialogue-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .line-item {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(191, 219, 254, 0.6);
+  }
+
+  .speaker {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-right: 4px;
+  }
+
+  .hint-ru {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  /* Inline Pill Selector */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .pill-num {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-right: 5px;
+  }
+
+  .opt {
+    cursor: pointer;
+    padding: 1px 8px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .opt:hover {
+    background: #eff6ff;
+  }
+
+  .opt.selected {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .sep {
+    color: #cbd5e1;
+    margin: 0 2px;
+    font-weight: 700;
+  }
+
+  /* Task 2: Object Pronouns Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .q-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .q-icon {
+    width: 46px;
+    height: 46px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .q-sentence {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 4px 0;
+  }
+
+  .q-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .choice-btn.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Task 3: Sentence Types (+, -, ?) */
+  .type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .type-row {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .type-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .sign-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sign-plus { background: #dcfce7; color: #15803d; }
+  .sign-minus { background: #fee2e2; color: #b91c1c; }
+  .sign-quest { background: #fef3c7; color: #b45309; }
+
+  .feedback-msg {
+    width: 100%;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: none;
+    margin-top: 4px;
+  }
+
+  /* States after check */
+  .correct {
+    background-color: var(--success) !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background-color: var(--error) !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  /* Footer Controls */
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-main {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    transition: transform 0.1s, background 0.2s;
+  }
+
+  .btn-main:hover {
+    background: #1d4ed8;
+  }
+
+  .btn-main:active {
+    transform: scale(0.98);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    box-shadow: none;
+  }
+
+  .btn-reset:hover {
+    background: #cbd5e1;
+  }
+
+  #score-banner {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-block">
+      <h1>Present Simple & Continuous + Pronouns</h1>
+      <p>Interactive Grammar Practice (+ / − / ? & Object Pronouns)</p>
+    </div>
+    <div class="meta-inputs">
+      <div class="meta-field">Name: <input type="text" placeholder="Student"></div>
+      <div class="meta-field">Date: <input type="text" placeholder="DD/MM/YYYY"></div>
+    </div>
+  </div>
+
+  <!-- Grammar Cheat Sheet -->
+  <div class="cheat-sheet">
+    <div class="cheat-header" onclick="toggleCheat()">
+      <h3>📌 Шпаргалка по правилам (Grammar Reference)</h3>
+      <span class="cheat-toggle" id="cheat-btn">Свернуть</span>
+    </div>
+    <div class="cheat-grid" id="cheat-body">
+      <div class="cheat-box">
+        <h4>1. Present Simple (Обычно, всегда)</h4>
+        <ul>
+          <li><strong>Маркеры:</strong> always, usually, often, every day.</li>
+          <li><strong>(+):</strong> I/you/we/they + V1 | He/she/it + V<strong>s</strong></li>
+          <li><strong>(−):</strong> <strong>don't / doesn't</strong> + V1</li>
+          <li><strong>(?):</strong> <strong>Do / Does</strong> + подлежащее + V1?</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h4>2. Present Continuous (Прямо сейчас)</h4>
+        <ul>
+          <li><strong>Маркеры:</strong> now, at the moment, Look!, Listen!</li>
+          <li><strong>(+):</strong> am / is / are + V<strong>ing</strong></li>
+          <li><strong>(−):</strong> am not / isn't / aren't + V<strong>ing</strong></li>
+          <li><strong>(?):</strong> <strong>Am / Is / Are</strong> + подлежащее + V<strong>ing</strong>?</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h4>3. Object Pronouns (Кому? Кого?)</h4>
+        <table class="pronoun-table">
+          <tr><td>I (я) → <strong>me</strong> (мне, меня)</td><td>we (мы) → <strong>us</strong> (нам, нас)</td></tr>
+          <tr><td>you (ты/вы) → <strong>you</strong> (тебе, вам)</td><td>they (они) → <strong>them</strong> (им, их)</td></tr>
+          <tr><td>he (он) → <strong>him</strong> (ему, его)</td><td>she (она) → <strong>her</strong> (ей, её)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="section-title">
+    <div class="section-badge">1</div>
+    <h2>Complete the phone conversation (Present Simple vs. Continuous)</h2>
+  </div>
+
+  <div class="dialogue-card">
+    <div class="dialogue-banner">
+      <!-- Clean Flat SVG Illustration of Phone Call -->
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="16" fill="#DBEAFE"/>
+        <circle cx="24" cy="26" r="8" fill="#2563EB"/>
+        <path d="M12 46C12 39.3726 17.3726 34 24 34C30.6274 34 36 39.3726 36 46" fill="#2563EB"/>
+        <rect x="38" y="16" width="16" height="28" rx="4" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.5"/>
+        <circle cx="46" cy="39" r="1.5" fill="#1E40AF"/>
+        <path d="M43 21H49" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="dialogue-banner-text">
+        <h4>A Busy Evening Call</h4>
+        <p>Выберите верную форму глагола (+, − или ?) в зависимости от ситуации.</p>
+      </div>
+    </div>
+
+    <div class="dialogue-lines">
+      <div class="line-item">
+        <span class="speaker">Alex:</span> Hi, Kate! What 
+        <span class="pill" data-ans="are you doing" data-exp="Вопрос о действии прямо сейчас (now) → Are you doing?">
+          <span class="pill-num">1</span>
+          <span class="opt" onclick="selectPill(this)">do you do</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">are you doing</span>
+        </span> now?
+        <span class="hint-ru">Привет, Кейт! Что ты сейчас делаешь? (?)</span>
+      </div>
+
+      <div class="line-item">
+        <span class="speaker">Kate:</span> Hi! I 
+        <span class="pill" data-ans="am cooking" data-exp="Действие происходит в момент речи → I am cooking.">
+          <span class="pill-num">2</span>
+          <span class="opt" onclick="selectPill(this)">cook</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">am cooking</span>
+        </span> dinner. Usually my husband 
+        <span class="pill" data-ans="makes" data-exp="Слово-маркер usually (обычно) + he → Present Simple (makes).">
+          <span class="pill-num">3</span>
+          <span class="opt" onclick="selectPill(this)">makes</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">is making</span>
+        </span> pasta on Fridays, but today he 
+        <span class="pill" data-ans="isn't working" data-exp="Сегодня (today — временная ситуация) + отрицание → isn't working.">
+          <span class="pill-num">4</span>
+          <span class="opt" onclick="selectPill(this)">doesn't work</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">isn't working</span>
+        </span> from home — he's still in the office.
+        <span class="hint-ru">Я готовлю ужин. Обычно муж готовит пасту по пятницам, но сегодня он не работает из дома. (+ / −)</span>
+      </div>
+
+      <div class="line-item">
+        <span class="speaker">Alex:</span> Oh, I see. 
+        <span class="pill" data-ans="Does he often stay" data-exp="Слово often (часто) + he → вопрос в Present Simple: Does he often stay?">
+          <span class="pill-num">5</span>
+          <span class="opt" onclick="selectPill(this)">Is he often staying</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">Does he often stay</span>
+        </span> late at work?
+        <span class="hint-ru">Он часто задерживается на работе? (?)</span>
+      </div>
+
+      <div class="line-item">
+        <span class="speaker">Kate:</span> No, he 
+        <span class="pill" data-ans="doesn't" data-exp="Краткий ответ на вопрос с Does → No, he doesn't.">
+          <span class="pill-num">6</span>
+          <span class="opt" onclick="selectPill(this)">isn't</span>
+          <span class="sep">/</span>
+          <span class="opt" onclick="selectPill(this)">doesn't</span>
+        </span>. Only on Fridays!
+        <span class="hint-ru">Нет. Только по пятницам! (−)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="section-title">
+    <div class="section-badge" style="background: var(--accent);">2</div>
+    <h2>Choose the correct Object Pronoun (me, you, him, her, us, them)</h2>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Card 1 -->
+    <div class="q-card" data-ans="her" data-exp="My sister = она (she) → объектное местоимение her (ей).">
+      <div class="q-card-top">
+        <div class="q-icon">🎁</div>
+        <div>
+          <p class="q-sentence">7. It's my sister's birthday today. I am buying a gift for ___.</p>
+          <p class="q-sub">Сегодня день рождения сестры. Я покупаю подарок для <strong>неё</strong>.</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">him</button>
+        <button class="choice-btn" onclick="selectBtn(this)">her</button>
+        <button class="choice-btn" onclick="selectBtn(this)">them</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="q-card" data-ans="us" data-exp="We (мы) → объектное местоимение us (нам).">
+      <div class="q-card-top">
+        <div class="q-icon">📸</div>
+        <div>
+          <p class="q-sentence">8. We are standing near the museum. Can you take a photo of ___?</p>
+          <p class="q-sub">Мы стоим возле музея. Можешь сфотографировать <strong>нас</strong>?</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">us</button>
+        <button class="choice-btn" onclick="selectBtn(this)">them</button>
+        <button class="choice-btn" onclick="selectBtn(this)">me</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="q-card" data-ans="him" data-exp="Mark = он (he) → объектное местоимение him (его).">
+      <div class="q-card-top">
+        <div class="q-icon">🎧</div>
+        <div>
+          <p class="q-sentence">9. Mark is listening to music, so he doesn't hear ___.</p>
+          <p class="q-sub">Марк слушает музыку, поэтому он не слышит <strong>меня</strong>. (Внимание: выберите «меня»!)</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">him</button>
+        <button class="choice-btn" onclick="selectBtn(this)">me</button>
+        <button class="choice-btn" onclick="selectBtn(this)">you</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="q-card" data-ans="them" data-exp="My parents = они (they) → объектное местоимение them (им).">
+      <div class="q-card-top">
+        <div class="q-icon">📱</div>
+        <div>
+          <p class="q-sentence">10. My parents live in another city. I call ___ every Sunday.</p>
+          <p class="q-sub">Мои родители живут в другом городе. Я звоню <strong>им</strong> каждое воскресенье.</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">us</button>
+        <button class="choice-btn" onclick="selectBtn(this)">her</button>
+        <button class="choice-btn" onclick="selectBtn(this)">them</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="q-card" data-ans="you" data-exp="Обращение к собеседнику (ты/вы) → объектное местоимение you (тебя/вам).">
+      <div class="q-card-top">
+        <div class="q-icon">☕</div>
+        <div>
+          <p class="q-sentence">11. Are you busy right now? I want to ask ___ one question.</p>
+          <p class="q-sub">Ты сейчас занят? Я хочу задать <strong>тебе</strong> один вопрос.</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">you</button>
+        <button class="choice-btn" onclick="selectBtn(this)">me</button>
+        <button class="choice-btn" onclick="selectBtn(this)">him</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="q-card" data-ans="him" data-exp="Mr. Brown = он (he) → объектное местоимение him (его).">
+      <div class="q-card-top">
+        <div class="q-icon">👨‍🏫</div>
+        <div>
+          <p class="q-sentence">12. Mr. Brown is our new manager. Do you know ___?</p>
+          <p class="q-sub">Мистер Браун — наш новый менеджер. Ты знаешь <strong>его</strong>?</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">her</button>
+        <button class="choice-btn" onclick="selectBtn(this)">him</button>
+        <button class="choice-btn" onclick="selectBtn(this)">us</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="section-title">
+    <div class="section-badge" style="background: #4f46e5;">3</div>
+    <h2>Mixed Practice: Choose the right sentence (+, −, ?)</h2>
+  </div>
+
+  <div class="type-list">
+    <!-- Row 1 -->
+    <div class="type-row" data-ans="She doesn't drink coffee in the evening." data-exp="Отрицание (−) в Present Simple для she строится через doesn't + V1 (drink без -s).">
+      <div class="type-info">
+        <div class="sign-badge sign-minus">−</div>
+        <div>
+          <p class="q-sentence">13. Отрицание (регулярное действие):</p>
+          <p class="q-sub">Она не пьёт кофе по вечерам.</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">She isn't drinking coffee in the evening.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">She doesn't drink coffee in the evening.</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="type-row" data-ans="Why are they looking at us?" data-exp="Вопрос (?) о действии прямо сейчас (Why + are + they + looking) + местоимение us (на нас).">
+      <div class="type-info">
+        <div class="sign-badge sign-quest">?</div>
+        <div>
+          <p class="q-sentence">14. Вопрос (действие прямо сейчас):</p>
+          <p class="q-sub">Почему они смотрят на нас?</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">Why do they look at we?</button>
+        <button class="choice-btn" onclick="selectBtn(this)">Why are they looking at us?</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="type-row" data-ans="He is helping me with my project right now." data-exp="Утверждение (+) о моменте речи (right now) → is helping + местоимение me (мне).">
+      <div class="type-info">
+        <div class="sign-badge sign-plus">+</div>
+        <div>
+          <p class="q-sentence">15. Утверждение (действие прямо сейчас):</p>
+          <p class="q-sub">Он помогает мне с проектом прямо сейчас.</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">He helps me with my project right now.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">He is helping me with my project right now.</button>
+      </div>
+      <div class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Проверить ответы (Check)</button>
+    <button class="btn-main btn-reset" onclick="resetAll()">Сбросить (Reset)</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  // Fix Q9 answer to match Russian prompt ("меня" -> me)
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.q-card');
+    if (cards[2]) {
+      cards[2].setAttribute('data-ans', 'me');
+      cards[2].setAttribute('data-exp', 'I (я) → объектное местоимение me (меня).');
+      cards[2].querySelector('.q-sub').innerHTML = 'Марк слушает музыку, поэтому он не слышит <strong>меня</strong>.';
+    }
+  });
+
+  function toggleCheat() {
+    const body = document.getElementById('cheat-body');
+    const btn = document.getElementById('cheat-btn');
+    if (body.style.display === 'none') {
+      body.style.display = 'grid';
+      btn.innerText = 'Свернуть';
+    } else {
+      body.style.display = 'none';
+      btn.innerText = 'Показать';
+    }
+  }
+
+  function selectPill(el) {
+    const pill = el.parentElement;
+    pill.querySelectorAll('.opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function selectBtn(btn) {
+    const group = btn.parentElement;
+    group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const card = group.parentElement;
+    const fb = card.querySelector('.feedback-msg');
+    if (fb) fb.style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 15;
+
+    // Task 1: Pills
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 2 & 3: Cards and Rows
+    document.querySelectorAll('.q-card, .type-row').forEach(item => {
+      const ans = item.getAttribute('data-ans');
+      const exp = item.getAttribute('data-exp');
+      const sel = item.querySelector('.choice-btn.selected');
+      const fb = item.querySelector('.feedback-msg');
+
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.backgroundColor = '#dcfce7';
+            fb.style.color = '#166534';
+            fb.innerHTML = '✅ Верно! ' + exp;
+          }
+        } else {
+          sel.classList.add('wrong');
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.backgroundColor = '#fee2e2';
+            fb.style.color = '#991b1b';
+            fb.innerHTML = '❌ Ошибка. Правильный ответ: <strong>' + ans + '</strong>. ' + exp;
+          }
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.backgroundColor = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerHTML = `🎉 Отличный результат! ${score} из ${total} баллов! Все темы усвоены безупречно.`;
+    } else if (score >= 10) {
+      banner.style.backgroundColor = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerHTML = `👍 Хорошая работа! Ваш результат: ${score} из ${total}. Посмотрите пояснения к красным ответам.`;
+    } else {
+      banner.style.backgroundColor = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerHTML = `📚 Результат: ${score} из ${total}. Откройте шпаргалку вверху страницы и попробуйте исправить ошибки!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt, .choice-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-msg').forEach(fb => {
+      fb.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
