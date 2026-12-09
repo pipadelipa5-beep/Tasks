@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days of the Week — Интерактивное задание для детей</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+    color: #1e293b;
+    padding: 20px 14px 48px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 26px 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    border: 4px solid #fde047;
+  }
+
+  /* Header */
+  .hero-header {
+    background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+    border-radius: 22px;
+    padding: 20px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+  }
+
+  .hero-icons {
+    font-size: 36px;
+    letter-spacing: 8px;
+    margin-bottom: 6px;
+  }
+
+  .hero-header h1 {
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    margin-bottom: 4px;
+  }
+
+  .hero-header p {
+    font-size: 15.5px;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+
+  /* Student Info */
+  .student-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .student-field {
+    flex: 1;
+    min-width: 200px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: #475569;
+    font-size: 15px;
+  }
+
+  .student-field input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    width: 100%;
+    outline: none;
+  }
+
+  /* Cheat Sheet */
+  details.cheatsheet {
+    background: #fefce8;
+    border: 2px solid #facc15;
+    border-radius: 20px;
+    padding: 15px 18px;
+    margin-bottom: 26px;
+  }
+
+  details.cheatsheet summary {
+    font-weight: 900;
+    font-size: 16px;
+    color: #854d0e;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.cheatsheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .days-train {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+
+  .day-badge {
+    background: #ffffff;
+    border: 2px solid #fde047;
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .day-badge.weekend {
+    background: #fff1f2;
+    border-color: #fda4af;
+  }
+
+  .day-en {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #1e293b;
+  }
+
+  .day-badge.weekend .day-en {
+    color: #be123c;
+  }
+
+  .day-ru {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .cheat-tip {
+    margin-top: 12px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #fde047;
+    font-size: 14px;
+    font-weight: 700;
+    color: #713f12;
+  }
+
+  /* Task Headers */
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .task-badge {
+    background: #8b5cf6;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .task-header h2 {
+    font-size: 19px;
+    font-weight: 900;
+    color: #1e293b;
+  }
+
+  /* Task 1: Story Block */
+  .story-card {
+    background: #f3e8ff;
+    border: 2px solid #c084fc;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 28px;
+    font-size: 17.5px;
+    line-height: 2.3;
+    color: #3b0764;
+    font-weight: 700;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    padding: 2px 6px;
+    margin: 2px 4px;
+    vertical-align: middle;
+    box-shadow: 0 2px 6px rgba(168, 85, 247, 0.15);
+  }
+
+  .pill-num {
+    background: #f3e8ff;
+    color: #6b21a8;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .opt {
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    color: #581c87;
+    font-weight: 800;
+    transition: all 0.15s;
+    user-select: none;
+    font-size: 16px;
+  }
+
+  .opt:hover {
+    background: #faf5ff;
+  }
+
+  .opt.selected {
+    background: #9333ea;
+    color: #ffffff;
+  }
+
+  .sep {
+    color: #d8b4fe;
+    font-weight: 900;
+    margin: 0 2px;
+  }
+
+  .inline-hint {
+    font-size: 13px;
+    color: #6b21a8;
+    background: #e9d5ff;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+    line-height: 1.4;
+  }
+
+  /* Task 2: Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .q-emoji {
+    font-size: 32px;
+    background: #ffffff;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .q-sentence {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .q-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex: 1;
+    min-width: 95px;
+    text-align: center;
+  }
+
+  .choice-btn:hover {
+    border-color: #3b82f6;
+  }
+
+  .choice-btn.selected {
+    background: #3b82f6;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Task 3: Spelling Detective */
+  .spell-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .spell-card {
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .spell-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #9a3412;
+    margin-bottom: 10px;
+  }
+
+  .spell-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .spell-btn {
+    background: #ffffff;
+    border: 2px solid #fed7aa;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #7c2d12;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+
+  .spell-btn:hover {
+    border-color: #f97316;
+  }
+
+  .spell-btn.selected {
+    background: #ea580c;
+    border-color: #c2410c;
+    color: #ffffff;
+  }
+
+  /* Validation States */
+  .correct {
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  .feedback-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Controls & Score */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 900;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    transition: transform 0.1s;
+  }
+
+  .btn-main:active {
+    transform: scale(0.97);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 15px 22px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="hero-header">
+    <div class="hero-icons">📅 🚂 ☀️ 🌈</div>
+    <h1>Days of the Week!</h1>
+    <p>Учим и тренируем все 7 дней недели на английском</p>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-bar">
+    <div class="student-field">🧒 Имя: <input type="text" placeholder="Напиши своё имя"></div>
+    <div class="student-field">📅 День: <input type="text" placeholder="Какой сегодня день?"></div>
+  </div>
+
+  <!-- Cheat Sheet -->
+  <details class="cheatsheet" open>
+    <summary>
+      <span>📖 Шпаргалка: Паровозик дней недели (нажми, чтобы свернуть)</span>
+      <span>▼</span>
+    </summary>
+    <div class="days-train">
+      <div class="day-badge">
+        <div class="day-en">1. Monday</div>
+        <div class="day-ru">Понедельник</div>
+      </div>
+      <div class="day-badge">
+        <div class="day-en">2. Tuesday</div>
+        <div class="day-ru">Вторник</div>
+      </div>
+      <div class="day-badge">
+        <div class="day-en">3. Wednesday</div>
+        <div class="day-ru">Среда</div>
+      </div>
+      <div class="day-badge">
+        <div class="day-en">4. Thursday</div>
+        <div class="day-ru">Четверг</div>
+      </div>
+      <div class="day-badge">
+        <div class="day-en">5. Friday</div>
+        <div class="day-ru">Пятница</div>
+      </div>
+      <div class="day-badge weekend">
+        <div class="day-en">6. Saturday</div>
+        <div class="day-ru">Суббота 🎉</div>
+      </div>
+      <div class="day-badge weekend">
+        <div class="day-en">7. Sunday</div>
+        <div class="day-ru">Воскресенье ☀️</div>
+      </div>
+    </div>
+    <div class="cheat-tip">
+      💡 <b>Важно:</b> В английском языке все дни недели всегда пишутся с <b>БОЛЬШОЙ буквы</b>, а перед ними ставится предлог <b>on</b> (например: <i>on Monday</i> — в понедельник)!
+    </div>
+  </details>
+
+  <!-- TASK 1 -->
+  <div class="task-header">
+    <div class="task-badge">1</div>
+    <h2>Неделя котёнка Макса (выбери нужный день недели)</h2>
+  </div>
+
+  <div class="story-card">
+    Hello! I am Max the cat. My week starts on 
+    <span class="pill" data-ans="Monday">
+      <span class="pill-num">1</span>
+      <span class="opt" onclick="pickPill(this)">Monday</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">Friday</span>
+    </span>
+    <span class="inline-hint">понедельник (1-й день)</span>! On 
+    <span class="pill" data-ans="Wednesday">
+      <span class="pill-num">2</span>
+      <span class="opt" onclick="pickPill(this)">Wednesday</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">Sunday</span>
+    </span>
+    <span class="inline-hint">среда (середина недели)</span> I play with my ball. On 
+    <span class="pill" data-ans="Friday">
+      <span class="pill-num">3</span>
+      <span class="opt" onclick="pickPill(this)">Tuesday</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">Friday</span>
+    </span>
+    <span class="inline-hint">пятница (перед выходными)</span> I eat yummy fish. Then come the weekends: 
+    <span class="pill" data-ans="Saturday">
+      <span class="pill-num">4</span>
+      <span class="opt" onclick="pickPill(this)">Thursday</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">Saturday</span>
+    </span>
+    <span class="inline-hint">суббота</span> and 
+    <span class="pill" data-ans="Sunday">
+      <span class="pill-num">5</span>
+      <span class="opt" onclick="pickPill(this)">Sunday</span>
+      <span class="sep">/</span>
+      <span class="opt" onclick="pickPill(this)">Monday</span>
+    </span>
+    <span class="inline-hint">воскресенье</span>! I sleep all day!
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="task-header">
+    <div class="task-badge">2</div>
+    <h2>Что идёт дальше или перед этим? Выбери день!</h2>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Q6 -->
+    <div class="q-card" data-ans="Tuesday" data-explain="После понедельника (Monday) идёт вторник — Tuesday.">
+      <div class="q-top">
+        <div class="q-emoji">➡️</div>
+        <div>
+          <div class="q-hint">Какой день идёт ПОСЛЕ понедельника?</div>
+          <div class="q-sentence">6. Monday ➔ ________</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Tuesday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Thursday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-ans="Thursday" data-explain="Между средой (Wednesday) и пятницей (Friday) стоит четверг — Thursday.">
+      <div class="q-top">
+        <div class="q-emoji">🧩</div>
+        <div>
+          <div class="q-hint">Какой день спрятался посередине?</div>
+          <div class="q-sentence">7. Wednesday ➔ ________ ➔ Friday</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Tuesday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Thursday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card" data-ans="Saturday" data-explain="Перед воскресеньем (Sunday) идёт суббота — Saturday.">
+      <div class="q-top">
+        <div class="q-emoji">⬅️</div>
+        <div>
+          <div class="q-hint">Какой день идёт ПЕРЕД воскресеньем?</div>
+          <div class="q-sentence">8. ________ ➔ Sunday</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Saturday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Monday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card" data-ans="Wednesday" data-explain="Среда по-английски — Wednesday.">
+      <div class="q-top">
+        <div class="q-emoji">🎒</div>
+        <div>
+          <div class="q-hint">Переведи: «У меня спорт в среду»</div>
+          <div class="q-sentence">9. I have sport on ________.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Wednesday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Friday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card" data-ans="Sunday" data-explain="Воскресенье — Sunday (от слова Sun — солнце!).">
+      <div class="q-top">
+        <div class="q-emoji">☀️</div>
+        <div>
+          <div class="q-hint">Переведи: «Мы гуляем в парке в воскресенье»</div>
+          <div class="q-sentence">10. We walk in the park on ________.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Saturday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Sunday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card" data-ans="Friday" data-explain="Пятница — 5-й день недели: Friday.">
+      <div class="q-top">
+        <div class="q-emoji">🖐️</div>
+        <div>
+          <div class="q-hint">Какой день пятый по счёту?</div>
+          <div class="q-sentence">11. Day №5 is ________.</div>
+        </div>
+      </div>
+      <div class="q-options">
+        <button class="choice-btn" onclick="pickBtn(this)">Thursday</button>
+        <button class="choice-btn" onclick="pickBtn(this)">Friday</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="task-header">
+    <div class="task-badge">3</div>
+    <h2>Детектив букв: найди слово БЕЗ ошибки!</h2>
+  </div>
+
+  <div class="spell-grid">
+    <!-- Q12 -->
+    <div class="spell-card" data-ans="Wednesday">
+      <div class="spell-title">12. Среда (осторожно, тихая буква «d»!):</div>
+      <div class="spell-options">
+        <button class="spell-btn" onclick="pickSpell(this)">Wensday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Wednesday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Wednsday</button>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="spell-card" data-ans="Tuesday">
+      <div class="spell-title">13. Вторник (начинается с «Tue»):</div>
+      <div class="spell-options">
+        <button class="spell-btn" onclick="pickSpell(this)">Tuesday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Tusday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Teusday</button>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="spell-card" data-ans="Thursday">
+      <div class="spell-title">14. Четверг (начинается с «Th»):</div>
+      <div class="spell-options">
+        <button class="spell-btn" onclick="pickSpell(this)">Fursday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Thirsday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Thursday</button>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="spell-card" data-ans="Saturday">
+      <div class="spell-title">15. Суббота:</div>
+      <div class="spell-options">
+        <button class="spell-btn" onclick="pickSpell(this)">Saterday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Saturday</button>
+        <button class="spell-btn" onclick="pickSpell(this)">Suturday</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="controls">
+    <button class="btn-main" onclick="checkAll()">Проверить ответы ✨</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickBtn(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+    const note = parent.parentElement.querySelector('.feedback-note');
+    if (note) note.style.display = 'none';
+  }
+
+  function pickSpell(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.spell-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 15;
+
+    // Task 1
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 2
+    document.querySelectorAll('.q-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const explain = card.getAttribute('data-explain');
+      const sel = card.querySelector('.choice-btn.selected');
+      const note = card.querySelector('.feedback-note');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          note.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 Подсказка: ' + explain;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    // Task 3
+    document.querySelectorAll('.spell-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const sel = card.querySelector('.spell-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerHTML = `🏆 Ура! ${score} из ${total}! Ты знаешь все дни недели на отлично!`;
+    } else if (score >= 10) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerHTML = `👍 Молодец! ${score} из ${total}! Попробуй исправить красные ответы.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerHTML = `💪 Результат: ${score} из ${total}. Загляни в паровозик дней недели наверху и попробуй снова!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt, .choice-btn, .spell-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-note').forEach(n => n.style.display = 'none');
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
