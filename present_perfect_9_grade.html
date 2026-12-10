@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Perfect Mastery • 9 класс</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0f172a;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.14) 0px, transparent 50%);
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 28px 16px 60px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 820px;
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    font-size: 14.5px;
+    color: #94a3b8;
+  }
+
+  .student-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field input {
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    width: 130px;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #38bdf8;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+
+  details.cheat-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #1e293b;
+  }
+
+  .rule-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+
+  .rule-box h4 {
+    color: #ffffff;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .code-inline {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0f172a;
+    color: #34d399;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+
+  /* Заголовки секций */
+  .task-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+
+  .task-num {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .task-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  /* Карточки заданий */
+  .items-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .q-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .q-sentence {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #f1f5f9;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .q-context {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+
+  /* Интерактивные пилюли внутри текста */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+
+  .pill-opt {
+    cursor: pointer;
+    padding: 2px 10px;
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .pill-opt:hover {
+    background: #334155;
+  }
+
+  .pill-opt.selected {
+    background: #38bdf8;
+    color: #0f172a;
+  }
+
+  .pill-sep {
+    color: #64748b;
+    margin: 0 3px;
+  }
+
+  /* Кнопки выбора варианта */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    color: #e2e8f0;
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+
+  .choice-btn:hover {
+    border-color: #38bdf8;
+    background: #263349;
+  }
+
+  .choice-btn.selected {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #0f172a;
+  }
+
+  /* Поле для ручного ввода в 3-м задании */
+  .inline-input {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 9px;
+    padding: 5px 12px;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    width: 230px;
+    max-width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .inline-input:focus {
+    border-color: #38bdf8;
+  }
+
+  /* Подсветка результатов */
+  .correct {
+    background: #10b981 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+  }
+
+  .explain {
+    display: none;
+    margin-top: 10px;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    line-height: 1.45;
+  }
+
+  .explain.err {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+  }
+
+  .explain.ok {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+  }
+
+  /* Панель действий */
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    transition: transform 0.1s;
+  }
+
+  .btn-submit:active {
+    transform: scale(0.98);
+  }
+
+  .btn-clear {
+    background: #334155;
+    color: #e2e8f0;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #result-panel {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="tag-pill">Grammar Practice • 9 класс</div>
+      <h1>Present Perfect: Result, Been/Gone, Just/Already/Yet</h1>
+      <p>Закрепление пройденного материала (по мотивам Murphy Unit 7)</p>
+    </div>
+    <div class="student-inputs">
+      <div class="field">Имя: <input type="text" placeholder="Ученик"></div>
+      <div class="field">Дата: <input type="text" placeholder="ДД.ММ.ГГ"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="cheat-sheet" open>
+    <summary>
+      <span>⚡ Шпаргалка по теме (нажми, чтобы свернуть/развернуть)</span>
+      <span>▼</span>
+    </summary>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h4>1. Формула времени</h4>
+        <span class="code-inline">have / has + V3 (-ed)</span><br>
+        Действие произошло в прошлом, но <b>результат виден сейчас</b> (время не важно).<br>
+        <em>I've lost my keys.</em> (Я потерял ключи — и сейчас не могу войти.)
+      </div>
+      <div class="rule-box">
+        <h4>2. Been vs Gone</h4>
+        <b>gone to</b> — уехал / ушёл и <b>всё ещё там</b> (не вернулся).<br>
+        <b>been to</b> — съездил / сходил и <b>уже вернулся</b> обратно.
+      </div>
+      <div class="rule-box">
+        <h4>3. Just / Already / Yet</h4>
+        <span class="code-inline">just</span> (только что) и <span class="code-inline">already</span> (уже) ставятся <b>перед V3</b>.<br>
+        <span class="code-inline">yet</span> (ещё / уже) — в <b>конце</b> отрицаний и вопросов.
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1: Been vs Gone -->
+  <div class="task-head">
+    <div class="task-num">TASK 1</div>
+    <h2>Been или Gone? Выбери правильное слово по смыслу.</h2>
+  </div>
+
+  <div class="items-stack">
+    <div class="q-card" data-type="pill" data-ans="gone" data-exp="Родители в отпуске в Италии прямо сейчас — они ещё не вернулись, поэтому gone.">
+      <div class="q-sentence">
+        1. My parents are on holiday. They've
+        <span class="pill">
+          <span class="pill-opt" onclick="selectPill(this)">been</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="selectPill(this)">gone</span>
+        </span> to Italy.
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="been" data-exp="Человек говорит «Привет!» и показывает покупки — значит, он уже вернулся из магазина (been).">
+      <div class="q-sentence">
+        2. Hello! I've just
+        <span class="pill">
+          <span class="pill-opt" onclick="selectPill(this)">been</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="selectPill(this)">gone</span>
+        </span> to the shops. I've bought lots of things.
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="gone" data-exp="Том вернётся только через час — сейчас его нет на месте, поэтому gone.">
+      <div class="q-sentence">
+        3. Tom has just
+        <span class="pill">
+          <span class="pill-opt" onclick="selectPill(this)">been</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="selectPill(this)">gone</span>
+        </span> out. He'll be back in about an hour.
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="been" data-exp="Собеседник уже пришёл (хоть и опоздал). Вопрос «Где ты был?» — Where have you been?">
+      <div class="q-sentence">
+        4. You're very late. Where have you
+        <span class="pill">
+          <span class="pill-opt" onclick="selectPill(this)">been</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="selectPill(this)">gone</span>
+        </span>?
+      </div>
+      <div class="explain"></div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 2: Ситуации с just, already, yet и +/-/? -->
+  <div class="task-head">
+    <div class="task-num">TASK 2</div>
+    <h2>Выбери грамматически точную реплику для каждой ситуации.</h2>
+  </div>
+
+  <div class="items-stack">
+    <div class="q-card" data-type="btn" data-ans="I've forgotten my password." data-exp="Результат в настоящем (не могу войти) + 3-я форма глагола forget → forgotten.">
+      <div class="q-context">5. Ситуация: Ты пытаешься зайти на сайт, но не получается (I / forget / my password).</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">I've forgot my password.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I've forgotten my password.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I forgotten my password.</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="he hasn't replied." data-exp="Для he используем вспомогательный глагол has (в отрицании hasn't) + V3 replied.">
+      <div class="q-context">6. Ситуация: Утром ты отправил Джо письмо, но ответа до сих пор нет (he / not / reply).</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">he haven't replied.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">he didn't replied.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">he hasn't replied.</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="Has your course started yet?" data-exp="В вопросах has/have выносится перед подлежащим (your course = it → Has), а yet ставится в конец.">
+      <div class="q-context">7. Вопрос другу: «Твой курс уже начался?» (your course / start / yet?)</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">Has your course started yet?</button>
+        <button class="choice-btn" onclick="selectBtn(this)">Have your course started yet?</button>
+        <button class="choice-btn" onclick="selectBtn(this)">Your course has started yet?</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="I haven't finished yet." data-exp="Официант хочет унести тарелку, но ты ещё не доел. Отрицание + yet в конце предложения.">
+      <div class="q-context">8. В ресторане официант тянется за твоей тарелкой. Ты говоришь: «Подождите минуту! Я ещё не закончил».</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">I haven't finished already.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I haven't finished yet.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I didn't finish just.</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="I've already done it." data-exp="Ты забронировал столик заранее, раньше, чем друг успел предложить. Используем already перед V3 (done).">
+      <div class="q-context">9. Ты уже позвонил в ресторан и забронировал столик. Друг спрашивает: «Мне позвонить забронировать?» Ты отвечаешь: «Нет, я уже это сделал».</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">I've already done it.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I've done it yet.</button>
+        <button class="choice-btn" onclick="selectBtn(this)">I already did it yet.</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="Have you found one yet?" data-exp="Вопрос об ожидаемом результате (нашла ли она уже квартиру?): Have you + V3 (found) + yet в конце.">
+      <div class="q-context">10. Лиза ищет квартиру. Ты встречаешь её и спрашиваешь: «Ты уже нашла (её)?» (find)</div>
+      <div class="btn-group">
+        <button class="choice-btn" onclick="selectBtn(this)">Have you find one yet?</button>
+        <button class="choice-btn" onclick="selectBtn(this)">Have you found one yet?</button>
+        <button class="choice-btn" onclick="selectBtn(this)">Did you found one already?</button>
+      </div>
+      <div class="explain"></div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 3: Ручной ввод формы глагола -->
+  <div class="task-head">
+    <div class="task-num">TASK 3</div>
+    <h2>Раскрой скобки в Present Perfect (впиши слова вручную).</h2>
+  </div>
+
+  <div class="items-stack">
+    <div class="q-card" data-type="text" data-ans="has changed|’s changed|'s changed" data-exp="The weather = it → has changed (погода изменилась, сейчас холоднее).">
+      <div class="q-sentence">
+        11. The weather <input type="text" class="inline-input" placeholder="впиши глагол..."> (change). It's colder now.
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="have you seen" data-exp="Вопрос к you: Have you seen...? (3-я форма глагола see — seen).">
+      <div class="q-sentence">
+        12. I can't find my bag. <input type="text" class="inline-input" placeholder="you / see / it"> (you / see) it anywhere?
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="hasn't decided|has not decided" data-exp="Отрицание для he: he hasn't decided yet (3-я форма decide — decided).">
+      <div class="q-sentence">
+        13. Paul doesn't know what he's going to do. He <input type="text" class="inline-input" placeholder="not / decide"> (not / decide) yet.
+      </div>
+      <div class="explain"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="has just gone|’s just gone|'s just gone" data-exp="Джо вышел 5 минут назад (только что): he has just gone out (go → went → gone).">
+      <div class="q-sentence">
+        14. Joe goes out. Five minutes later someone calls. You say: I'm afraid he <input type="text" class="inline-input" placeholder="just / go"> (just / go) out.
+      </div>
+      <div class="explain"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-submit" onclick="checkWorksheet()">Проверить работу ⚡</button>
+    <button class="btn-clear" onclick="resetWorksheet()">Сбросить</button>
+  </div>
+
+  <div id="result-panel"></div>
+</div>
+
+<script>
+  function selectPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.pill-opt').forEach(opt => opt.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function selectBtn(btn) {
+    const group = btn.parentElement;
+    group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function normalize(str) {
+    return str
+      .toLowerCase()
+      .replace(/[’`]/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function checkWorksheet() {
+    let score = 0;
+    const cards = document.querySelectorAll('.q-card');
+    const total = cards.length;
+
+    cards.forEach(card => {
+      const type = card.getAttribute('data-type');
+      const ans = card.getAttribute('data-ans');
+      const exp = card.getAttribute('data-exp');
+      const expBox = card.querySelector('.explain');
+      expBox.style.display = 'none';
+      expBox.className = 'explain';
+
+      if (type === 'pill') {
+        const sel = card.querySelector('.pill-opt.selected');
+        if (sel) {
+          if (sel.innerText.trim() === ans) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            expBox.style.display = 'block';
+            expBox.classList.add('err');
+            expBox.innerText = '❌ Ошибка: ' + exp;
+          }
+        }
+      } else if (type === 'btn') {
+        const sel = card.querySelector('.choice-btn.selected');
+        if (sel) {
+          if (sel.innerText.trim() === ans) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            expBox.style.display = 'block';
+            expBox.classList.add('err');
+            expBox.innerText = '❌ Ошибка: ' + exp;
+          }
+        }
+      } else if (type === 'text') {
+        const inp = card.querySelector('.inline-input');
+        inp.classList.remove('correct', 'wrong');
+        const userVal = normalize(inp.value);
+        const validOptions = ans.split('|').map(normalize);
+
+        if (userVal !== '') {
+          if (validOptions.includes(userVal)) {
+            inp.classList.add('correct');
+            score++;
+          } else {
+            inp.classList.add('wrong');
+            expBox.style.display = 'block';
+            expBox.classList.add('err');
+            expBox.innerText = `❌ Правильный ответ: ${ans.split('|')[0]}. (${exp})`;
+          }
+        }
+      }
+    });
+
+    const panel = document.getElementById('result-panel');
+    panel.style.display = 'block';
+    if (score === total) {
+      panel.style.background = 'rgba(16, 185, 129, 0.2)';
+      panel.style.border = '1px solid #10b981';
+      panel.style.color = '#6ee7b7';
+      panel.innerText = `🔥 Идеально! ${score} из ${total}! Тема Present Perfect освоена на 100%.`;
+    } else if (score >= 10) {
+      panel.style.background = 'rgba(245, 158, 11, 0.2)';
+      panel.style.border = '1px solid #f59e0b';
+      panel.style.color = '#fcd34d';
+      panel.innerText = `👍 Хороший результат: ${score} из ${total}. Разбери красные карточки и исправь ошибки!`;
+    } else {
+      panel.style.background = 'rgba(239, 68, 68, 0.2)';
+      panel.style.border = '1px solid #ef4444';
+      panel.style.color = '#fca5a5';
+      panel.innerText = `💪 Пока ${score} из ${total}. Посмотри шпаргалку наверху, прочитай подсказки и попробуй снова!`;
+    }
+  }
+
+  function resetWorksheet() {
+    document.querySelectorAll('.pill-opt, .choice-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.inline-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.explain').forEach(ex => {
+      ex.style.display = 'none';
+    });
+    document.getElementById('result-panel').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
