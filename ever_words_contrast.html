@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoever, Whatever, Wherever, Whichever vs Who, What, Where</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #13111c;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+      radial-gradient(at 90% 90%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
+    color: #f3f4f6;
+    min-height: 100vh;
+    padding: 28px 16px 60px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 840px;
+    width: 100%;
+    background: #1e1b2e;
+    border: 1px solid #312c4a;
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid #312c4a;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: rgba(167, 139, 250, 0.16);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .header p {
+    font-size: 14.5px;
+    color: #9ca3af;
+  }
+
+  .student-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    background: #13111c;
+    border: 1px solid #312c4a;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    width: 125px;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #13111c;
+    border: 1px solid #312c4a;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #c4b5fd;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+
+  details.cheat-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13.5px;
+  }
+
+  .compare-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #1e1b2e;
+    color: #a78bfa;
+    border-bottom: 1px solid #312c4a;
+  }
+
+  .compare-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #26223a;
+    color: #d1d5db;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    color: #f472b6;
+    font-weight: 700;
+  }
+
+  .mono-blue {
+    font-family: 'JetBrains Mono', monospace;
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  /* Секции заданий */
+  .task-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+
+  .task-badge {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .task-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .q-card {
+    background: #13111c;
+    border: 1px solid #312c4a;
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #f3f4f6;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .q-hint {
+    font-size: 13.5px;
+    color: #9ca3af;
+    margin-bottom: 10px;
+  }
+
+  /* Встроенный переключатель */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #1e1b2e;
+    border: 1.5px solid #4c446e;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+
+  .pill-opt {
+    cursor: pointer;
+    padding: 2px 10px;
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e5e7eb;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .pill-opt:hover {
+    background: #312c4a;
+  }
+
+  .pill-opt.selected {
+    background: #a78bfa;
+    color: #13111c;
+  }
+
+  .pill-sep {
+    color: #6b7280;
+    margin: 0 3px;
+  }
+
+  /* Кнопки выбора */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    background: #1e1b2e;
+    border: 1.5px solid #4c446e;
+    color: #e5e7eb;
+    border-radius: 11px;
+    padding: 8px 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: #a78bfa;
+    background: #28233d;
+  }
+
+  .opt-btn.selected {
+    background: #a78bfa;
+    border-color: #a78bfa;
+    color: #13111c;
+  }
+
+  /* Поле для ввода */
+  .word-input {
+    background: #1e1b2e;
+    border: 1.5px solid #4c446e;
+    border-radius: 9px;
+    padding: 4px 12px;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    width: 170px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .word-input:focus {
+    border-color: #f472b6;
+  }
+
+  /* Результаты */
+  .correct {
+    background: #10b981 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    line-height: 1.45;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+    transition: transform 0.1s;
+  }
+
+  .btn-check:active {
+    transform: scale(0.98);
+  }
+
+  .btn-reset {
+    background: #312c4a;
+    color: #e5e7eb;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="badge-top">Grammar Contrast • -ever Words</div>
+      <h1>Whoever, Whatever, Wherever, Whichever vs Who, What, Where</h1>
+      <p>Учимся отличать конкретные вопросы/указания от слов со значением «любой / неважно какой»</p>
+    </div>
+    <div class="student-inputs">
+      <div class="field">Имя: <input type="text" placeholder="Ученик"></div>
+      <div class="field">Дата: <input type="text" placeholder="ДД.ММ.ГГ"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="cheat-sheet" open>
+    <summary>
+      <span>💡 Шпаргалка: в чём разница? (нажми, чтобы свернуть)</span>
+      <span>▼</span>
+    </summary>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Обычные слова (конкретика)</th>
+          <th>Слова с -ever («всё равно / любой»)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mono-blue">who</span> — кто (конкретный человек)<br><em>Do you know <b>who</b> called?</em></td>
+          <td><span class="mono">whoever</span> — кто бы ни / любой, кто<br><em><b>Whoever</b> calls, tell them I'm busy.</em></td>
+        </tr>
+        <tr>
+          <td><span class="mono-blue">what</span> — что (конкретная вещь/факт)<br><em>I didn't hear <b>what</b> she said.</em></td>
+          <td><span class="mono">whatever</span> — что бы ни / всё, что угодно<br><em>Order <b>whatever</b> you want from the menu.</em></td>
+        </tr>
+        <tr>
+          <td><span class="mono-blue">where</span> — где / куда (конкретное место)<br><em>This is the cafe <b>where</b> we met.</em></td>
+          <td><span class="mono">wherever</span> — где бы ни / куда угодно<br><em>Sit <b>wherever</b> you like!</em></td>
+        </tr>
+        <tr>
+          <td><span class="mono-blue">which</span> — который (выбор из конкретных)<br><em>Tell me <b>which</b> bag is yours.</em></td>
+          <td><span class="mono">whichever</span> — какой бы ни / любой из предложенных вариантов<br><em>There are two cakes. Take <b>whichever</b> you prefer.</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <!-- TASK 1: Контраст обычных слов и -ever -->
+  <div class="task-head">
+    <div class="task-badge">TASK 1</div>
+    <h2>Конкретно или «неважно / любой»? Выбери нужное слово в предложении.</h2>
+  </div>
+
+  <div class="cards-list">
+    <div class="q-card" data-type="pill" data-ans="who" data-exp="Речь о конкретном человеке: «Я не знаю, КТО разбил окно» → who.">
+      <div class="q-text">
+        1. I don't know
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">who</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">whoever</span>
+        </span> broke the window, but we need to fix it.
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="Whoever" data-exp="Неважно, кто именно это сделал («Кто бы ни разбил окно, ему придётся заплатить») → Whoever.">
+      <div class="q-text">
+        2.
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">Who</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">Whoever</span>
+        </span> broke that window will have to pay for it!
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="wherever" data-exp="Свободный выбор без ограничений: «Можешь сесть КУДА УГОДНО» → wherever.">
+      <div class="q-text">
+        3. The hall is almost empty. You can sit
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">where</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">wherever</span>
+        </span> you want.
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="where" data-exp="Конкретное место: «Ты помнишь, ГДЕ мы оставили машину?» → where.">
+      <div class="q-text">
+        4. Do you remember
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">where</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">wherever</span>
+        </span> we parked the car?
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="what" data-exp="Речь о конкретных словах учителя: «Повтори, ЧТО он только что сказал» → what.">
+      <div class="q-text">
+        5. Could you repeat
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">what</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">whatever</span>
+        </span> the teacher just said?
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="pill" data-ans="whatever" data-exp="«Делай ЧТО ХОЧЕШЬ / что бы ты ни решил, я тебя поддержу» → whatever.">
+      <div class="q-text">
+        6. It's your decision. Do
+        <span class="pill">
+          <span class="pill-opt" onclick="pickPill(this)">what</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-opt" onclick="pickPill(this)">whatever</span>
+        </span> you think is best, and I'll support you.
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TASK 2: Выбор из 4 слов -->
+  <div class="task-head">
+    <div class="task-badge">TASK 2</div>
+    <h2>Выбери подходящее по смыслу слово (обращай внимание на ограниченный выбор!).</h2>
+  </div>
+
+  <div class="cards-list">
+    <div class="q-card" data-type="btn" data-ans="whichever" data-exp="Есть выбор из ограниченного числа вариантов (вторник или среда — two days) → используем whichever.">
+      <div class="q-hint">7. We can meet on Tuesday or Wednesday — ________ day is better for you. (выбор из двух дней)</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">whatever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whichever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">wherever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whoever</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="wherever" data-exp="Речь о месте («Куда бы он ни поехал, везде берёт камеру») → wherever.">
+      <div class="q-hint">8. Mark loves photography. He takes his camera ________ he goes.</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">where</button>
+        <button class="opt-btn" onclick="pickBtn(this)">wherever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whichever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whoever</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="Whoever" data-exp="Речь о человеке («Кто бы ни пришёл к двери, не открывай») → Whoever.">
+      <div class="q-hint">9. ________ comes to the door, don't open it! I'm not expecting anyone.</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">Who</button>
+        <button class="opt-btn" onclick="pickBtn(this)">Whatever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">Whoever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">Whichever</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="whichever" data-exp="Выбор из конкретных трёх книг на столе (three books) → whichever.">
+      <div class="q-hint">10. There are three books on the table. You can borrow ________ one you like.</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">what</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whatever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whichever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">wherever</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="btn" data-ans="what" data-exp="Конкретный вопрос/уточнение: «Я не совсем понимаю, ЧТО ты имеешь в виду» → what.">
+      <div class="q-hint">11. Sorry, I don't quite understand ________ you mean. Can you explain?</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">what</button>
+        <button class="opt-btn" onclick="pickBtn(this)">whatever</button>
+        <button class="opt-btn" onclick="pickBtn(this)">who</button>
+        <button class="opt-btn" onclick="pickBtn(this)">where</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TASK 3: Ввод слова с клавиатуры -->
+  <div class="task-head">
+    <div class="task-badge">TASK 3</div>
+    <h2>Впиши подходящее слово самостоятельно (who, what, where или слова с -ever).</h2>
+  </div>
+
+  <div class="cards-list">
+    <div class="q-card" data-type="text" data-ans="whatever" data-exp="«Ешь всё, что захочешь / что бы ты ни захотел» (нет списка из 2-3 блюд) → whatever.">
+      <div class="q-text">
+        12. Help yourself! Eat <input type="text" class="word-input" placeholder="слово..."> you want from the fridge.
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="who" data-exp="Конкретный человек: «Девушка, КОТОРАЯ живёт по соседству — врач» → who.">
+      <div class="q-text">
+        13. The girl <input type="text" class="word-input" placeholder="слово..."> lives next door is a doctor.
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="wherever" data-exp="«Куда бы я ни спрятал ключи, моя собака их находит» → wherever.">
+      <div class="q-text">
+        14. <input type="text" class="word-input" placeholder="слово..."> I hide my keys, my dog always finds them!
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q-card" data-type="text" data-ans="whichever" data-exp="Выбор между двумя конкретными дорогами (two roads) → whichever.">
+      <div class="q-text">
+        15. Both roads lead to the station. Take <input type="text" class="word-input" placeholder="слово..."> road is shorter.
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-check" onclick="gradeAll()">Проверить ответы ✨</button>
+    <button class="btn-reset" onclick="clearAll()">Сбросить</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.pill-opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickBtn(btn) {
+    const row = btn.parentElement;
+    row.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function gradeAll() {
+    let score = 0;
+    const cards = document.querySelectorAll('.q-card');
+    const total = cards.length;
+
+    cards.forEach(card => {
+      const type = card.getAttribute('data-type');
+      const ans = card.getAttribute('data-ans');
+      const exp = card.getAttribute('data-exp');
+      const fb = card.querySelector('.feedback');
+      fb.style.display = 'none';
+
+      if (type === 'pill') {
+        const sel = card.querySelector('.pill-opt.selected');
+        if (sel) {
+          if (sel.innerText.trim().toLowerCase() === ans.toLowerCase()) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            fb.style.display = 'block';
+            fb.innerText = `❌ Правильно: ${ans}. ${exp}`;
+          }
+        }
+      } else if (type === 'btn') {
+        const sel = card.querySelector('.opt-btn.selected');
+        if (sel) {
+          if (sel.innerText.trim().toLowerCase() === ans.toLowerCase()) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            fb.style.display = 'block';
+            fb.innerText = `❌ Правильно: ${ans}. ${exp}`;
+          }
+        }
+      } else if (type === 'text') {
+        const inp = card.querySelector('.word-input');
+        inp.classList.remove('correct', 'wrong');
+        const val = inp.value.trim().toLowerCase();
+        if (val !== '') {
+          if (val === ans.toLowerCase()) {
+            inp.classList.add('correct');
+            score++;
+          } else {
+            inp.classList.add('wrong');
+            fb.style.display = 'block';
+            fb.innerText = `❌ Правильный ответ: ${ans}. ${exp}`;
+          }
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = 'rgba(16, 185, 129, 0.2)';
+      banner.style.border = '1px solid #10b981';
+      banner.style.color = '#6ee7b7';
+      banner.innerText = `🏆 Блестяще! ${score} из ${total}! Ты отлично различаешь конкретные слова и формы с -ever.`;
+    } else if (score >= 11) {
+      banner.style.background = 'rgba(245, 158, 11, 0.2)';
+      banner.style.border = '1px solid #f59e0b';
+      banner.style.color = '#fcd34d';
+      banner.innerText = `👍 Отличный результат: ${score} из ${total}. Посмотри пояснения к красным пунктам и исправь их!`;
+    } else {
+      banner.style.background = 'rgba(239, 68, 68, 0.2)';
+      banner.style.border = '1px solid #ef4444';
+      banner.style.color = '#fca5a5';
+      banner.innerText = `💪 Пока ${score} из ${total}. Загляни в таблицу вверху страницы и попробуй ещё раз!`;
+    }
+  }
+
+  function clearAll() {
+    document.querySelectorAll('.pill-opt, .opt-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.word-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
