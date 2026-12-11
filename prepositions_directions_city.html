@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Navigator: Prepositions & Directions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #eef2f6;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 26px 14px 60px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 860px;
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-top: 6px solid #2563eb;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Шапка в стиле навигатора */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #e2e8f0;
+    margin-bottom: 22px;
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    font-size: 14.5px;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  .student-fields {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .field input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    width: 115px;
+  }
+
+  /* Шпаргалка */
+  details.map-guide {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  details.map-guide summary {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0369a1;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+
+  details.map-guide summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px dashed #bae6fd;
+  }
+
+  .guide-box {
+    background: #ffffff;
+    border: 1.5px solid #e0f2fe;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #334155;
+  }
+
+  .guide-box h3 {
+    font-size: 14.5px;
+    color: #0284c7;
+    margin-bottom: 6px;
+  }
+
+  .en-word {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  /* Заголовки секций */
+  .task-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+
+  .task-badge {
+    background: #2563eb;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .task-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* Сетка SVG-схем (Задание 1) */
+  .diagrams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .diag-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .svg-box {
+    width: 100%;
+    height: 125px;
+    background: #e0f2fe;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .diag-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .opt-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .opt-btn.selected {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  /* Задание 2: Маршруты с SVG-дорогами */
+  .routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .route-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .route-svg {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #94a3b8;
+    background: #bbf7d0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .route-body {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .route-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .route-title span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Задание 3: Диалог на улице (pills) */
+  .dialogue-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  .d-line {
+    font-size: 16px;
+    line-height: 2.0;
+    color: #1e293b;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .d-ru {
+    display: block;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-top: -4px;
+    margin-bottom: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .p-opt {
+    cursor: pointer;
+    padding: 2px 9px;
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1d4ed8;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .p-opt:hover { background: #eff6ff; }
+  .p-opt.selected { background: #2563eb; color: #ffffff; }
+  .p-sep { color: #93c5fd; margin: 0 3px; }
+
+  /* Проверка */
+  .correct {
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  .exp-msg {
+    display: none;
+    margin-top: 8px;
+    width: 100%;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #result-box {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="nav-pill">🧭 Grammar & City Navigation</div>
+      <h1>Prepositions of Place & Directions</h1>
+      <p>Предлоги места и маршруты по городу (по мотивам вашего учебника)</p>
+    </div>
+    <div class="student-fields">
+      <div class="field">Имя: <input type="text" placeholder="Ученик"></div>
+      <div class="field">Дата: <input type="text" placeholder="ДД.ММ.ГГ"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="map-guide" open>
+    <summary>
+      <span>🗺️ Шпаргалка навигатора: предлоги и повороты (нажми, чтобы свернуть)</span>
+      <span>▼</span>
+    </summary>
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>1. Где находится объект?</h3>
+        <span class="en-word">beside / next to</span> — рядом, сбоку (вплотную)<br>
+        <span class="en-word">near</span> — неподалёку, поблизости<br>
+        <span class="en-word">in front of</span> — перед чем-либо (спереди)<br>
+        <span class="en-word">opposite</span> — напротив (через дорогу)<br>
+        <span class="en-word">outside</span> — снаружи (на улице перед зданием)
+      </div>
+      <div class="guide-box">
+        <h3>2. Куда двигаться?</h3>
+        <span class="en-word">through</span> — сквозь / через (туннель, парк)<br>
+        <span class="en-word">across</span> — через (поперёк дороги/улицы)<br>
+        <span class="en-word">go past</span> — пройти / проехать мимо<br>
+        <span class="en-word">drive along</span> — ехать вдоль (реки, улицы)<br>
+        <span class="en-word">turn left / right</span> — повернуть налево / направо<br>
+        <span class="en-word">go straight on</span> — идти / ехать прямо
+      </div>
+    </div>
+  </details>
+
+  <!-- TASK 1: Схемы с кубом и шариком как в учебнике -->
+  <div class="task-head">
+    <div class="task-badge">TASK 1</div>
+    <h2>Посмотри на схемы (как в упражнении 1) и выбери правильный предлог.</h2>
+  </div>
+
+  <div class="diagrams-grid">
+    <!-- Схема A: opposite -->
+    <div class="diag-card q-item" data-type="btn" data-ans="opposite" data-exp="Куб и шар стоят лицом друг к другу на расстоянии (через улицу) — это opposite (напротив).">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <!-- Куб слева -->
+          <polygon points="35,45 65,30 95,45 95,80 65,95 35,80" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+          <polygon points="35,45 65,30 95,45 65,60" fill="#c084fc"/>
+          <line x1="65" y1="60" x2="65" y2="95" stroke="#6b21a8" stroke-width="2"/>
+          <!-- Пунктир улицы -->
+          <line x1="115" y1="20" x2="115" y2="100" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+          <!-- Шар справа -->
+          <circle cx="150" cy="68" r="14" fill="#334155"/>
+        </svg>
+      </div>
+      <div class="diag-label">Объекты друг напротив друга:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">opposite</button>
+        <button class="opt-btn" onclick="pickBtn(this)">through</button>
+        <button class="opt-btn" onclick="pickBtn(this)">beside</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+
+    <!-- Схема B: beside / next to -->
+    <div class="diag-card q-item" data-type="btn" data-ans="beside / next to" data-exp="Шар находится прямо сбоку, вплотную к кубу — это beside / next to (рядом).">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <polygon points="50,40 85,25 120,40 120,80 85,95 50,80" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+          <polygon points="50,40 85,25 120,40 85,55" fill="#c084fc"/>
+          <line x1="85" y1="55" x2="85" y2="95" stroke="#6b21a8" stroke-width="2"/>
+          <circle cx="136" cy="76" r="14" fill="#334155"/>
+        </svg>
+      </div>
+      <div class="diag-label">Шар прямо сбоку от куба:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">through</button>
+        <button class="opt-btn" onclick="pickBtn(this)">beside / next to</button>
+        <button class="opt-btn" onclick="pickBtn(this)">opposite</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+
+    <!-- Схема C: through -->
+    <div class="diag-card q-item" data-type="btn" data-ans="through" data-exp="Стрелка проходит насквозь через куб (как через туннель) — это through.">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <line x1="30" y1="85" x2="65" y2="65" stroke="#ef4444" stroke-width="3"/>
+          <polygon points="60,35 95,20 130,35 130,75 95,90 60,75" fill="#a855f7" fill-opacity="0.82" stroke="#6b21a8" stroke-width="2"/>
+          <polygon points="60,35 95,20 130,35 95,50" fill="#c084fc" fill-opacity="0.85"/>
+          <line x1="65" y1="65" x2="125" y2="42" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <line x1="125" y1="42" x2="165" y2="24" stroke="#ef4444" stroke-width="3"/>
+          <polygon points="168,22 156,22 162,32" fill="#ef4444"/>
+        </svg>
+      </div>
+      <div class="diag-label">Стрелка проходит сквозь куб:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">near</button>
+        <button class="opt-btn" onclick="pickBtn(this)">in front of</button>
+        <button class="opt-btn" onclick="pickBtn(this)">through</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+
+    <!-- Схема D: near -->
+    <div class="diag-card q-item" data-type="btn" data-ans="near" data-exp="Шар находится неподалёку (на небольшом расстоянии от куба) — это near (поблизости).">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <polygon points="40,40 75,25 110,40 110,80 75,95 40,80" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+          <polygon points="40,40 75,25 110,40 75,55" fill="#c084fc"/>
+          <line x1="75" y1="55" x2="75" y2="95" stroke="#6b21a8" stroke-width="2"/>
+          <circle cx="152" cy="76" r="14" fill="#334155"/>
+        </svg>
+      </div>
+      <div class="diag-label">Шар неподалёку от куба:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">near</button>
+        <button class="opt-btn" onclick="pickBtn(this)">through</button>
+        <button class="opt-btn" onclick="pickBtn(this)">in front of</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+
+    <!-- Схема E: across / go past -->
+    <div class="diag-card q-item" data-type="btn" data-ans="across" data-exp="Стрелка пересекает пространство с одной стороны на другую — это across (через).">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <rect x="20" y="42" width="160" height="32" fill="#94a3b8"/>
+          <line x1="20" y1="58" x2="180" y2="58" stroke="#ffffff" stroke-width="2" stroke-dasharray="8,6"/>
+          <line x1="100" y1="95" x2="100" y2="22" stroke="#ef4444" stroke-width="3.5"/>
+          <polygon points="100,15 93,27 107,27" fill="#ef4444"/>
+        </svg>
+      </div>
+      <div class="diag-label">Перейти с одной стороны на другую:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">outside</button>
+        <button class="opt-btn" onclick="pickBtn(this)">across</button>
+        <button class="opt-btn" onclick="pickBtn(this)">beside</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+
+    <!-- Схема F: in front of -->
+    <div class="diag-card q-item" data-type="btn" data-ans="in front of" data-exp="Шар стоит прямо перед лицевой стороной куба — это in front of (перед).">
+      <div class="svg-box">
+        <svg width="200" height="110" viewBox="0 0 200 110">
+          <polygon points="65,30 100,15 135,30 135,70 100,85 65,70" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+          <polygon points="65,30 100,15 135,30 100,45" fill="#c084fc"/>
+          <line x1="100" y1="45" x2="100" y2="85" stroke="#6b21a8" stroke-width="2"/>
+          <circle cx="82" cy="78" r="14" fill="#334155"/>
+        </svg>
+      </div>
+      <div class="diag-label">Шар прямо перед кубом:</div>
+      <div class="btn-row">
+        <button class="opt-btn" onclick="pickBtn(this)">through</button>
+        <button class="opt-btn" onclick="pickBtn(this)">opposite</button>
+        <button class="opt-btn" onclick="pickBtn(this)">in front of</button>
+      </div>
+      <div class="exp-msg"></div>
+    </div>
+  </div>
+
+  <!-- TASK 2: Дорожные маршруты как в упражнении 4 -->
+  <div class="task-head">
+    <div class="task-badge">TASK 2</div>
+    <h2>Посмотри на карту маршрута (как в упражнении 4) и выбери команду.</h2>
+  </div>
+
+  <div class="routes-list">
+    <!-- Маршрут 1: Turn right at the traffic lights -->
+    <div class="route-card q-item" data-type="btn" data-ans="Turn right at the traffic lights." data-exp="Машина едет вверх и у светофора поворачивает направо → Turn right at the traffic lights.">
+      <div class="route-svg">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <rect x="42" y="38" width="24" height="72" fill="#94a3b8"/>
+          <rect x="42" y="38" width="68" height="24" fill="#94a3b8"/>
+          <!-- Светофор -->
+          <rect x="72" y="18" width="8" height="18" rx="2" fill="#1e293b"/>
+          <circle cx="76" cy="22" r="2" fill="#ef4444"/>
+          <circle cx="76" cy="27" r="2" fill="#facc15"/>
+          <circle cx="76" cy="32" r="2" fill="#22c55e"/>
+          <!-- Машинка и стрелка -->
+          <rect x="48" y="75" width="12" height="20" rx="3" fill="#2563eb"/>
+          <polyline points="54,73 54,50 92,50" fill="none" stroke="#ec4899" stroke-width="3.5"/>
+          <polygon points="98,50 89,45 89,55" fill="#ec4899"/>
+        </svg>
+      </div>
+      <div class="route-body">
+        <div class="route-title">
+          7. Маршрут №1 (поворот у светофора):
+          <span>Куда поворачивает синяя машина на перекрёстке?</span>
+        </div>
+        <div class="btn-row" style="justify-content: flex-start;">
+          <button class="opt-btn" onclick="pickBtn(this)">Turn left at the roundabout.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Turn right at the traffic lights.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Go straight on.</button>
+        </div>
+        <div class="exp-msg"></div>
+      </div>
+    </div>
+
+    <!-- Маршрут 2: Go straight on. Don't turn left or right -->
+    <div class="route-card q-item" data-type="btn" data-ans="Go straight on. Don't turn left or right." data-exp="Стрелка идёт строго прямо через перекрёсток, не сворачивая → Go straight on.">
+      <div class="route-svg">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <rect x="42" y="0" width="24" height="110" fill="#94a3b8"/>
+          <rect x="0" y="42" width="110" height="24" fill="#94a3b8"/>
+          <rect x="48" y="78" width="12" height="20" rx="3" fill="#2563eb"/>
+          <line x1="54" y1="75" x2="54" y2="16" stroke="#ec4899" stroke-width="3.5"/>
+          <polygon points="54,10 49,19 59,19" fill="#ec4899"/>
+        </svg>
+      </div>
+      <div class="route-body">
+        <div class="route-title">
+          8. Маршрут №2 (движение без поворотов):
+          <span>Как едет машина через перекрёсток?</span>
+        </div>
+        <div class="btn-row" style="justify-content: flex-start;">
+          <button class="opt-btn" onclick="pickBtn(this)">Turn left at the traffic lights.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Drive along the river.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Go straight on. Don't turn left or right.</button>
+        </div>
+        <div class="exp-msg"></div>
+      </div>
+    </div>
+
+    <!-- Маршрут 3: Drive along the road beside the river -->
+    <div class="route-card q-item" data-type="btn" data-ans="Drive along the road beside the river." data-exp="Дорога идёт параллельно голубой реке (вдоль реки) → Drive along the road beside the river.">
+      <div class="route-svg">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <!-- Река -->
+          <polygon points="0,35 110,10 110,32 0,57" fill="#38bdf8"/>
+          <!-- Дорога рядом -->
+          <polygon points="0,68 110,43 110,67 0,92" fill="#94a3b8"/>
+          <!-- Машина и стрелка -->
+          <line x1="22" y1="75" x2="88" y2="60" stroke="#ec4899" stroke-width="3.5"/>
+          <polygon points="94,58 84,56 86,65" fill="#ec4899"/>
+        </svg>
+      </div>
+      <div class="route-body">
+        <div class="route-title">
+          9. Маршрут №3 (дорога вдоль воды):
+          <span>Где именно едет машина?</span>
+        </div>
+        <div class="btn-row" style="justify-content: flex-start;">
+          <button class="opt-btn" onclick="pickBtn(this)">Drive along the road beside the river.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Go past the train station.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Turn left at the roundabout.</button>
+        </div>
+        <div class="exp-msg"></div>
+      </div>
+    </div>
+
+    <!-- Маршрут 4: Turn left at the roundabout -->
+    <div class="route-card q-item" data-type="btn" data-ans="Turn left at the roundabout." data-exp="Круговое движение (roundabout) и съезд налево → Turn left at the roundabout.">
+      <div class="route-svg">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <rect x="44" y="55" width="22" height="55" fill="#94a3b8"/>
+          <rect x="0" y="44" width="55" height="22" fill="#94a3b8"/>
+          <circle cx="55" cy="55" r="24" fill="#94a3b8"/>
+          <circle cx="55" cy="55" r="10" fill="#4ade80"/>
+          <path d="M 55 95 L 55 72 A 17 17 0 0 1 38 55 L 16 55" fill="none" stroke="#ec4899" stroke-width="3.5"/>
+          <polygon points="10,55 19,50 19,60" fill="#ec4899"/>
+        </svg>
+      </div>
+      <div class="route-body">
+        <div class="route-title">
+          10. Маршрут №4 (круговое движение):
+          <span>Куда сворачивает машина на кольце?</span>
+        </div>
+        <div class="btn-row" style="justify-content: flex-start;">
+          <button class="opt-btn" onclick="pickBtn(this)">Go past the train station.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">Turn left at the roundabout.</button>
+          <button class="opt-btn" onclick="pickBtn(this)">The bank is on your right.</button>
+        </div>
+        <div class="exp-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 3: Диалог прохожих в городе -->
+  <div class="task-head">
+    <div class="task-badge">TASK 3</div>
+    <h2>Помоги туристу найти банк: выбери правильные слова в диалоге.</h2>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="d-line q-item" data-type="pill" data-ans="past" data-exp="Проехать/пройти мимо вокзала — это go past the train station.">
+      11. <strong>Tourist:</strong> Excuse me, how do I get to the city bank?<br>
+      <strong>Local:</strong> Go
+      <span class="pill">
+        <span class="p-opt" onclick="pickPill(this)">past</span>
+        <span class="p-sep">/</span>
+        <span class="p-opt" onclick="pickPill(this)">through</span>
+      </span> the train station and keep walking.
+      <span class="d-ru">— Извините, как мне добраться до городского банка? — Пройдите мимо вокзала и идите дальше.</span>
+      <div class="exp-msg"></div>
+    </div>
+
+    <div class="d-line q-item" data-type="pill" data-ans="across" data-exp="Перейти через улицу по пешеходному переходу — это walk across the street.">
+      12. <strong>Local:</strong> Then walk
+      <span class="pill">
+        <span class="p-opt" onclick="pickPill(this)">outside</span>
+        <span class="p-sep">/</span>
+        <span class="p-opt" onclick="pickPill(this)">across</span>
+      </span> the street at the zebra crossing.
+      <span class="d-ru">— Затем перейдите через улицу по пешеходному переходу.</span>
+      <div class="exp-msg"></div>
+    </div>
+
+    <div class="d-line q-item" data-type="pill" data-ans="opposite" data-exp="Напротив супермаркета (через дорогу) — это opposite the supermarket.">
+      13. <strong>Local:</strong> You will see the bank right
+      <span class="pill">
+        <span class="p-opt" onclick="pickPill(this)">through</span>
+        <span class="p-sep">/</span>
+        <span class="p-opt" onclick="pickPill(this)">opposite</span>
+      </span> the supermarket. It's on your right!
+      <span class="d-ru">— Вы увидите банк прямо напротив супермаркета. Он будет справа от вас!</span>
+      <div class="exp-msg"></div>
+    </div>
+
+    <div class="d-line q-item" data-type="pill" data-ans="outside" data-exp="Ждать на улице перед входом в банк — это wait outside the bank.">
+      14. <strong>Tourist:</strong> Thank you! My friend is waiting for me
+      <span class="pill">
+        <span class="p-opt" onclick="pickPill(this)">outside</span>
+        <span class="p-sep">/</span>
+        <span class="p-opt" onclick="pickPill(this)">along</span>
+      </span> the bank right now.
+      <span class="d-ru">— Спасибо! Мой друг сейчас ждёт меня на улице перед банком.</span>
+      <div class="exp-msg"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-check" onclick="checkNav()">Проверить маршрут 🧭</button>
+    <button class="btn-reset" onclick="resetNav()">Сбросить</button>
+  </div>
+
+  <div id="result-box"></div>
+</div>
+
+<script>
+  function pickBtn(btn) {
+    const row = btn.parentElement;
+    row.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function pickPill(el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.p-opt').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function checkNav() {
+    let score = 0;
+    const items = document.querySelectorAll('.q-item');
+    const total = items.length;
+
+    items.forEach(item => {
+      const type = item.getAttribute('data-type');
+      const ans = item.getAttribute('data-ans');
+      const exp = item.getAttribute('data-exp');
+      const box = item.querySelector('.exp-msg');
+      box.style.display = 'none';
+
+      if (type === 'btn') {
+        const sel = item.querySelector('.opt-btn.selected');
+        if (sel) {
+          if (sel.innerText.trim() === ans) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            box.style.display = 'block';
+            box.innerText = `❌ Подсказка: ${exp}`;
+          }
+        }
+      } else if (type === 'pill') {
+        const sel = item.querySelector('.p-opt.selected');
+        if (sel) {
+          if (sel.innerText.trim() === ans) {
+            sel.classList.add('correct');
+            score++;
+          } else {
+            sel.classList.add('wrong');
+            box.style.display = 'block';
+            box.innerText = `❌ Подсказка: ${exp}`;
+          }
+        }
+      }
+    });
+
+    const res = document.getElementById('result-box');
+    res.style.display = 'block';
+    if (score === total) {
+      res.style.background = '#dcfce7';
+      res.style.border = '2px solid #22c55e';
+      res.style.color = '#15803d';
+      res.innerText = `🏆 Отлично! ${score} из ${total}! Ты идеальный городской навигатор!`;
+    } else if (score >= 10) {
+      res.style.background = '#fef9c3';
+      res.style.border = '2px solid #eab308';
+      res.style.color = '#854d0e';
+      res.innerText = `🧭 Хороший результат: ${score} из ${total}. Посмотри подсказки под красными кнопками и исправь их!`;
+    } else {
+      res.style.background = '#fee2e2';
+      res.style.border = '2px solid #ef4444';
+      res.style.color = '#991b1b';
+      res.innerText = `📍 Пока ${score} из ${total}. Открой шпаргалку навигатора наверху и попробуй ещё раз!`;
+    }
+  }
+
+  function resetNav() {
+    document.querySelectorAll('.opt-btn, .p-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.exp-msg').forEach(b => b.style.display = 'none');
+    document.getElementById('result-box').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
