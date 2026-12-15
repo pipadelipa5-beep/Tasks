@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Mission: am / is / are & have / has</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+  :root {
+    --spidey-red: #e11d48;
+    --spidey-dark-red: #be123c;
+    --spidey-blue: #1d4ed8;
+    --spidey-dark-blue: #1e3a8a;
+    --bg-sky: #eff6ff;
+    --card-white: #ffffff;
+    --text-dark: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-sky);
+    background-image: 
+      radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 760px;
+    width: 100%;
+    background: var(--card-white);
+    border-radius: 28px;
+    border: 4px solid var(--spidey-blue);
+    box-shadow: 0 15px 35px rgba(29, 78, 216, 0.18);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Шапка Человека-паука с паутиной */
+  .hero-header {
+    background: linear-gradient(135deg, var(--spidey-red) 0%, #9f1239 100%);
+    color: white;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 5px solid var(--spidey-blue);
+  }
+
+  .web-bg {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 210px;
+    height: 210px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .spidey-mask {
+    width: 78px;
+    height: 78px;
+    background: #fff;
+    border-radius: 50%;
+    border: 4px solid var(--spidey-dark-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  }
+
+  .hero-titles h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .hero-titles p {
+    margin: 5px 0 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffe4e6;
+  }
+
+  .kid-bar {
+    background: #1e3a8a;
+    padding: 12px 28px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .kid-bar input {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid #60a5fa;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-left: 8px;
+    outline: none;
+    width: 145px;
+  }
+
+  .kid-bar input::placeholder {
+    color: #bfdbfe;
+  }
+
+  .main-body {
+    padding: 24px 28px;
+  }
+
+  /* Яркая памятка для малыша */
+  .cheat-box {
+    background: #fef9c3;
+    border: 3px dashed #eab308;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 28px;
+  }
+
+  .cheat-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #854d0e;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .rule-card {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 15px;
+    border: 2px solid #fde047;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .rule-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    color: var(--spidey-red);
+    font-weight: 900;
+  }
+
+  .tag-blue {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .tag-red {
+    background: #ffe4e6;
+    color: #9f1239;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  /* Заголовки заданий */
+  .task-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .web-num {
+    background: var(--spidey-blue);
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 0 #1e3a8a;
+  }
+
+  .task-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  /* Задание 1: Карточки am / is / are */
+  .cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.2s;
+  }
+
+  .q-emoji {
+    font-size: 38px;
+    background: white;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .q-body {
+    flex-grow: 1;
+  }
+
+  .q-eng {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 3px;
+  }
+
+  .q-rus {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .choice-btn {
+    background: white;
+    border: 2.5px solid #94a3b8;
+    border-radius: 12px;
+    padding: 6px 15px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--spidey-blue);
+    transform: translateY(-1px);
+  }
+
+  .choice-btn.selected {
+    background: var(--spidey-blue);
+    border-color: var(--spidey-dark-blue);
+    color: white;
+  }
+
+  /* Задание 2: Рассказ-комикс (have / has) */
+  .story-card {
+    background: #eff6ff;
+    border: 3px solid #60a5fa;
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .story-banner {
+    background: #dbeafe;
+    border-radius: 14px;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 800;
+    color: #1e40af;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .story-line {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border: 2px solid #bfdbfe;
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .story-line:last-child {
+    margin-bottom: 0;
+  }
+
+  .rus-sub {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .pill {
+    display: inline-flex;
+    background: #f1f5f9;
+    border: 2px solid var(--spidey-red);
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+
+  .p-opt {
+    padding: 1px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--spidey-dark-red);
+    transition: 0.15s;
+    user-select: none;
+  }
+
+  .p-opt:hover {
+    background: #ffe4e6;
+  }
+
+  .p-opt.selected {
+    background: var(--spidey-red);
+    color: white;
+  }
+
+  .p-div {
+    color: #fda4af;
+    margin: 0 3px;
+    font-weight: 900;
+  }
+
+  /* Задание 3: Супер-микс (am / is / are / have / has) */
+  .mix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .mix-card {
+    background: #fff1f2;
+    border: 2.5px solid #fda4af;
+    border-radius: 18px;
+    padding: 15px;
+  }
+
+  .mix-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .mix-icon {
+    font-size: 30px;
+  }
+
+  /* Подсветка проверки */
+  .correct {
+    background-color: #16a34a !important;
+    border-color: #15803d !important;
+    color: white !important;
+  }
+
+  .wrong {
+    background-color: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: white !important;
+  }
+
+  /* Кнопки управления */
+  .controls {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: var(--spidey-red);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 19px;
+    font-weight: 900;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 5px 0 #9f1239;
+    transition: transform 0.1s;
+  }
+
+  .btn-check:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #9f1239;
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 15px 22px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 5px 0 #cbd5e1;
+  }
+
+  #result-box {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Шапка -->
+  <div class="hero-header">
+    <!-- Декоративная паутина SVG -->
+    <svg class="web-bg" viewBox="0 0 200 200" fill="none" stroke="white" stroke-width="3">
+      <line x1="100" y1="100" x2="200" y2="0"/>
+      <line x1="100" y1="100" x2="200" y2="100"/>
+      <line x1="100" y1="100" x2="200" y2="200"/>
+      <line x1="100" y1="100" x2="100" y2="0"/>
+      <line x1="100" y1="100" x2="0" y2="0"/>
+      <line x1="100" y1="100" x2="0" y2="100"/>
+      <circle cx="100" cy="100" r="30"/>
+      <circle cx="100" cy="100" r="60"/>
+      <circle cx="100" cy="100" r="90"/>
+    </svg>
+
+    <div class="header-content">
+      <div class="spidey-mask">
+        <!-- SVG маска Человека-паука -->
+        <svg width="58" height="58" viewBox="0 0 100 100">
+          <ellipse cx="50" cy="50" rx="38" ry="44" fill="#e11d48" stroke="#1e3a8a" stroke-width="4"/>
+          <path d="M50 6 V94 M12 50 H88 M22 22 L78 78 M78 22 L22 78" stroke="#881337" stroke-width="2"/>
+          <!-- Левый глаз -->
+          <path d="M22 44 C26 32, 42 36, 45 50 C38 56, 24 54, 22 44 Z" fill="white" stroke="#0f172a" stroke-width="3.5"/>
+          <!-- Правый глаз -->
+          <path d="M78 44 C74 32, 58 36, 55 50 C62 56, 76 54, 78 44 Z" fill="white" stroke="#0f172a" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="hero-titles">
+        <h1>Миссия Человека-Паука! 🕷️</h1>
+        <p>Тренируем слова: am / is / are и have / has</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="kid-bar">
+    <div>Юный герой: <input type="text" placeholder="Твоё имя"></div>
+    <div>Возраст: <input type="text" placeholder="Лет" style="width: 80px;"></div>
+  </div>
+
+  <div class="main-body">
+    <!-- Шпаргалка для малыша -->
+    <div class="cheat-box">
+      <div class="cheat-title">🕸️ Шпаргалка от Питера Паркера (смотри, если забыл!):</div>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>1. Быть / Являться (am / is / are)</h3>
+          • <span class="tag-red">I</span> → <b>am</b> (Я есть)<br>
+          • <span class="tag-blue">He / She / It</span> (Он, Она, Оно — один!) → <b>is</b><br>
+          • <span class="tag-blue">You / We / They</span> (Ты, Мы, Они — много!) → <b>are</b>
+        </div>
+        <div class="rule-card">
+          <h3>2. Иметь / Есть у кого-то (have / has)</h3>
+          • <span class="tag-red">I / You / We / They</span> → <b>have</b> (у меня, у них есть)<br>
+          • <span class="tag-blue">He / She / It</span> (Он, Она, Оно — один!) → <b>has</b> (у него, у неё есть)
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="task-head">
+      <div class="web-num">1</div>
+      <h2>Выбери am, is или are!</h2>
+    </div>
+
+    <div class="cards-list">
+      <!-- 1 -->
+      <div class="q-card" data-ans="am">
+        <div class="q-emoji">🕷️</div>
+        <div class="q-body">
+          <div class="q-eng">I ______ Spider-Man!</div>
+          <div class="q-rus">Я — Человек-паук!</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="q-card" data-ans="is">
+        <div class="q-emoji">🦸‍♂️</div>
+        <div class="q-body">
+          <div class="q-eng">He ______ very fast and strong.</div>
+          <div class="q-rus">Он очень быстрый и сильный.</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="q-card" data-ans="is">
+        <div class="q-emoji">👧</div>
+        <div class="q-body">
+          <div class="q-eng">She ______ my best friend.</div>
+          <div class="q-rus">Она моя лучшая подруга.</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="q-card" data-ans="are">
+        <div class="q-emoji">🦸‍♂️🦸‍♀️</div>
+        <div class="q-body">
+          <div class="q-eng">They ______ brave heroes!</div>
+          <div class="q-rus">Они смелые герои!</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="q-card" data-ans="is">
+        <div class="q-emoji">🐱</div>
+        <div class="q-body">
+          <div class="q-eng">It ______ a funny black cat.</div>
+          <div class="q-rus">Это смешной чёрный кот.</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="q-card" data-ans="are">
+        <div class="q-emoji">🤝</div>
+        <div class="q-body">
+          <div class="q-eng">We ______ a super team!</div>
+          <div class="q-rus">Мы — суперкоманда!</div>
+          <div class="btn-row">
+            <button class="choice-btn" onclick="pickBtn(this)">am</button>
+            <button class="choice-btn" onclick="pickBtn(this)">is</button>
+            <button class="choice-btn" onclick="pickBtn(this)">are</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div class="task-head">
+      <div class="web-num">2</div>
+      <h2>Нажми на правильное слово: have или has!</h2>
+    </div>
+
+    <div class="story-card">
+      <div class="story-banner">🏙️ Обычный день в городе Нью-Йорке</div>
+
+      <div class="story-line">
+        1. I 
+        <span class="pill" data-ans="have">
+          <span class="p-opt" onclick="pickPill(this)">have</span>
+          <span class="p-div">/</span>
+          <span class="p-opt" onclick="pickPill(this)">has</span>
+        </span> a red and blue suit.
+        <span class="rus-sub">У меня есть красно-синий костюм.</span>
+      </div>
+
+      <div class="story-line">
+        2. Spider-Man (He) 
+        <span class="pill" data-ans="has">
+          <span class="p-opt" onclick="pickPill(this)">have</span>
+          <span class="p-div">/</span>
+          <span class="p-opt" onclick="pickPill(this)">has</span>
+        </span> strong web!
+        <span class="rus-sub">У Человека-паука (у него) есть крепкая паутина!</span>
+      </div>
+
+      <div class="story-line">
+        3. Mary (She) 
+        <span class="pill" data-ans="has">
+          <span class="p-opt" onclick="pickPill(this)">have</span>
+          <span class="p-div">/</span>
+          <span class="p-opt" onclick="pickPill(this)">has</span>
+        </span> a red bike.
+        <span class="rus-sub">У Мэри (у неё) есть красный велосипед.</span>
+      </div>
+
+      <div class="story-line">
+        4. They 
+        <span class="pill" data-ans="have">
+          <span class="p-opt" onclick="pickPill(this)">have</span>
+          <span class="p-div">/</span>
+          <span class="p-opt" onclick="pickPill(this)">has</span>
+        </span> a big robot!
+        <span class="rus-sub">У них есть большой робот!</span>
+      </div>
+
+      <div class="story-line">
+        5. The dog (It) 
+        <span class="pill" data-ans="has">
+          <span class="p-opt" onclick="pickPill(this)">have</span>
+          <span class="p-div">/</span>
+          <span class="p-opt" onclick="pickPill(this)">has</span>
+        </span> a bone.
+        <span class="rus-sub">У собаки (у неё) есть косточка.</span>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <div class="task-head">
+      <div class="web-num">3</div>
+      <h2>Супер-испытание: выбери нужное слово!</h2>
+    </div>
+
+    <div class="mix-grid">
+      <!-- 12 -->
+      <div class="mix-card q-card-mix" data-ans="are">
+        <div class="mix-top">
+          <span class="mix-icon">🌟</span>
+          <div>
+            <div class="q-eng">You ______ very clever!</div>
+            <div class="q-rus">Ты очень умный!</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="choice-btn" onclick="pickBtn(this)">am</button>
+          <button class="choice-btn" onclick="pickBtn(this)">is</button>
+          <button class="choice-btn" onclick="pickBtn(this)">are</button>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="mix-card q-card-mix" data-ans="has">
+        <div class="mix-top">
+          <span class="mix-icon">🎒</span>
+          <div>
+            <div class="q-eng">Peter ______ a blue backpack.</div>
+            <div class="q-rus">У Питера (он) есть синий рюкзак.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="choice-btn" onclick="pickBtn(this)">have</button>
+          <button class="choice-btn" onclick="pickBtn(this)">has</button>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="mix-card q-card-mix" data-ans="have">
+        <div class="mix-top">
+          <span class="mix-icon">🍕</span>
+          <div>
+            <div class="q-eng">We ______ tasty pizza!</div>
+            <div class="q-rus">У нас есть вкусная пицца!</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="choice-btn" onclick="pickBtn(this)">have</button>
+          <button class="choice-btn" onclick="pickBtn(this)">has</button>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="mix-card q-card-mix" data-ans="is">
+        <div class="mix-top">
+          <span class="mix-icon">🕷️</span>
+          <div>
+            <div class="q-eng">My mask ______ red.</div>
+            <div class="q-rus">Моя маска (она, одна) красная.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="choice-btn" onclick="pickBtn(this)">am</button>
+          <button class="choice-btn" onclick="pickBtn(this)">is</button>
+          <button class="choice-btn" onclick="pickBtn(this)">are</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-check" onclick="checkKids()">🕷️ Проверить миссию!</button>
+      <button class="btn-reset" onclick="resetKids()">🔄 Начать заново</button>
+    </div>
+
+    <div id="result-box"></div>
+  </div>
+</div>
+
+<script>
+  function pickBtn(btn) {
+    const row = btn.parentElement;
+    row.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('selected', 'correct', 'wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.p-opt').forEach(o => {
+      o.classList.remove('selected', 'correct', 'wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function checkKids() {
+    let score = 0;
+    const total = 15;
+
+    // Задание 1 и 3
+    document.querySelectorAll('.q-card, .q-card-mix').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const sel = card.querySelector('.choice-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Задание 2
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.p-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    const box = document.getElementById('result-box');
+    box.style.display = 'block';
+    if (score === total) {
+      box.style.backgroundColor = '#dcfce7';
+      box.style.border = '3px solid #16a34a';
+      box.style.color = '#166534';
+      box.innerHTML = `🏆 УРА! Ты настоящий Супергерой! ${score} из ${total} звёзд! 🕷️✨`;
+    } else if (score >= 10) {
+      box.style.backgroundColor = '#fef9c3';
+      box.style.border = '3px solid #eab308';
+      box.style.color = '#854d0e';
+      box.innerHTML = `👍 Отлично! Ты набрал ${score} из ${total}! Попробуй исправить красные кнопки!`;
+    } else {
+      box.style.backgroundColor = '#ffe4e6';
+      box.style.border = '3px solid #e11d48';
+      box.style.color = '#9f1239';
+      box.innerHTML = `💪 Хорошая попытка! Набрано ${score} из ${total}. Посмотри в жёлтую шпаргалку вверху!`;
+    }
+  }
+
+  function resetKids() {
+    document.querySelectorAll('.choice-btn, .p-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.getElementById('result-box').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
