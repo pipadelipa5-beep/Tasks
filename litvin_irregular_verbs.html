@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LITVIN CHALLENGE: 10 Irregular Verbs (V1 - V2 - V3)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+  :root {
+    --bg-main: #09090b;
+    --card-bg: #141417;
+    --card-border: #27272a;
+    --lit-red: #ff2a2a;
+    --lit-lime: #a3e635;
+    --lit-amber: #f59e0b;
+    --text-white: #fafafa;
+    --text-gray: #a1a1aa;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-main);
+    background-image: 
+      radial-gradient(circle at 15% 10%, rgba(255, 42, 42, 0.14), transparent 35%),
+      radial-gradient(circle at 85% 90%, rgba(163, 230, 53, 0.1), transparent 35%);
+    color: var(--text-white);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 840px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-stripe {
+    height: 6px;
+    background: linear-gradient(90deg, var(--lit-red), #ff6b00, var(--lit-lime));
+    margin: -28px -28px 24px -28px;
+  }
+
+  /* Шапка в стиле YouTube / Vlog */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+  }
+
+  .channel-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #18181b, #27272a);
+    border: 3px solid var(--lit-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 42, 42, 0.35);
+    flex-shrink: 0;
+  }
+
+  .live-tag {
+    position: absolute;
+    bottom: -6px;
+    background: var(--lit-red);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.8px;
+  }
+
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 42, 42, 0.15);
+    border: 1px solid rgba(255, 42, 42, 0.4);
+    color: #ff6b6b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .rec-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--lit-red);
+    border-radius: 50%;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+  }
+
+  h1 span {
+    color: var(--lit-lime);
+  }
+
+  .subtitle {
+    margin: 4px 0 0 0;
+    color: var(--text-gray);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .player-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .input-chip {
+    background: #09090b;
+    border: 1px solid var(--card-border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-gray);
+    font-weight: 700;
+  }
+
+  .input-chip input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--lit-lime);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    width: 110px;
+    margin-left: 6px;
+    outline: none;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #09090b;
+    border: 1px solid #3f3f46;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--lit-lime);
+    font-size: 14.5px;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  details.cheat-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .verbs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+
+  .verbs-table th {
+    text-align: left;
+    color: var(--text-gray);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .verbs-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #18181b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  .verbs-table td:last-child {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-gray);
+    font-size: 12.5px;
+  }
+
+  .note-spell {
+    margin-top: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 3px solid var(--lit-amber);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: #fcd34d;
+    border-radius: 6px;
+  }
+
+  /* Заголовки этапов */
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .stage-badge {
+    background: var(--lit-red);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .stage-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  /* Задание 1: Карточки глаголов (V1 -> V2 -> V3) */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .verb-card {
+    background: #09090b;
+    border: 1.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 15px;
+  }
+
+  .vc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #27272a;
+  }
+
+  .vc-v1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--lit-lime);
+  }
+
+  .vc-tr {
+    font-size: 12.5px;
+    color: var(--text-gray);
+    font-weight: 600;
+  }
+
+  .vc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .vc-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-gray);
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-grow: 1;
+    justify-content: flex-end;
+  }
+
+  .v-btn {
+    background: #18181b;
+    border: 1.5px solid #3f3f46;
+    color: #f4f4f5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .v-btn:hover {
+    border-color: var(--lit-lime);
+  }
+
+  .v-btn.selected {
+    background: var(--lit-lime);
+    border-color: var(--lit-lime);
+    color: #09090b;
+    font-weight: 800;
+  }
+
+  /* Задание 2: Сюжетный влог Литвина */
+  .vlog-script {
+    background: #09090b;
+    border: 1.5px solid var(--card-border);
+    border-left: 4px solid var(--lit-red);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 30px;
+    font-size: 15.5px;
+    line-height: 2.25;
+    color: #e4e4e7;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #18181b;
+    border: 1.5px solid #3f3f46;
+    border-radius: 8px;
+    padding: 1px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .p-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--lit-red);
+    font-weight: 800;
+    margin-right: 5px;
+  }
+
+  .p-opt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #d4d4d8;
+    transition: 0.15s;
+    user-select: none;
+  }
+
+  .p-opt:hover {
+    background: #27272a;
+  }
+
+  .p-opt.selected {
+    background: var(--lit-red);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .p-sep {
+    color: #52525b;
+    margin: 0 2px;
+  }
+
+  /* Задание 3: Ручной ввод (Hard Mode) */
+  .hard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hard-card {
+    background: #09090b;
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+
+  .hard-q {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .hard-hint {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 4px;
+  }
+
+  .type-input {
+    background: #18181b;
+    border: 2px solid #3f3f46;
+    border-radius: 8px;
+    color: var(--lit-lime);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    width: 125px;
+    text-align: center;
+    outline: none;
+    margin: 0 4px;
+    transition: 0.15s;
+  }
+
+  .type-input:focus {
+    border-color: var(--lit-lime);
+  }
+
+  .ans-reveal {
+    display: none;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #fca5a5;
+    background: rgba(255, 42, 42, 0.12);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--lit-red);
+  }
+
+  /* Состояния проверки */
+  .correct {
+    background-color: #16a34a !important;
+    border-color: #22c55e !important;
+    color: #fff !important;
+  }
+
+  .wrong {
+    background-color: #dc2626 !important;
+    border-color: #ef4444 !important;
+    color: #fff !important;
+  }
+
+  /* Кнопки управления */
+  .controls {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    background: linear-gradient(90deg, var(--lit-red), #ff5500);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 900;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(255, 42, 42, 0.35);
+    transition: transform 0.1s;
+  }
+
+  .btn-submit:active {
+    transform: scale(0.97);
+  }
+
+  .btn-reset {
+    background: #27272a;
+    color: #e4e4e7;
+    border: none;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  #final-result {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-stripe"></div>
+
+  <div class="header">
+    <div class="channel-info">
+      <div class="avatar-box">
+        <!-- Стилизованная векторная иконка блогера / мотора / экшна -->
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z" fill="#ff2a2a" stroke="#ff2a2a"/>
+          <polygon points="10 9 15 12 10 15 10 9" fill="#ffffff" stroke="none"/>
+        </svg>
+        <div class="live-tag">VLOG</div>
+      </div>
+      <div>
+        <div class="rec-badge"><span class="rec-dot"></span> LITVIN EDITION // GRAMMAR CHALLENGE</div>
+        <h1>10 Irregular Verbs: <span>V1 — V2 — V3</span></h1>
+        <p class="subtitle">Прокачиваем 3 формы главных экшн-глаголов: do, go, bring, catch, shake, come, break, fall, put, have</p>
+      </div>
+    </div>
+
+    <div class="player-inputs">
+      <div class="input-chip">Участник:<input type="text" placeholder="Имя"></div>
+      <div class="input-chip">Дата:<input type="text" placeholder="Дата"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="cheat-sheet" open>
+    <summary>⚡ Открыть / закрыть шпаргалку по 3 формам (V1 - V2 - V3)</summary>
+    <table class="verbs-table">
+      <thead>
+        <tr>
+          <th>V1 (Наст.)</th>
+          <th>V2 (Past Simple)</th>
+          <th>V3 (Participle II)</th>
+          <th>Перевод</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>do</td><td>did</td><td>done</td><td>делать</td></tr>
+        <tr><td>go</td><td>went</td><td>gone</td><td>идти, ехать</td></tr>
+        <tr><td>bring</td><td>brought</td><td>brought</td><td>приносить, привозить</td></tr>
+        <tr><td>catch</td><td>caught</td><td>caught</td><td>ловить, поймать</td></tr>
+        <tr><td>shake</td><td>shook</td><td>shaken</td><td>трясти, пожимать (руку)</td></tr>
+        <tr><td>come</td><td>came</td><td>come</td><td>приходить, приезжать</td></tr>
+        <tr><td>break</td><td>broke</td><td>broken</td><td>ломать, разбивать</td></tr>
+        <tr><td>fall</td><td>fell</td><td>fallen</td><td>падать</td></tr>
+        <tr><td>put</td><td>put</td><td>put</td><td>класть, ставить</td></tr>
+        <tr><td>have</td><td>had</td><td>had</td><td>иметь, проводить</td></tr>
+      </tbody>
+    </table>
+    <div class="note-spell">
+      ⚠️ <b>Важно про правописание:</b> «ломать» пишется <b>break</b> (<i>broke — broken</i>), а слово <i>brake</i> — это тормоз у тачки! В заданиях ниже тренируем глагол <b>break</b>.
+    </div>
+  </details>
+
+  <!-- ЭТАП 1 -->
+  <div class="stage-header">
+    <div class="stage-badge">Раунд 1</div>
+    <h2>Собери комбо: выбери правильные V2 и V3 для каждого глагола</h2>
+  </div>
+
+  <div class="cards-grid">
+    <!-- 1. do -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">1. DO</span><span class="vc-tr">делать</span></div>
+      <div class="vc-row" data-ans="did">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">doed</button>
+          <button class="v-btn" onclick="pickV(this)">did</button>
+          <button class="v-btn" onclick="pickV(this)">done</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="done">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">did</button>
+          <button class="v-btn" onclick="pickV(this)">done</button>
+          <button class="v-btn" onclick="pickV(this)">doen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. go -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">2. GO</span><span class="vc-tr">идти / ехать</span></div>
+      <div class="vc-row" data-ans="went">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">went</button>
+          <button class="v-btn" onclick="pickV(this)">gone</button>
+          <button class="v-btn" onclick="pickV(this)">goed</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="gone">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">went</button>
+          <button class="v-btn" onclick="pickV(this)">goned</button>
+          <button class="v-btn" onclick="pickV(this)">gone</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. bring -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">3. BRING</span><span class="vc-tr">приносить / привозить</span></div>
+      <div class="vc-row" data-ans="brought">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">brang</button>
+          <button class="v-btn" onclick="pickV(this)">brought</button>
+          <button class="v-btn" onclick="pickV(this)">bringed</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="brought">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">brought</button>
+          <button class="v-btn" onclick="pickV(this)">brung</button>
+          <button class="v-btn" onclick="pickV(this)">bought</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. catch -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">4. CATCH</span><span class="vc-tr">ловить / поймать</span></div>
+      <div class="vc-row" data-ans="caught">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">catched</button>
+          <button class="v-btn" onclick="pickV(this)">caught</button>
+          <button class="v-btn" onclick="pickV(this)">cought</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="caught">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">catched</button>
+          <button class="v-btn" onclick="pickV(this)">caughten</button>
+          <button class="v-btn" onclick="pickV(this)">caught</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. shake -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">5. SHAKE</span><span class="vc-tr">трясти / пожимать руку</span></div>
+      <div class="vc-row" data-ans="shook">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">shaked</button>
+          <button class="v-btn" onclick="pickV(this)">shook</button>
+          <button class="v-btn" onclick="pickV(this)">shaken</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="shaken">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">shaken</button>
+          <button class="v-btn" onclick="pickV(this)">shook</button>
+          <button class="v-btn" onclick="pickV(this)">shooken</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. come -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">6. COME</span><span class="vc-tr">приходить / приезжать</span></div>
+      <div class="vc-row" data-ans="came">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">come</button>
+          <button class="v-btn" onclick="pickV(this)">comed</button>
+          <button class="v-btn" onclick="pickV(this)">came</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="come">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">came</button>
+          <button class="v-btn" onclick="pickV(this)">come</button>
+          <button class="v-btn" onclick="pickV(this)">comen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. break -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">7. BREAK</span><span class="vc-tr">ломать / разбивать</span></div>
+      <div class="vc-row" data-ans="broke">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">breaked</button>
+          <button class="v-btn" onclick="pickV(this)">broke</button>
+          <button class="v-btn" onclick="pickV(this)">broken</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="broken">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">broke</button>
+          <button class="v-btn" onclick="pickV(this)">broken</button>
+          <button class="v-btn" onclick="pickV(this)">broked</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. fall -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">8. FALL</span><span class="vc-tr">падать</span></div>
+      <div class="vc-row" data-ans="fell">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">fell</button>
+          <button class="v-btn" onclick="pickV(this)">fallen</button>
+          <button class="v-btn" onclick="pickV(this)">falled</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="fallen">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">fell</button>
+          <button class="v-btn" onclick="pickV(this)">fallen</button>
+          <button class="v-btn" onclick="pickV(this)">felted</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. put -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">9. PUT</span><span class="vc-tr">класть / ставить</span></div>
+      <div class="vc-row" data-ans="put">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">puted</button>
+          <button class="v-btn" onclick="pickV(this)">put</button>
+          <button class="v-btn" onclick="pickV(this)">pat</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="put">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">putten</button>
+          <button class="v-btn" onclick="pickV(this)">puted</button>
+          <button class="v-btn" onclick="pickV(this)">put</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. have -->
+    <div class="verb-card">
+      <div class="vc-top"><span class="vc-v1">10. HAVE</span><span class="vc-tr">иметь / проводить</span></div>
+      <div class="vc-row" data-ans="had">
+        <span class="form-label">V2:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">haved</button>
+          <button class="v-btn" onclick="pickV(this)">had</button>
+          <button class="v-btn" onclick="pickV(this)">has</button>
+        </div>
+      </div>
+      <div class="vc-row" data-ans="had">
+        <span class="form-label">V3:</span>
+        <div class="btn-group">
+          <button class="v-btn" onclick="pickV(this)">had</button>
+          <button class="v-btn" onclick="pickV(this)">hadden</button>
+          <button class="v-btn" onclick="pickV(this)">have</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭТАП 2 -->
+  <div class="stage-header">
+    <div class="stage-badge">Раунд 2</div>
+    <h2>Сценарий нового ролика: выбери V2 (Past Simple) или V3 (have/has + V3)</h2>
+  </div>
+
+  <div class="vlog-script">
+    Yesterday, Mikhail Litvin and his team 
+    <span class="pill" data-ans="went">
+      <span class="p-idx">1</span>
+      <span class="p-opt" onclick="pickPill(this)">went</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">gone</span>
+    </span> to a huge abandoned airfield to film a new challenge. His friends 
+    <span class="pill" data-ans="brought">
+      <span class="p-idx">2</span>
+      <span class="p-opt" onclick="pickPill(this)">bring</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">brought</span>
+    </span> three sports cars and lots of cameras. Before the race, Mikhail 
+    <span class="pill" data-ans="shook">
+      <span class="p-idx">3</span>
+      <span class="p-opt" onclick="pickPill(this)">shook</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">shaken</span>
+    </span> hands with his rival and 
+    <span class="pill" data-ans="put">
+      <span class="p-idx">4</span>
+      <span class="p-opt" onclick="pickPill(this)">put</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">putted</span>
+    </span> a GoPro on the hood. Suddenly, one drone 
+    <span class="pill" data-ans="fell">
+      <span class="p-idx">5</span>
+      <span class="p-opt" onclick="pickPill(this)">fell</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">fallen</span>
+    </span> from the sky, but the cameraman 
+    <span class="pill" data-ans="caught">
+      <span class="p-idx">6</span>
+      <span class="p-opt" onclick="pickPill(this)">catched</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">caught</span>
+    </span> it right in the air! They 
+    <span class="pill" data-ans="had">
+      <span class="p-idx">7</span>
+      <span class="p-opt" onclick="pickPill(this)">had</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">have</span>
+    </span> an insane filming day. Now the team has already 
+    <span class="pill" data-ans="done">
+      <span class="p-idx">8</span>
+      <span class="p-opt" onclick="pickPill(this)">did</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">done</span>
+    </span> the editing, and millions of subscribers have already 
+    <span class="pill" data-ans="come">
+      <span class="p-idx">9</span>
+      <span class="p-opt" onclick="pickPill(this)">came</span>
+      <span class="p-sep">/</span>
+      <span class="p-opt" onclick="pickPill(this)">come</span>
+    </span> to watch the premiere!
+  </div>
+
+  <!-- ЭТАП 3 -->
+  <div class="stage-header">
+    <div class="stage-badge">Раунд 3</div>
+    <h2>Hard Mode: впиши нужную форму глагола сам (V2 или V3)</h2>
+  </div>
+
+  <div class="hard-grid">
+    <div class="hard-card" data-ans="broken" data-exp="После has (Present Perfect) нужна 3-я форма глагола break → broken.">
+      <div class="hard-q">1. Oh no! The stuntman has <input type="text" class="type-input" placeholder="break"> the front bumper again!</div>
+      <div class="hard-hint">Подсказка: результат прямо сейчас (has + V3)</div>
+      <div class="ans-reveal"></div>
+    </div>
+
+    <div class="hard-card" data-ans="came" data-exp="Есть указатель прошлого времени (two hours ago → Past Simple), поэтому 2-я форма от come → came.">
+      <div class="hard-q">2. The special guest <input type="text" class="type-input" placeholder="come"> to the studio two hours ago.</div>
+      <div class="hard-hint">Подсказка: действие в прошлом (two hours ago → V2)</div>
+      <div class="ans-reveal"></div>
+    </div>
+
+    <div class="hard-card" data-ans="gone" data-exp="После has (Present Perfect) нужна 3-я форма от go → gone.">
+      <div class="hard-q">3. Where is Misha? — He has <input type="text" class="type-input" placeholder="go"> to test the new supercar.</div>
+      <div class="hard-hint">Подсказка: уехал и сейчас там (has + V3)</div>
+      <div class="ans-reveal"></div>
+    </div>
+
+    <div class="hard-card" data-ans="shaken" data-exp="После have (Present Perfect) нужна 3-я форма от shake → shaken.">
+      <div class="hard-q">4. Have you ever <input type="text" class="type-input" placeholder="shake"> hands with a famous blogger?</div>
+      <div class="hard-hint">Подсказка: жизненный опыт (Have you ever + V3)</div>
+      <div class="ans-reveal"></div>
+    </div>
+
+    <div class="hard-card" data-ans="fell" data-exp="Конкретный момент в прошлом (Yesterday → Past Simple), поэтому 2-я форма от fall → fell.">
+      <div class="hard-q">5. Yesterday, snow <input type="text" class="type-input" placeholder="fall"> all night before the drift battle.</div>
+      <div class="hard-hint">Подсказка: вчера (Yesterday → V2)</div>
+      <div class="ans-reveal"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-submit" onclick="checkAll()">🔥 Завершить челлендж (34 балла)</button>
+    <button class="btn-reset" onclick="resetAll()">🔄 Сбросить</button>
+  </div>
+
+  <div id="final-result"></div>
+</div>
+
+<script>
+  function pickV(btn) {
+    const group = btn.parentElement;
+    group.querySelectorAll('.v-btn').forEach(b => {
+      b.classList.remove('selected', 'correct', 'wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.p-opt').forEach(o => {
+      o.classList.remove('selected', 'correct', 'wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 34;
+
+    // Раунд 1 (20 баллов)
+    document.querySelectorAll('.vc-row').forEach(row => {
+      const ans = row.getAttribute('data-ans');
+      const sel = row.querySelector('.v-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Раунд 2 (9 баллов)
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.p-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Раунд 3 (5 баллов)
+    document.querySelectorAll('.hard-card').forEach(card => {
+      const ans = card.getAttribute('data-ans').toLowerCase();
+      const exp = card.getAttribute('data-exp');
+      const inp = card.querySelector('.type-input');
+      const rev = card.querySelector('.ans-reveal');
+      inp.classList.remove('correct', 'wrong');
+      rev.style.display = 'none';
+
+      const userVal = inp.value.trim().toLowerCase();
+      if (userVal === ans) {
+        inp.classList.add('correct');
+        score++;
+      } else {
+        inp.classList.add('wrong');
+        rev.innerHTML = `❌ Правильно: <b>${ans}</b>. ${exp}`;
+        rev.style.display = 'block';
+      }
+    });
+
+    const res = document.getElementById('final-result');
+    res.style.display = 'block';
+    if (score === total) {
+      res.style.background = 'rgba(22, 163, 74, 0.2)';
+      res.style.border = '1.5px solid #22c55e';
+      res.style.color = '#86efac';
+      res.innerHTML = `🏆 ЧЕЛЛЕНДЖ ПРОЙДЕН НА 100%! ${score} / ${total} баллов! Пушка, гонка!`;
+    } else if (score >= 24) {
+      res.style.background = 'rgba(245, 158, 11, 0.2)';
+      res.style.border = '1.5px solid #f59e0b';
+      res.style.color = '#fcd34d';
+      res.innerHTML = `🔥 Мощный результат: ${score} / ${total}! Посмотри красные места и добей до максимума!`;
+    } else {
+      res.style.background = 'rgba(255, 42, 42, 0.2)';
+      res.style.border = '1.5px solid #ff2a2a';
+      res.style.color = '#fca5a5';
+      res.innerHTML = `⚡ Набрано ${score} / ${total}. Загляни в таблицу-шпаргалку вверху и попробуй ещё раз!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.v-btn, .p-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.type-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.ans-reveal').forEach(r => r.style.display = 'none');
+    document.getElementById('final-result').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
