@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective Case: Indefinite Pronouns & Crime Vocabulary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+  :root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --accent-amber: #f59e0b;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 820px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tape-banner {
+    background: repeating-linear-gradient(
+      -45deg,
+      #f59e0b,
+      #f59e0b 14px,
+      #1e293b 14px,
+      #1e293b 28px
+    );
+    height: 12px;
+    margin: -28px -28px 22px -28px;
+    border-bottom: 2px solid #000;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 2px dashed var(--card-border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+
+  .case-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-amber);
+    border: 1px solid var(--accent-amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .subtitle {
+    margin: 6px 0 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .student-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .meta-box {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .meta-box input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--accent-amber);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    width: 120px;
+    margin-left: 6px;
+    outline: none;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #0f172a;
+    border: 1px solid var(--accent-blue);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 15px;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  details.cheat-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .cheat-card {
+    background: #1e293b;
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-amber);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .cheat-card strong {
+    color: var(--accent-amber);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .vocab-mini {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: #1e293b;
+    padding: 10px 12px;
+    border-radius: 10px;
+    line-height: 1.6;
+  }
+
+  .vocab-mini span {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  /* Секции заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 10px;
+  }
+
+  .step-num {
+    background: var(--accent-amber);
+    color: #0f172a;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* Задание 1: Лексика с фото */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .evidence-card {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .evidence-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .ev-icon {
+    font-size: 28px;
+    background: #1e293b;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--card-border);
+  }
+
+  .ev-text {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
+
+  .ev-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-opt {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-opt:hover {
+    border-color: var(--accent-amber);
+  }
+
+  .btn-opt.selected {
+    background: var(--accent-amber);
+    border-color: var(--accent-amber);
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  /* Задание 2: Детективный отчет (inline pills) */
+  .report-box {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent-blue);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 2.2;
+    color: #e2e8f0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 8px;
+    padding: 1px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .pill-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-blue);
+    margin-right: 5px;
+    font-weight: 700;
+  }
+
+  .pill-opt {
+    cursor: pointer;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    transition: 0.15s;
+    user-select: none;
+  }
+
+  .pill-opt:hover {
+    background: #334155;
+  }
+
+  .pill-opt.selected {
+    background: var(--accent-blue);
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  .pill-sep {
+    color: #475569;
+    margin: 0 2px;
+  }
+
+  /* Задание 3: Допрос свидетелей (Комбо: местоимения + криминал) */
+  .interrogation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .witness-card {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 15px 18px;
+  }
+
+  .witness-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #f1f5f9;
+  }
+
+  .witness-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #334155;
+    color: #94a3b8;
+    margin-right: 8px;
+  }
+
+  .feedback-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border-left: 3px solid var(--accent-red);
+  }
+
+  /* Цвета проверки */
+  .correct {
+    background-color: var(--accent-green) !important;
+    border-color: var(--accent-green) !important;
+    color: #052e16 !important;
+    font-weight: 800 !important;
+  }
+
+  .wrong {
+    background-color: var(--accent-red) !important;
+    border-color: var(--accent-red) !important;
+    color: #fff !important;
+  }
+
+  /* Кнопки управления */
+  .actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: var(--accent-amber);
+    color: #0f172a;
+    border: none;
+    padding: 13px 26px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-main:hover {
+    opacity: 0.92;
+  }
+
+  .btn-main:active {
+    transform: scale(0.98);
+  }
+
+  .btn-reset {
+    background: #334155;
+    color: #f8fafc;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="tape-banner"></div>
+
+  <div class="header">
+    <div>
+      <div class="case-badge">CASE FILE #404 // CLASSIFIED</div>
+      <h1>Detective Investigation: Crime &amp; Pronouns</h1>
+      <p class="subtitle">Лексика из юнита (Crimes, Criminals, Verbs) + some- / any- / no- / every-</p>
+    </div>
+    <div class="student-meta">
+      <div class="meta-box">Agent:<input type="text" placeholder="Имя"></div>
+      <div class="meta-box">Date:<input type="text" placeholder="Дата"></div>
+    </div>
+  </div>
+
+  <!-- Шпаргалка -->
+  <details class="cheat-sheet" open>
+    <summary>🕵️‍♂️ Открыть / закрыть досье с правилами (Шпаргалка)</summary>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <strong>1. Корень слова (Смысл)</strong>
+        • <b>-one / -body</b> — люди (кто-то, никто)<br>
+        • <b>-thing</b> — предметы, события (что-то, ничего)<br>
+        • <b>-where</b> — места (где-то, везде, нигде)
+      </div>
+      <div class="cheat-card">
+        <strong>2. Тип предложения</strong>
+        • <b>some-</b> (+): утверждения (<i>someone, something</i>)<br>
+        • <b>any-</b> (− / ?): отрицания с <i>not</i> и вопросы (<i>anything, anywhere</i>)<br>
+        • <b>no-</b> (−): отрицание без частицы <i>not</i> (<i>nothing, nobody</i>)<br>
+        • <b>every-</b> (+ / − / ?): всё, каждый, везде (<i>everywhere, everyone</i>)
+      </div>
+    </div>
+    <div class="vocab-mini">
+      <b>Словарь из твоего списка:</b><br>
+      • <span>burglary / burglar / burgle (break into)</span> — кража со взломом / взломщик / вламываться в дом<br>
+      • <span>shoplifting / shoplifter / shoplift</span> — магазинная кража / магазинный вор<br>
+      • <span>robbery / robber / rob</span> — ограбление (банка, магазина) / грабитель / грабить<br>
+      • <span>mugging / mugger / mug</span> — уличный грабёж / уличный грабитель / напасть на улице<br>
+      • <span>theft / thief / steal</span> — кража, воровство / вор / красть<br>
+      • <span>vandalism / vandal / vandalise (damage)</span> — вандализм / вандал / портить имущество<br>
+      • <span>arson / arsonist / set fire to</span> — поджог / поджигатель / поджечь<br>
+      • <span>looting / looter / loot</span> — мародёрство / мародёр / грабить во время беспорядков<br>
+      • <span>smuggling / smuggler / smuggle</span> — контрабанда / контрабандист / провозить тайно
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="section-header">
+    <div class="step-num">1</div>
+    <h2>Crime Vocabulary: выбери правильное слово по уликам</h2>
+  </div>
+
+  <div class="vocab-grid">
+    <!-- 1 -->
+    <div class="evidence-card" data-ans="shoplifter">
+      <div class="evidence-top">
+        <div class="ev-icon">🧥</div>
+        <div>
+          <div class="ev-text">A person who takes clothes from a shop without paying is a ________.</div>
+          <div class="ev-hint">Подсказка: человек, который ворует товары в магазине</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">burglar</button>
+        <button class="btn-opt" onclick="pickBtn(this)">shoplifter</button>
+        <button class="btn-opt" onclick="pickBtn(this)">smuggler</button>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="evidence-card" data-ans="set fire to">
+      <div class="evidence-top">
+        <div class="ev-icon">🔥</div>
+        <div>
+          <div class="ev-text">The arsonist used matches to ________ the old warehouse.</div>
+          <div class="ev-hint">Подсказка: глагол «поджечь» (связан со словом arson)</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">set fire to</button>
+        <button class="btn-opt" onclick="pickBtn(this)">vandalise</button>
+        <button class="btn-opt" onclick="pickBtn(this)">loot</button>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="evidence-card" data-ans="broke into">
+      <div class="evidence-top">
+        <div class="ev-icon">🪟</div>
+        <div>
+          <div class="ev-text">Last night, a burglar ________ our neighbour's house through the window.</div>
+          <div class="ev-hint">Подсказка: фразовый глагол «вломиться в помещение»</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">mugged</button>
+        <button class="btn-opt" onclick="pickBtn(this)">smuggled</button>
+        <button class="btn-opt" onclick="pickBtn(this)">broke into</button>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="evidence-card" data-ans="vandalism">
+      <div class="evidence-top">
+        <div class="ev-icon">🎨</div>
+        <div>
+          <div class="ev-text">Painting graffiti on monuments and breaking benches is called ________.</div>
+          <div class="ev-hint">Подсказка: название преступления (порча имущества)</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">mugging</button>
+        <button class="btn-opt" onclick="pickBtn(this)">vandalism</button>
+        <button class="btn-opt" onclick="pickBtn(this)">robbery</button>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="evidence-card" data-ans="smuggling">
+      <div class="evidence-top">
+        <div class="ev-icon">📦</div>
+        <div>
+          <div class="ev-text">Police stopped a truck at the border for ________ rare animals.</div>
+          <div class="ev-hint">Подсказка: незаконный провоз товаров через границу</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">smuggling</button>
+        <button class="btn-opt" onclick="pickBtn(this)">looting</button>
+        <button class="btn-opt" onclick="pickBtn(this)">burglary</button>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="evidence-card" data-ans="mugged">
+      <div class="evidence-top">
+        <div class="ev-icon">📱</div>
+        <div>
+          <div class="ev-text">A man in a black hoodie ________ him in the park and took his phone.</div>
+          <div class="ev-hint">Подсказка: глагол «ограбить прохожего на улице»</div>
+        </div>
+      </div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">burgled</button>
+        <button class="btn-opt" onclick="pickBtn(this)">shoplifted</button>
+        <button class="btn-opt" onclick="pickBtn(this)">mugged</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="section-header">
+    <div class="step-num">2</div>
+    <h2>Police Report: выбери правильное местоимение в тексте дела</h2>
+  </div>
+
+  <div class="report-box">
+    Last night at 11:30 PM, there was a bank robbery on Main Street. When the police arrived, the street was empty — there was 
+    <span class="pill" data-ans="nobody">
+      <span class="pill-num">7</span>
+      <span class="pill-opt" onclick="pickPill(this)">nobody</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">anybody</span>
+    </span> outside. Inside the bank, broken glass was 
+    <span class="pill" data-ans="everywhere">
+      <span class="pill-num">8</span>
+      <span class="pill-opt" onclick="pickPill(this)">anywhere</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">everywhere</span>
+    </span> on the floor. The robbers were very fast, and they didn't leave 
+    <span class="pill" data-ans="anything">
+      <span class="pill-num">9</span>
+      <span class="pill-opt" onclick="pickPill(this)">nothing</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">anything</span>
+    </span> behind. However, a security guard heard 
+    <span class="pill" data-ans="someone">
+      <span class="pill-num">10</span>
+      <span class="pill-opt" onclick="pickPill(this)">someone</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">anyone</span>
+    </span> running toward the subway. Did 
+    <span class="pill" data-ans="anyone">
+      <span class="pill-num">11</span>
+      <span class="pill-opt" onclick="pickPill(this)">someone</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">anyone</span>
+    </span> see the getaway car? Unfortunately, the witnesses saw 
+    <span class="pill" data-ans="nothing">
+      <span class="pill-num">12</span>
+      <span class="pill-opt" onclick="pickPill(this)">nothing</span>
+      <span class="pill-sep">/</span>
+      <span class="pill-opt" onclick="pickPill(this)">anything</span>
+    </span> because the street lights were off.
+  </div>
+
+  <!-- ЗАДАНИЕ 3 -->
+  <div class="section-header">
+    <div class="step-num">3</div>
+    <h2>Witness Interrogation: сопоставь смысл и грамматику</h2>
+  </div>
+
+  <div class="interrogation-list">
+    <!-- 13 -->
+    <div class="witness-card" data-ans="something" data-exp="Утвердительное предложение (+), речь о предмете («что-то») → something.">
+      <div class="witness-q"><span class="witness-tag">Q13</span> "Look! The thief dropped ________ near the broken window!"</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">something</button>
+        <button class="btn-opt" onclick="pickBtn(this)">anything</button>
+        <button class="btn-opt" onclick="pickBtn(this)">somewhere</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="witness-card" data-ans="anywhere" data-exp="В предложении уже есть отрицание (can't), поэтому используем any- + место (-where) → anywhere.">
+      <div class="witness-q"><span class="witness-tag">Q14</span> "The police searched the whole city, but they can't find the smuggler ________."</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">nowhere</button>
+        <button class="btn-opt" onclick="pickBtn(this)">anywhere</button>
+        <button class="btn-opt" onclick="pickBtn(this)">somewhere</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="witness-card" data-ans="Everyone" data-exp="Смысл «каждый / все люди» в городе знает об этом деле → Everyone (глагол в ед. числе: knows).">
+      <div class="witness-q"><span class="witness-tag">Q15</span> "________ in the town knows about the museum theft."</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">Everything</button>
+        <button class="btn-opt" onclick="pickBtn(this)">Everyone</button>
+        <button class="btn-opt" onclick="pickBtn(this)">Everywhere</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="witness-card" data-ans="anything" data-exp="Это вопрос (?), спрашиваем про предмет («что-нибудь») → Did the looters steal anything?">
+      <div class="witness-q"><span class="witness-tag">Q16</span> "Did the looters steal ________ from the electronics store?"</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">nothing</button>
+        <button class="btn-opt" onclick="pickBtn(this)">something</button>
+        <button class="btn-opt" onclick="pickBtn(this)">anything</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="witness-card" data-ans="nowhere" data-exp="Отрицания not нет, поэтому нужно слово с no- + место (-where) → nowhere to hide (негде спрятаться).">
+      <div class="witness-q"><span class="witness-tag">Q17</span> "The vandal has ________ to hide — the cameras recorded everything."</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">nowhere</button>
+        <button class="btn-opt" onclick="pickBtn(this)">anywhere</button>
+        <button class="btn-opt" onclick="pickBtn(this)">nothing</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="witness-card" data-ans="nothing" data-exp="Утвердительная форма глагола (is), чтобы сказать «ничего не повреждено», ставим nothing.">
+      <div class="witness-q"><span class="witness-tag">Q18</span> "Luckily, ________ is damaged after the fire in the garage."</div>
+      <div class="choice-row">
+        <button class="btn-opt" onclick="pickBtn(this)">anything</button>
+        <button class="btn-opt" onclick="pickBtn(this)">nothing</button>
+        <button class="btn-opt" onclick="pickBtn(this)">nobody</button>
+      </div>
+      <div class="feedback-note"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-main" onclick="checkCase()">🔍 Закрыть дело и проверить (18 баллов)</button>
+    <button class="btn-main btn-reset" onclick="resetCase()">🔄 Сбросить</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickBtn(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.btn-opt').forEach(b => {
+      b.classList.remove('selected', 'correct', 'wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'correct', 'wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function checkCase() {
+    let score = 0;
+    const total = 18;
+
+    // Задание 1
+    document.querySelectorAll('.evidence-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const sel = card.querySelector('.btn-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Задание 2
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Задание 3
+    document.querySelectorAll('.witness-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const exp = card.getAttribute('data-exp');
+      const sel = card.querySelector('.btn-opt.selected');
+      const note = card.querySelector('.feedback-note');
+      note.style.display = 'none';
+
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+          note.innerText = '💡 ' + exp;
+          note.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = 'rgba(16, 185, 129, 0.2)';
+      banner.style.border = '1px solid #10b981';
+      banner.style.color = '#6ee7b7';
+      banner.innerHTML = `🏆 Дело раскрыто на 100%! Результат: ${score} / ${total}!`;
+    } else if (score >= 12) {
+      banner.style.background = 'rgba(245, 158, 11, 0.2)';
+      banner.style.border = '1px solid #f59e0b';
+      banner.style.color = '#fcd34d';
+      banner.innerHTML = `🕵️‍♂️ Хорошая работа, детектив! Результат: ${score} / ${total}. Проверь красные улики!`;
+    } else {
+      banner.style.background = 'rgba(239, 68, 68, 0.2)';
+      banner.style.border = '1px solid #ef4444';
+      banner.style.color = '#fca5a5';
+      banner.innerHTML = `📁 Нужно перепроверить улики! Результат: ${score} / ${total}. Открой шпаргалку вверху.`;
+    }
+  }
+
+  function resetCase() {
+    document.querySelectorAll('.btn-opt, .pill-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.feedback-note').forEach(n => n.style.display = 'none');
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
