@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boba Fett: Camping Expedition — Listening &amp; Grammar (A2)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0c0f0e;
+    --panel: #151a18;
+    --panel-light: #1e2623;
+    --beskar-green: #3f624d;
+    --visor-red: #991b1b;
+    --visor-glow: #ef4444;
+    --shoulder-yellow: #eab308;
+    --hud-cyan: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2f3e37;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #1b2822 0%, #090b0a 80%);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 14px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--panel);
+    border-radius: 18px;
+    border: 2px solid var(--beskar-green);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(63, 98, 77, 0.25);
+    overflow: hidden;
+  }
+
+  /* Шапка Бобы Фетта */
+  .hero-header {
+    background: linear-gradient(135deg, #273c30 0%, #1a2420 55%, #3b1313 100%);
+    padding: 26px 30px;
+    border-bottom: 3px solid var(--visor-red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-left {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(153, 27, 27, 0.3);
+    border: 1px solid var(--visor-glow);
+    color: #fca5a5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hero-left h1 {
+    font-family: 'Orbitron', sans-serif;
+    margin: 0 0 6px 0;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--shoulder-yellow);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-left p {
+    margin: 0;
+    font-size: 14.5px;
+    color: #cbd5e1;
+  }
+
+  .helmet-box {
+    width: 88px;
+    height: 88px;
+    background: #0d1210;
+    border: 2px solid var(--shoulder-yellow);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
+  }
+
+  .content {
+    padding: 26px 30px 34px 30px;
+  }
+
+  /* Панель голоса Бобы Фетта */
+  .voice-bar {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--shoulder-yellow);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .voice-info {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .voice-info strong {
+    color: var(--shoulder-yellow);
+  }
+
+  .speed-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .speed-group span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .spd-btn {
+    background: #0c0f0e;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .spd-btn.active {
+    background: var(--shoulder-yellow);
+    border-color: var(--shoulder-yellow);
+    color: #0c0f0e;
+  }
+
+  /* Шпаргалка HUD */
+  details.hud-guide {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.hud-guide summary {
+    font-weight: 700;
+    color: var(--hud-cyan);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .g-card {
+    background: #101413;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  .g-card strong {
+    display: block;
+    color: var(--shoulder-yellow);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .vocab-strip {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .vocab-strip span {
+    display: inline-block;
+    background: #101413;
+    border: 1px solid var(--beskar-green);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* Заголовки миссий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 16px 0;
+  }
+
+  .mission-num {
+    font-family: 'Orbitron', sans-serif;
+    background: var(--visor-red);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--visor-glow);
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* Аудиоплеер */
+  .comms-box {
+    background: linear-gradient(135deg, #1b2420, #231818);
+    border: 1.5px solid var(--beskar-green);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .comms-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--visor-glow);
+    box-shadow: 0 0 10px var(--visor-glow);
+    flex-shrink: 0;
+  }
+
+  .comms-meta strong {
+    display: block;
+    font-size: 15px;
+    color: var(--shoulder-yellow);
+  }
+
+  .comms-meta span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .comms-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .play-btn {
+    background: var(--beskar-green);
+    color: #ffffff;
+    border: 1px solid #6ee7b7;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+
+  .play-btn:hover {
+    background: #2f4d3b;
+  }
+
+  .stop-btn {
+    background: #0c0f0e;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .script-btn {
+    background: transparent;
+    color: var(--shoulder-yellow);
+    border: 1px dashed rgba(234, 179, 8, 0.5);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .transcript {
+    display: none;
+    width: 100%;
+    background: #0c0f0e;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+
+  /* Задание 1: Вопросы по журналу похода */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .q-card {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #0c0f0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--shoulder-yellow);
+  }
+
+  .opt-btn.selected {
+    background: var(--shoulder-yellow);
+    border-color: var(--shoulder-yellow);
+    color: #0c0f0e;
+    font-weight: 700;
+  }
+
+  /* Задание 2: Услышать время глагола в репликах Бобы Фетта */
+  .audio-grammar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ag-row {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .mini-play {
+    background: var(--visor-red);
+    color: #ffffff;
+    border: 1px solid var(--visor-glow);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+
+  .mini-play:hover {
+    transform: scale(1.06);
+  }
+
+  .ag-body {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .ag-ru {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .ag-sent {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .ag-choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ag-btn {
+    background: #0c0f0e;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .ag-btn:hover {
+    border-color: var(--hud-cyan);
+  }
+
+  .ag-btn.selected {
+    background: var(--hud-cyan);
+    border-color: var(--hud-cyan);
+    color: #0c0f0e;
+    font-weight: 700;
+  }
+
+  .ag-hint {
+    display: none;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #fca5a5;
+  }
+
+  /* Задание 3: Снаряжение для похода на слух */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .gear-card {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gear-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gear-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--shoulder-yellow);
+  }
+
+  .gear-opts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .g-btn {
+    flex: 1;
+    background: #0c0f0e;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .g-btn:hover {
+    border-color: var(--shoulder-yellow);
+  }
+
+  .g-btn.selected {
+    background: var(--beskar-green);
+    border-color: #6ee7b7;
+    color: #ffffff;
+  }
+
+  /* Состояния проверки */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    font-family: 'Orbitron', sans-serif;
+    background: var(--visor-red);
+    color: #ffffff;
+    border: 1.5px solid var(--visor-glow);
+    border-radius: 10px;
+    padding: 13px 26px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+  }
+
+  .btn-reset {
+    background: #0c0f0e;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    .q-grid, .gear-grid {
+      grid-template-columns: 1fr;
+    }
+    .content {
+      padding: 20px 16px 28px 16px;
+    }
+    .hero-header {
+      padding: 20px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Шапка -->
+  <div class="hero-header">
+    <div class="hero-left">
+      <div class="hud-tag">● BOUNTY HUNTER FIELD LOG • LEVEL A2</div>
+      <h1>Boba Fett: Wild Camping Mission</h1>
+      <p>Аудирование о походе в лес и горы с голосом Бобы Фетта + времена Present Simple, Past Simple, Past Continuous и Present Perfect.</p>
+    </div>
+
+    <!-- Шлем Бобы Фетта (SVG) -->
+    <div class="helmet-box">
+      <svg viewBox="0 0 100 100" width="76" height="76">
+        <!-- Дальномер (антенна) -->
+        <rect x="16" y="14" width="4" height="36" fill="#94a3b8"/>
+        <rect x="12" y="10" width="12" height="6" rx="2" fill="#eab308"/>
+        <!-- Купол шлема (зелёный бескар) -->
+        <path d="M24 44 C24 18, 76 18, 76 44 Z" fill="#3f624d" stroke="#1e293b" stroke-width="2"/>
+        <!-- Щёки шлема -->
+        <path d="M24 44 L24 78 L42 88 L42 54 L58 54 L58 88 L76 78 L76 44 Z" fill="#3f624d" stroke="#1e293b" stroke-width="2"/>
+        <!-- Тёмно-серые вставки на щеках -->
+        <polygon points="27,54 39,58 39,81 27,74" fill="#1e293b"/>
+        <polygon points="73,54 61,58 61,81 73,74" fill="#1e293b"/>
+        <!-- Красный Т-образный визор -->
+        <path d="M24 42 L76 42 L76 51 L56 51 L56 88 L44 88 L44 51 L24 51 Z" fill="#991b1b"/>
+        <path d="M26 44 L74 44 L74 49 L54 49 L54 86 L46 86 L46 49 L26 49 Z" fill="#dc2626"/>
+        <!-- Царапина на шлеме -->
+        <line x1="58" y1="24" x2="66" y2="28" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Настройка голоса -->
+    <div class="voice-bar">
+      <div class="voice-info">
+        🎙️ <strong>Голосовой модуль шлема:</strong> настроен низкий тембр Бобы Фетта. Нажимайте <strong>«Слушать»</strong> в каждом задании.
+      </div>
+      <div class="speed-group">
+        <span>Темп речи:</span>
+        <button class="spd-btn" onclick="setSpeed(0.8, this)">0.8x</button>
+        <button class="spd-btn active" onclick="setSpeed(0.95, this)">0.95x</button>
+        <button class="spd-btn" onclick="setSpeed(1.1, this)">1.1x</button>
+      </div>
+    </div>
+
+    <!-- Сворачиваемая памятка HUD -->
+    <details class="hud-guide" open>
+      <summary>📡 Тактическая шпаргалка по временам и словам похода (нажмите, чтобы свернуть)</summary>
+      <div class="guide-grid">
+        <div class="g-card">
+          <strong>Present Simple (V1 / V-s)</strong>
+          Обычные правила и привычки в походе (<em>usually, always, every summer</em>).
+        </div>
+        <div class="g-card">
+          <strong>Past Simple (V2 / didn't + V1)</strong>
+          Завершённые действия в прошлом (<em>yesterday, last weekend</em>).
+        </div>
+        <div class="g-card">
+          <strong>Past Continuous (was/were + V-ing)</strong>
+          Длительный процесс в момент в прошлом (<em>at 8 p.m., when it started to rain</em>).
+        </div>
+        <div class="g-card">
+          <strong>Present Perfect (have/has + V3)</strong>
+          Жизненный опыт или результат к сейчас (<em>ever, never, already, yet</em>).
+        </div>
+      </div>
+      <div class="vocab-strip">
+        <strong>Словарь похода:</strong>
+        <span>tent — палатка</span>
+        <span>campfire — костёр</span>
+        <span>sleeping bag — спальный мешок</span>
+        <span>backpack — рюкзак</span>
+        <span>torch / flashlight — фонарик</span>
+        <span>compass — компас</span>
+        <span>trail — лесная тропа</span>
+      </div>
+    </details>
+
+    <!-- ЗАДАНИЕ 1: Аудио-журнал похода -->
+    <div class="section-header">
+      <div class="mission-num">01</div>
+      <h2>Аудиожурнал Бобы Фетта: поход в горы (6 баллов)</h2>
+    </div>
+
+    <div class="comms-box">
+      <div class="comms-left">
+        <div class="pulse-dot"></div>
+        <div class="comms-meta">
+          <strong>Boba Fett's Field Log #42 • 0:30</strong>
+          <span>Послушайте рассказ о походе 1–2 раза и ответьте на вопросы</span>
+        </div>
+      </div>
+
+      <div class="comms-btns">
+        <button class="play-btn" onclick="speakFett(mainLog)">▶ Слушать журнал</button>
+        <button class="stop-btn" onclick="stopAudio()">⏹ Стоп</button>
+        <button class="script-btn" onclick="toggleScript('tr1')">📜 Текст записи</button>
+      </div>
+
+      <div class="transcript" id="tr1">
+        <strong>Transcript:</strong> "This is Boba Fett. I usually travel across the galaxy, so I don't often go camping on Earth. However, last weekend I went to the Black Forest with Grogu. On Saturday afternoon, we were putting up our green tent when it suddenly started to rain! Luckily, we had warm sleeping bags inside. In the evening, we made a campfire and cooked dinner. I have never seen so many bright stars in the night sky! We haven't packed our backpacks yet because we want to stay here for one more day."
+      </div>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card" data-ans="No, he doesn't go camping often">
+        <div class="q-title">1. Does Boba Fett often go camping on Earth?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">Yes, he goes every weekend</button>
+          <button class="opt-btn" onclick="pickOpt(this)">No, he doesn't go camping often</button>
+          <button class="opt-btn" onclick="pickOpt(this)">He has never been in a forest</button>
+        </div>
+      </div>
+
+      <div class="q-card" data-ans="Last weekend">
+        <div class="q-title">2. When did Boba Fett and Grogu go to the Black Forest?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">Yesterday morning</button>
+          <button class="opt-btn" onclick="pickOpt(this)">Last month</button>
+          <button class="opt-btn" onclick="pickOpt(this)">Last weekend</button>
+        </div>
+      </div>
+
+      <div class="q-card" data-ans="They were putting up their tent">
+        <div class="q-title">3. What were they doing when it suddenly started to rain?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">They were putting up their tent</button>
+          <button class="opt-btn" onclick="pickOpt(this)">They were making a campfire</button>
+          <button class="opt-btn" onclick="pickOpt(this)">They were sleeping in sleeping bags</button>
+        </div>
+      </div>
+
+      <div class="q-card" data-ans="They made a campfire and cooked dinner">
+        <div class="q-title">4. What did they do in the evening?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">They went back to their ship</button>
+          <button class="opt-btn" onclick="pickOpt(this)">They made a campfire and cooked dinner</button>
+          <button class="opt-btn" onclick="pickOpt(this)">They looked for a hotel</button>
+        </div>
+      </div>
+
+      <div class="q-card" data-ans="So many bright stars">
+        <div class="q-title">5. What has Boba Fett never seen before?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">A green camping tent</button>
+          <button class="opt-btn" onclick="pickOpt(this)">Heavy rain in the forest</button>
+          <button class="opt-btn" onclick="pickOpt(this)">So many bright stars</button>
+        </div>
+      </div>
+
+      <div class="q-card" data-ans="Because they want to stay for one more day">
+        <div class="q-title">6. Why haven't they packed their backpacks yet?</div>
+        <div class="q-opts">
+          <button class="opt-btn" onclick="pickOpt(this)">Because they lost their backpacks</button>
+          <button class="opt-btn" onclick="pickOpt(this)">Because they want to stay for one more day</button>
+          <button class="opt-btn" onclick="pickOpt(this)">Because their tent is still wet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2: Услышать форму глагола в коротких голосовых -->
+    <div class="section-header">
+      <div class="mission-num">02</div>
+      <h2>Радиоперехват: послушайте фразу и выберите форму глагола, которую произнёс Боба Фетт (6 баллов)</h2>
+    </div>
+
+    <div class="audio-grammar-list">
+      <!-- 7: Present Perfect -->
+      <div class="ag-row" data-ans="have already checked">
+        <button class="mini-play" title="Слушать" onclick="speakFett('I have already checked the compass and the map.')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">7. Маркер «already» (уже) → результат к настоящему моменту (Present Perfect):</div>
+          <div class="ag-sent">I _______________ the compass and the map.</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">already checked</button>
+            <button class="ag-btn" onclick="pickAg(this)">have already checked</button>
+            <button class="ag-btn" onclick="pickAg(this)">was checking</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Present Perfect: «I have already checked...»</div>
+        </div>
+      </div>
+
+      <!-- 8: Past Continuous -->
+      <div class="ag-row" data-ans="were walking">
+        <button class="mini-play" title="Слушать" onclick="speakFett('At seven o clock yesterday, we were walking along a narrow mountain trail.')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">8. Точное время в прошлом «At 7 o'clock yesterday» → процесс (Past Continuous):</div>
+          <div class="ag-sent">At 7 o'clock yesterday, we _______________ along a narrow mountain trail.</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">walked</button>
+            <button class="ag-btn" onclick="pickAg(this)">have walked</button>
+            <button class="ag-btn" onclick="pickAg(this)">were walking</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Past Continuous: «...we were walking along...»</div>
+        </div>
+      </div>
+
+      <!-- 9: Past Simple -->
+      <div class="ag-row" data-ans="forgot">
+        <button class="mini-play" title="Слушать" onclick="speakFett('Yesterday night was very dark because I forgot my torch at home.')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">9. Завершённый факт в прошлом «Yesterday night» → Past Simple (V2):</div>
+          <div class="ag-sent">Yesterday night was very dark because I _______________ my torch at home.</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">forgot</button>
+            <button class="ag-btn" onclick="pickAg(this)">have forgotten</button>
+            <button class="ag-btn" onclick="pickAg(this)">forget</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Past Simple (2-я форма от forget): «...I forgot my torch...»</div>
+        </div>
+      </div>
+
+      <!-- 10: Present Simple -->
+      <div class="ag-row" data-ans="always carries">
+        <button class="mini-play" title="Слушать" onclick="speakFett('A smart traveller always carries extra water and warm clothes in his backpack.')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">10. Общее правило и слово «always» → Present Simple:</div>
+          <div class="ag-sent">A smart traveller _______________ extra water and warm clothes in his backpack.</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">is always carrying</button>
+            <button class="ag-btn" onclick="pickAg(this)">always carries</button>
+            <button class="ag-btn" onclick="pickAg(this)">has always carried</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Present Simple: «...always carries...»</div>
+        </div>
+      </div>
+
+      <!-- 11: Present Perfect (ever) -->
+      <div class="ag-row" data-ans="Have you ever slept">
+        <button class="mini-play" title="Слушать" onclick="speakFett('Have you ever slept in a sleeping bag under the open sky?')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">11. Вопрос о жизненном опыте со словом «ever» → Present Perfect:</div>
+          <div class="ag-sent">_______________ in a sleeping bag under the open sky?</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">Did you ever sleep</button>
+            <button class="ag-btn" onclick="pickAg(this)">Have you ever slept</button>
+            <button class="ag-btn" onclick="pickAg(this)">Were you sleeping</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Present Perfect: «Have you ever slept...»</div>
+        </div>
+      </div>
+
+      <!-- 12: Past Continuous + Past Simple -->
+      <div class="ag-row" data-ans="was sitting">
+        <button class="mini-play" title="Слушать" onclick="speakFett('While Grogu was sitting near the campfire, he saw a little fox.')">▶</button>
+        <div class="ag-body">
+          <div class="ag-ru">12. Фоновое действие со словом «While» (в то время как) → Past Continuous:</div>
+          <div class="ag-sent">While Grogu _______________ near the campfire, he saw a little fox.</div>
+          <div class="ag-choices">
+            <button class="ag-btn" onclick="pickAg(this)">sat</button>
+            <button class="ag-btn" onclick="pickAg(this)">has sat</button>
+            <button class="ag-btn" onclick="pickAg(this)">was sitting</button>
+          </div>
+          <div class="ag-hint">💡 В записи звучит Past Continuous: «While Grogu was sitting...»</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3: Определить предмет снаряжения по аудиоописанию -->
+    <div class="section-header">
+      <div class="mission-num">03</div>
+      <h2>Сканер снаряжения: послушайте описание Бобы Фетта и угадайте предмет (4 балла)</h2>
+    </div>
+
+    <div class="gear-grid">
+      <!-- 13: torch / flashlight -->
+      <div class="gear-card" data-ans="a torch">
+        <div class="gear-top">
+          <button class="mini-play" title="Слушать описание" onclick="speakFett('You use this small item at night when it is dark in the forest and you cannot see the trail.')">▶</button>
+          <div class="gear-title">Предмет #1 (нажми ▶ и послушай)</div>
+        </div>
+        <div class="gear-opts">
+          <button class="g-btn" onclick="pickGear(this)">a compass</button>
+          <button class="g-btn" onclick="pickGear(this)">a torch</button>
+          <button class="g-btn" onclick="pickGear(this)">a tent</button>
+        </div>
+      </div>
+
+      <!-- 14: sleeping bag -->
+      <div class="gear-card" data-ans="a sleeping bag">
+        <div class="gear-top">
+          <button class="mini-play" title="Слушать описание" onclick="speakFett('It is very warm and soft. You get inside it at night when you want to sleep in your tent.')">▶</button>
+          <div class="gear-title">Предмет #2 (нажми ▶ и послушай)</div>
+        </div>
+        <div class="gear-opts">
+          <button class="g-btn" onclick="pickGear(this)">a backpack</button>
+          <button class="g-btn" onclick="pickGear(this)">a campfire</button>
+          <button class="g-btn" onclick="pickGear(this)">a sleeping bag</button>
+        </div>
+      </div>
+
+      <!-- 15: compass -->
+      <div class="gear-card" data-ans="a compass">
+        <div class="gear-top">
+          <button class="mini-play" title="Слушать описание" onclick="speakFett('This round instrument always shows North, South, East and West so you do not get lost.')">▶</button>
+          <div class="gear-title">Предмет #3 (нажми ▶ и послушай)</div>
+        </div>
+        <div class="gear-opts">
+          <button class="g-btn" onclick="pickGear(this)">a compass</button>
+          <button class="g-btn" onclick="pickGear(this)">a torch</button>
+          <button class="g-btn" onclick="pickGear(this)">a sleeping bag</button>
+        </div>
+      </div>
+
+      <!-- 16: backpack -->
+      <div class="gear-card" data-ans="a backpack">
+        <div class="gear-top">
+          <button class="mini-play" title="Слушать описание" onclick="speakFett('You carry this large bag on your shoulders. You put your food, water and clothes inside it.')">▶</button>
+          <div class="gear-title">Предмет #4 (нажми ▶ и послушай)</div>
+        </div>
+        <div class="gear-opts">
+          <button class="g-btn" onclick="pickGear(this)">a tent</button>
+          <button class="g-btn" onclick="pickGear(this)">a campfire</button>
+          <button class="g-btn" onclick="pickGear(this)">a backpack</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-check" onclick="checkMission()">ПРОВЕРИТЬ МИССИЮ</button>
+      <button class="btn-reset" onclick="resetMission()">Сбросить</button>
+    </div>
+
+    <div id="score-banner"></div>
+  </div>
+</div>
+
+<script>
+  let speechRate = 0.95;
+
+  const mainLog = "This is Boba Fett. I usually travel across the galaxy, so I don't often go camping on Earth. However, last weekend I went to the Black Forest with Grogu. On Saturday afternoon, we were putting up our green tent when it suddenly started to rain! Luckily, we had warm sleeping bags inside. In the evening, we made a campfire and cooked dinner. I have never seen so many bright stars in the night sky! We haven't packed our backpacks yet because we want to stay here for one more day.";
+
+  function setSpeed(rate, btn) {
+    speechRate = rate;
+    document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function speakFett(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('Ваш браузер не поддерживает озвучивание текста. Попробуйте открыть файл в Google Chrome, Edge или Safari.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-GB';
+    utterance.rate = speechRate;
+    utterance.pitch = 0.72; // Низкий тембр Бобы Фетта
+
+    const voices = window.speechSynthesis.getVoices();
+    const maleVoice =
+      voices.find(v => v.lang.includes('en') && (v.name.includes('Daniel') || v.name.includes('Arthur') || v.name.includes('George') || v.name.includes('David') || v.name.includes('Male'))) ||
+      voices.find(v => v.lang.includes('en-GB')) ||
+      voices.find(v => v.lang.includes('en'));
+
+    if (maleVoice) {
+      utterance.voice = maleVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function toggleScript(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function pickOpt(btn) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function pickAg(btn) {
+    const row = btn.closest('.ag-row');
+    row.querySelectorAll('.ag-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+    btn.classList.add('selected');
+    row.querySelector('.ag-hint').style.display = 'none';
+  }
+
+  function pickGear(btn) {
+    const card = btn.closest('.gear-card');
+    card.querySelectorAll('.g-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function norm(s) {
+    return s.trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function checkMission() {
+    let score = 0;
+    const total = 16;
+
+    // Task 1
+    document.querySelectorAll('.q-card').forEach(card => {
+      const ans = norm(card.getAttribute('data-ans'));
+      const sel = card.querySelector('.opt-btn.selected');
+      if (sel) {
+        if (norm(sel.innerText) === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // Task 2
+    document.querySelectorAll('.ag-row').forEach(row => {
+      const ans = norm(row.getAttribute('data-ans'));
+      const sel = row.querySelector('.ag-btn.selected');
+      const hint = row.querySelector('.ag-hint');
+      if (sel) {
+        if (norm(sel.innerText) === ans) {
+          sel.classList.add('is-correct');
+          hint.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+          hint.style.display = 'block';
+        }
+      }
+    });
+
+    // Task 3
+    document.querySelectorAll('.gear-card').forEach(card => {
+      const ans = norm(card.getAttribute('data-ans'));
+      const sel = card.querySelector('.g-btn.selected');
+      if (sel) {
+        if (norm(sel.innerText) === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = 'rgba(22, 163, 74, 0.22)';
+      banner.style.border = '1px solid #16a34a';
+      banner.style.color = '#86efac';
+      banner.innerText = `MISSION COMPLETE! ${score} из ${total} — отличная работа, охотник за наградами! 🏆`;
+    } else if (score >= 11) {
+      banner.style.background = 'rgba(234, 179, 8, 0.18)';
+      banner.style.border = '1px solid #eab308';
+      banner.style.color = '#fde047';
+      banner.innerText = `Хороший результат: ${score} из ${total}. Переслушайте красные пункты или откройте текст записи!`;
+    } else {
+      banner.style.background = 'rgba(220, 38, 38, 0.22)';
+      banner.style.border = '1px solid #dc2626';
+      banner.style.color = '#fca5a5';
+      banner.innerText = `Набрано ${score} из ${total}. Снизьте темп речи до 0.8x и прослушайте журнал Бобы Фетта ещё раз!`;
+    }
+  }
+
+  function resetMission() {
+    stopAudio();
+    document.querySelectorAll('.opt-btn, .ag-btn, .g-btn').forEach(el => el.classList.remove('selected', 'is-correct', 'is-wrong'));
+    document.querySelectorAll('.ag-hint').forEach(h => h.style.display = 'none');
+    document.getElementById('score-banner').style.display = 'none';
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+</script>
+
+</body>
+</html>
