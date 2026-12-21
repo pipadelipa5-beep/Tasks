@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Артикли a / an, the в контексте — Уровень A1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0284c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-title h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .header-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .level-badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #bfdbfe;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .rule-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .rule-box strong {
+    display: block;
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .rule-box .example {
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Заголовки заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 16px 0;
+  }
+
+  .step-num {
+    background: var(--primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Связные истории / диалоги */
+  .story-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    font-size: 16px;
+    line-height: 2.3;
+  }
+
+  .story-box p {
+    margin: 0 0 10px 0;
+  }
+
+  .story-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .speaker {
+    font-weight: 600;
+    color: var(--primary);
+    margin-right: 4px;
+  }
+
+  .inline-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin: 0 3px;
+    vertical-align: middle;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .pill-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 5px;
+  }
+
+  .pill-opt {
+    padding: 1px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: var(--primary-light);
+  }
+
+  .pill-opt.selected {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  /* Задание 3: Карточки предложений с пояснениями */
+  .sentences-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sent-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .sent-context {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .sent-text {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .sent-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sent-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .sent-btn:hover {
+    border-color: var(--accent);
+    background: var(--primary-light);
+  }
+
+  .sent-btn.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .feedback-hint {
+    display: none;
+    margin-top: 10px;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--error-bg);
+    color: var(--error);
+  }
+
+  /* Состояния проверки */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  /* Панель действий */
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #1e40af;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  @media (max-width: 540px) {
+    .container {
+      padding: 20px 16px;
+    }
+    .story-box {
+      padding: 16px;
+      line-height: 2.4;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-title">
+      <h1>Артикли a / an и the в предложениях</h1>
+      <p>Практика выбора артикля по смыслу и контексту</p>
+    </div>
+    <div class="level-badge">Level A1 • Elementary</div>
+  </div>
+
+  <details class="cheat-sheet" open>
+    <summary>📘 Как выбрать правильный артикль в предложении (нажмите, чтобы свернуть)</summary>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <strong>a / an — один любой</strong>
+        Используем, когда говорим о предмете впервые, называем профессию или имеем в виду «один из многих».
+        <div class="example">I bought a jacket. She is an architect.</div>
+      </div>
+      <div class="rule-box">
+        <strong>a или an — по звуку</strong>
+        <strong>a</strong> — перед согласным звуком (a car, a uniform).<br>
+        <strong>an</strong> — перед гласным звуком (an office, an hour).
+      </div>
+      <div class="rule-box">
+        <strong>the — этот конкретный</strong>
+        Используем, когда предмет уже называли раньше, он один в комнате/городе/мире или ясно из ситуации, о чём речь.
+        <div class="example">The jacket is warm. Pass me the salt.</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="section-header">
+    <div class="step-num">1</div>
+    <h2>История о переезде: выберите артикль прямо в тексте</h2>
+  </div>
+
+  <div class="story-box">
+    <p>
+      My friend Daniel has 
+      <span class="inline-pill" data-ans="a">
+        <span class="pill-num">1</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> new job in Munich. Last week he rented 
+      <span class="inline-pill" data-ans="an">
+        <span class="pill-num">2</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> apartment near 
+      <span class="inline-pill" data-ans="the">
+        <span class="pill-num">3</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> city centre.
+    </p>
+    <p>
+      <span class="inline-pill" data-ans="The">
+        <span class="pill-num">4</span>
+        <span class="pill-opt" onclick="pickPill(this)">A</span>
+        <span class="pill-opt" onclick="pickPill(this)">An</span>
+        <span class="pill-opt" onclick="pickPill(this)">The</span>
+      </span> apartment is small, but it has 
+      <span class="inline-pill" data-ans="a">
+        <span class="pill-num">5</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> big balcony. Every morning Daniel goes to 
+      <span class="inline-pill" data-ans="a">
+        <span class="pill-num">6</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> small café across the street. He usually orders 
+      <span class="inline-pill" data-ans="an">
+        <span class="pill-num">7</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> espresso and reads 
+      <span class="inline-pill" data-ans="the">
+        <span class="pill-num">8</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> morning news on his phone.
+    </p>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="section-header">
+    <div class="step-num">2</div>
+    <h2>Диалог в офисе и кафе: вставьте артикли по ситуации</h2>
+  </div>
+
+  <div class="story-box">
+    <p>
+      <span class="speaker">Claire:</span> Hi, Mark! Do you have 
+      <span class="inline-pill" data-ans="a">
+        <span class="pill-num">9</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> minute? I need to send 
+      <span class="inline-pill" data-ans="an">
+        <span class="pill-num">10</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> urgent email to our client, but 
+      <span class="inline-pill" data-ans="the">
+        <span class="pill-num">11</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> Wi-Fi isn't working.
+    </p>
+    <p>
+      <span class="speaker">Mark:</span> Sure! You can use my laptop. It's on 
+      <span class="inline-pill" data-ans="the">
+        <span class="pill-num">12</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> desk near the window.
+    </p>
+    <p>
+      <span class="speaker">Claire:</span> Thanks! By the way, is there 
+      <span class="inline-pill" data-ans="an">
+        <span class="pill-num">13</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> ATM near our building? I don't have any cash for 
+      <span class="inline-pill" data-ans="the">
+        <span class="pill-num">14</span>
+        <span class="pill-opt" onclick="pickPill(this)">a</span>
+        <span class="pill-opt" onclick="pickPill(this)">an</span>
+        <span class="pill-opt" onclick="pickPill(this)">the</span>
+      </span> taxi tonight.
+    </p>
+  </div>
+
+  <!-- ЗАДАНИЕ 3 -->
+  <div class="section-header">
+    <div class="step-num">3</div>
+    <h2>Отдельные предложения: выберите верный вариант и проверьте логику</h2>
+  </div>
+
+  <div class="sentences-list">
+    <div class="sent-card" data-ans="an" data-hint="Профессия в единственном числе требует a/an. Слово architect начинается с гласного звука [ɑː].">
+      <div class="sent-context">15. Рассказ о коллеге:</div>
+      <div class="sent-text">Elena works for a design studio. She is _____ architect.</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+
+    <div class="sent-card" data-ans="the" data-hint="Мы говорим о конкретном счёте за наш ужин, который должен принести официант.">
+      <div class="sent-context">16. В ресторане после ужина:</div>
+      <div class="sent-text">Excuse me, can we have _____ bill, please?</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+
+    <div class="sent-card" data-ans="an" data-hint="Слово hour начинается с немой буквы h, первый звук гласный [auə], поэтому ставим an.">
+      <div class="sent-context">17. О дороге на работу:</div>
+      <div class="sent-text">My office is far from home, so I drive for _____ hour every morning.</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+
+    <div class="sent-card" data-ans="the" data-hint="Речь о конкретной двери в комнату или квартиру, в которой вы находитесь.">
+      <div class="sent-context">18. Дома вечером:</div>
+      <div class="sent-text">Did you lock _____ front door before going to bed?</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+
+    <div class="sent-card" data-ans="a" data-hint="Мы впервые упоминаем одного врача (любого хорошего специалиста), звук согласный [g].">
+      <div class="sent-context">19. Совет другу:</div>
+      <div class="sent-text">You look very tired. You should see _____ good doctor.</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+
+    <div class="sent-card" data-ans="a" data-hint="Слово university начинается со звука [j] (согласный звук, как в слове yes), поэтому нужен артикль a.">
+      <div class="sent-context">20. О студенте:</div>
+      <div class="sent-text">My nephew studies physics at _____ university in London.</div>
+      <div class="sent-options">
+        <button class="sent-btn" onclick="pickSent(this)">a</button>
+        <button class="sent-btn" onclick="pickSent(this)">an</button>
+        <button class="sent-btn" onclick="pickSent(this)">the</button>
+      </div>
+      <div class="feedback-hint"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="checkAll()">Проверить ответы</button>
+    <button class="btn-secondary" onclick="resetAll()">Сбросить</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function pickSent(btn) {
+    const card = btn.closest('.sent-card');
+    card.querySelectorAll('.sent-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+    card.querySelector('.feedback-hint').style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 20;
+
+    document.querySelectorAll('.inline-pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans').toLowerCase();
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    document.querySelectorAll('.sent-card').forEach(card => {
+      const ans = card.getAttribute('data-ans').toLowerCase();
+      const sel = card.querySelector('.sent-btn.selected');
+      const hintBox = card.querySelector('.feedback-hint');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          hintBox.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+          hintBox.innerText = '💡 Пояснение: ' + card.getAttribute('data-hint');
+          hintBox.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerText = `Отличный результат! ${score} из ${total} правильных ответов.`;
+    } else if (score >= 15) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerText = `Хороший результат: ${score} из ${total}. Посмотрите пояснения к отмеченным красным предложениям.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerText = `Результат: ${score} из ${total}. Сверьтесь с памяткой вверху страницы и попробуйте исправить ошибки.`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.pill-opt, .sent-btn').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.querySelectorAll('.feedback-hint').forEach(h => {
+      h.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
