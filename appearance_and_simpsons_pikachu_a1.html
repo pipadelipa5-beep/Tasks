@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Описание внешности и картинки — A1 (Пикачу и Гомер Симпсон)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-title h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .header-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .level-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #bfdbfe;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .rule-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .rule-box strong {
+    display: block;
+    color: var(--accent);
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .rule-box .example {
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Заголовки заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px 0;
+  }
+
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Карточки людей (Задание 1) */
+  .people-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .person-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .person-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .avatar-box {
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .person-meta h3 {
+    margin: 0 0 2px 0;
+    font-size: 17px;
+    color: var(--primary);
+  }
+
+  .person-meta span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .person-desc {
+    font-size: 15px;
+    line-height: 2.25;
+  }
+
+  /* Интерактивные пилюли */
+  .inline-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin: 0 2px;
+    vertical-align: middle;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .pill-opt {
+    padding: 1px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: var(--accent-light);
+  }
+
+  .pill-opt.selected {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Задание 2: Картинка с Гомером и Пикачу */
+  .scene-layout {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .scene-illustration {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .scene-illustration svg {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .scene-caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .scene-story {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    font-size: 16px;
+    line-height: 2.35;
+  }
+
+  .scene-story p {
+    margin: 0 0 12px 0;
+  }
+
+  .scene-story p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pill-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 5px;
+  }
+
+  /* Проверка */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #1d4ed8;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  @media (max-width: 660px) {
+    .people-grid {
+      grid-template-columns: 1fr;
+    }
+    .container {
+      padding: 20px 16px;
+    }
+    .scene-story {
+      padding: 16px;
+      line-height: 2.5;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-title">
+      <h1>Описание внешности и картинки</h1>
+      <p>Внешность (he is / has / is wearing) + описание сцены (there is/are, предлоги и Present Continuous)</p>
+    </div>
+    <div class="level-badge">Level A1 • Elementary</div>
+  </div>
+
+  <details class="cheat-sheet" open>
+    <summary>📘 Краткая памятка перед выполнением (нажмите, чтобы свернуть)</summary>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <strong>1. Внешность и одежда</strong>
+        <strong>he/she is</strong> — рост, возраст, качества.<br>
+        <strong>he/she has</strong> — волосы, глаза, очки, борода.<br>
+        <strong>is wearing</strong> — одежда на человеке сейчас.
+      </div>
+      <div class="rule-box">
+        <strong>2. Действия на картинке</strong>
+        Когда описываем, что происходит <strong>прямо на фото/картинке</strong>, используем <strong>Present Continuous</strong> (am/is/are + V-ing).<br>
+        <strong>Present Simple</strong> — только для регулярных привычек (every day, usually).
+      </div>
+      <div class="rule-box">
+        <strong>3. Предлоги места и There is/are</strong>
+        <strong>above</strong> — над (выше)<br>
+        <strong>below</strong> — под (ниже на стене)<br>
+        <strong>under</strong> — под (под предметом)<br>
+        <strong>behind</strong> — позади / за<br>
+        <strong>in</strong> — в / внутри
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="section-header">
+    <div class="step-num">1</div>
+    <h2>Описание внешности: выберите <em>is</em>, <em>has</em> или <em>is wearing</em></h2>
+  </div>
+
+  <div class="people-grid">
+    <!-- Персонаж 1: David -->
+    <div class="person-card">
+      <div class="person-top">
+        <div class="avatar-box">
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect width="100" height="100" fill="#e0f2fe"/>
+            <path d="M18 100 C18 76, 82 76, 82 100 Z" fill="#1e3a8a"/>
+            <polygon points="42,76 58,76 50,94" fill="#ffffff"/>
+            <rect x="43" y="64" width="14" height="14" rx="4" fill="#fed7aa"/>
+            <rect x="33" y="26" width="34" height="42" rx="16" fill="#fed7aa"/>
+            <path d="M32 38 C32 20, 68 20, 68 38 C68 30, 32 30, 32 38 Z" fill="#451a03"/>
+            <path d="M34 50 C34 68, 66 68, 66 50 L62 50 C62 61, 38 61, 38 50 Z" fill="#451a03"/>
+            <rect x="37" y="40" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <rect x="52" y="40" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="48" y1="44" x2="52" y2="44" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="42.5" cy="44" r="1.5" fill="#0f172a"/>
+            <circle cx="57.5" cy="44" r="1.5" fill="#0f172a"/>
+            <path d="M46 56 Q50 59 54 56" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="person-meta">
+          <h3>David, 34</h3>
+          <span>Маркетолог • рост 186 см</span>
+        </div>
+      </div>
+
+      <div class="person-desc">
+        This is my colleague David. He 
+        <span class="inline-pill" data-ans="is">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> tall and friendly. He 
+        <span class="inline-pill" data-ans="has">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> short brown hair, a beard and glasses. Today he 
+        <span class="inline-pill" data-ans="is wearing">
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+          <span class="pill-opt" onclick="pickPill(this)">is wearing</span>
+        </span> a dark blue suit and a white shirt.
+      </div>
+    </div>
+
+    <!-- Персонаж 2: Clara -->
+    <div class="person-card">
+      <div class="person-top">
+        <div class="avatar-box">
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect width="100" height="100" fill="#fce7f3"/>
+            <path d="M26 36 C24 65, 22 82, 28 86 L72 86 C78 82, 76 65, 74 36 Z" fill="#eab308"/>
+            <path d="M20 100 C20 76, 80 76, 80 100 Z" fill="#dc2626"/>
+            <rect x="44" y="64" width="12" height="14" rx="4" fill="#ffedd5"/>
+            <rect x="34" y="28" width="32" height="40" rx="15" fill="#ffedd5"/>
+            <path d="M32 42 C32 20, 68 20, 68 42 C63 29, 37 29, 32 42 Z" fill="#eab308"/>
+            <circle cx="43" cy="45" r="2" fill="#2563eb"/>
+            <circle cx="57" cy="45" r="2" fill="#2563eb"/>
+            <path d="M45 55 Q50 60 55 55" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="person-meta">
+          <h3>Clara, 28</h3>
+          <span>Дизайнер • светлые волосы</span>
+        </div>
+      </div>
+
+      <div class="person-desc">
+        Clara is my sister. She 
+        <span class="inline-pill" data-ans="is">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> young and slim. She 
+        <span class="inline-pill" data-ans="has">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> long blonde hair and blue eyes. In this photo, she 
+        <span class="inline-pill" data-ans="is wearing">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">is wearing</span>
+        </span> a warm red sweater.
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="section-header">
+    <div class="step-num">2</div>
+    <h2>Опишите картинку с Гомером Симпсоном и Пикачу (<em>there is/are</em>, предлоги и <em>Present Continuous</em>)</h2>
+  </div>
+
+  <div class="scene-layout">
+    <div class="scene-illustration">
+      <!-- Иллюстрация: Гостиная Симпсонов, Гомер на диване ест пончик, Пикачу сидит под журнальным столиком, кот/мяч в коробке, картина над диваном, часы под картиной -->
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Стена и пол -->
+        <rect x="0" y="0" width="680" height="225" fill="#fbcfe8"/>
+        <rect x="0" y="225" width="680" height="75" fill="#d8b4fe"/>
+        <line x1="0" y1="225" x2="680" y2="225" stroke="#7e22ce" stroke-width="2"/>
+
+        <!-- Лампа / торшер за диваном (behind the sofa) -->
+        <line x1="150" y1="90" x2="150" y2="225" stroke="#334155" stroke-width="5"/>
+        <polygon points="122,95 178,95 166,55 134,55" fill="#a855f7" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Картина с корабликом над диваном (above the clock / sofa) -->
+        <rect x="275" y="22" width="110" height="65" rx="4" fill="#fef08a" stroke="#92400e" stroke-width="4"/>
+        <rect x="283" y="30" width="94" height="49" fill="#bae6fd"/>
+        <path d="M283 68 Q330 62 377 68 L377 79 L283 79 Z" fill="#0284c7"/>
+        <polygon points="315,65 345,65 340,72 320,72" fill="#78350f"/>
+        <polygon points="330,38 330,63 345,60" fill="#ffffff"/>
+
+        <!-- Настенные часы ПОД картиной (below the picture) -->
+        <circle cx="330" cy="112" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="330" y1="112" x2="330" y2="100" stroke="#1e293b" stroke-width="2"/>
+        <line x1="330" y1="112" x2="340" y2="112" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Коричневый диван Симпсонов -->
+        <rect x="135" y="145" width="290" height="75" rx="14" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+        <rect x="120" y="168" width="28" height="58" rx="10" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+        <rect x="412" y="168" width="28" height="58" rx="10" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+        <rect x="145" y="192" width="270" height="32" rx="8" fill="#d97706" stroke="#451a03" stroke-width="2"/>
+
+        <!-- ГОМЕР СИМПСОН (сидит на диване, в белой рубашке и синих штанах, ест розовый пончик) -->
+        <g transform="translate(225, 88)">
+          <!-- Ноги в синих штанах -->
+          <rect x="12" y="96" width="22" height="38" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+          <rect x="40" y="96" width="22" height="38" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+          <!-- Ботинки -->
+          <ellipse cx="20" cy="136" rx="14" ry="6" fill="#1e293b"/>
+          <ellipse cx="54" cy="136" rx="14" ry="6" fill="#1e293b"/>
+          <!-- Белая рубашка (пузико) -->
+          <ellipse cx="37" cy="76" rx="30" ry="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <!-- Голова Гомера (жёлтая) -->
+          <rect x="18" y="6" width="38" height="54" rx="19" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+          <!-- Два волоска на макушке -->
+          <path d="M31 7 Q35 -4 40 6" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <path d="M38 7 Q43 -4 47 7" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <!-- Большие круглые глаза -->
+          <circle cx="31" cy="28" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="46" cy="28" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="33" cy="28" r="1.8" fill="#0f172a"/>
+          <circle cx="48" cy="28" r="1.8" fill="#0f172a"/>
+          <!-- Щетина вокруг рта -->
+          <ellipse cx="39" cy="46" rx="16" ry="12" fill="#d97706" stroke="#1e293b" stroke-width="1.8"/>
+          <path d="M30 47 Q39 53 48 47" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <!-- Рука держит розовый пончик -->
+          <path d="M58 64 Q76 58 72 44" fill="none" stroke="#fde047" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="72" cy="40" r="12" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+          <circle cx="72" cy="40" r="4" fill="#fbcfe8"/>
+        </g>
+
+        <!-- Журнальный столик перед диваном -->
+        <rect x="205" y="232" width="150" height="12" rx="3" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+        <rect x="218" y="244" width="10" height="44" fill="#78350f"/>
+        <rect x="332" y="244" width="10" height="44" fill="#78350f"/>
+        <!-- Кружка и пульт на столике (2 objects on the table) -->
+        <rect x="235" y="218" width="14" height="14" rx="2" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/>
+        <rect x="305" y="226" width="26" height="6" rx="2" fill="#334155"/>
+
+        <!-- ПИКАЧУ ПОД СТОЛИКОМ (under the table, спит) -->
+        <g transform="translate(248, 245)">
+          <!-- Уши с чёрными кончиками -->
+          <polygon points="10,16 0,0 18,12" fill="#facc15" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="4,6 0,0 8,5" fill="#1e293b"/>
+          <polygon points="44,16 56,0 38,12" fill="#facc15" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="51,6 56,0 47,5" fill="#1e293b"/>
+          <!-- Тело и голова Пикачу -->
+          <ellipse cx="28" cy="26" rx="22" ry="15" fill="#facc15" stroke="#1e293b" stroke-width="1.8"/>
+          <!-- Красные щёчки -->
+          <circle cx="14" cy="26" r="4" fill="#ef4444"/>
+          <circle cx="42" cy="26" r="4" fill="#ef4444"/>
+          <!-- Закрытые спящие глазки -->
+          <path d="M17 21 Q21 24 25 21" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+          <path d="M31 21 Q35 24 39 21" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+          <!-- Zzz -->
+          <text x="52" y="14" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e293b">Zzz</text>
+        </g>
+
+        <!-- Коробка справа с 3 покеболами ВНУТРИ (in the box) -->
+        <g transform="translate(495, 195)">
+          <!-- Задняя стенка коробки -->
+          <rect x="0" y="15" width="95" height="55" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <!-- 3 покебола в коробке -->
+          <g transform="translate(22, 16)">
+            <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(48, 14)">
+            <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(74, 17)">
+            <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+          </g>
+          <!-- Передняя стенка коробки -->
+          <rect x="0" y="22" width="95" height="48" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+          <text x="47" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#451a03">TOYS</text>
+        </g>
+      </svg>
+      <div class="scene-caption">Рассмотрите сцену: где находятся лампа, картина, часы, покеболы, Гомер и Пикачу, и что они делают прямо сейчас.</div>
+    </div>
+
+    <div class="scene-story">
+      <p>
+        Look at this funny picture! 
+        <span class="inline-pill" data-ans="There is">
+          <span class="pill-num">7</span>
+          <span class="pill-opt" onclick="pickPill(this)">There is</span>
+          <span class="pill-opt" onclick="pickPill(this)">There are</span>
+        </span> a big brown sofa in the living room. A tall purple lamp is standing 
+        <span class="inline-pill" data-ans="behind">
+          <span class="pill-num">8</span>
+          <span class="pill-opt" onclick="pickPill(this)">in</span>
+          <span class="pill-opt" onclick="pickPill(this)">behind</span>
+          <span class="pill-opt" onclick="pickPill(this)">under</span>
+        </span> the sofa. On the pink wall, there is a picture of a boat, and there is a small round clock 
+        <span class="inline-pill" data-ans="below">
+          <span class="pill-num">9</span>
+          <span class="pill-opt" onclick="pickPill(this)">above</span>
+          <span class="pill-opt" onclick="pickPill(this)">below</span>
+          <span class="pill-opt" onclick="pickPill(this)">in</span>
+        </span> the picture (so the picture is 
+        <span class="inline-pill" data-ans="above">
+          <span class="pill-num">10</span>
+          <span class="pill-opt" onclick="pickPill(this)">above</span>
+          <span class="pill-opt" onclick="pickPill(this)">below</span>
+          <span class="pill-opt" onclick="pickPill(this)">under</span>
+        </span> the clock!).
+      </p>
+
+      <p>
+        In the picture, Homer Simpson 
+        <span class="inline-pill" data-ans="is sitting">
+          <span class="pill-num">11</span>
+          <span class="pill-opt" onclick="pickPill(this)">sits</span>
+          <span class="pill-opt" onclick="pickPill(this)">is sitting</span>
+        </span> on the sofa. He 
+        <span class="inline-pill" data-ans="is wearing">
+          <span class="pill-num">12</span>
+          <span class="pill-opt" onclick="pickPill(this)">wears</span>
+          <span class="pill-opt" onclick="pickPill(this)">is wearing</span>
+        </span> a white shirt and blue trousers. Usually he watches TV after work, but right now he 
+        <span class="inline-pill" data-ans="is eating">
+          <span class="pill-num">13</span>
+          <span class="pill-opt" onclick="pickPill(this)">eats</span>
+          <span class="pill-opt" onclick="pickPill(this)">is eating</span>
+        </span> a pink donut!
+      </p>
+
+      <p>
+        Where is Pikachu? Look 
+        <span class="inline-pill" data-ans="under">
+          <span class="pill-num">14</span>
+          <span class="pill-opt" onclick="pickPill(this)">above</span>
+          <span class="pill-opt" onclick="pickPill(this)">under</span>
+          <span class="pill-opt" onclick="pickPill(this)">in</span>
+        </span> the coffee table! Pikachu 
+        <span class="inline-pill" data-ans="is sleeping">
+          <span class="pill-num">15</span>
+          <span class="pill-opt" onclick="pickPill(this)">sleeps</span>
+          <span class="pill-opt" onclick="pickPill(this)">is sleeping</span>
+        </span> quietly on the floor. Also, on the right, 
+        <span class="inline-pill" data-ans="there are">
+          <span class="pill-num">16</span>
+          <span class="pill-opt" onclick="pickPill(this)">there is</span>
+          <span class="pill-opt" onclick="pickPill(this)">there are</span>
+        </span> three Poké Balls 
+        <span class="inline-pill" data-ans="in">
+          <span class="pill-num">17</span>
+          <span class="pill-opt" onclick="pickPill(this)">in</span>
+          <span class="pill-opt" onclick="pickPill(this)">behind</span>
+          <span class="pill-opt" onclick="pickPill(this)">above</span>
+        </span> the toy box!
+      </p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="checkAll()">Проверить ответы</button>
+    <button class="btn-secondary" onclick="resetAll()">Сбросить</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 17;
+
+    document.querySelectorAll('.inline-pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans').toLowerCase();
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerText = `Отличный результат! ${score} из ${total} правильных ответов.`;
+    } else if (score >= 12) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerText = `Хороший результат: ${score} из ${total}. Обратите внимание на пункты, отмеченные красным.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerText = `Результат: ${score} из ${total}. Сверьтесь с памяткой вверху страницы и попробуйте снова.`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.pill-opt').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

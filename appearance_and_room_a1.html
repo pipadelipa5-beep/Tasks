@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Описание внешности и комнаты — Уровень A1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-title h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .header-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .level-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #bfdbfe;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .rule-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .rule-box strong {
+    display: block;
+    color: var(--accent);
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .rule-box .example {
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Заголовки заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px 0;
+  }
+
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Карточки людей (Задание 1) */
+  .people-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .person-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .person-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .avatar-box {
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .person-meta h3 {
+    margin: 0 0 2px 0;
+    font-size: 17px;
+    color: var(--primary);
+  }
+
+  .person-meta span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .person-desc {
+    font-size: 15px;
+    line-height: 2.25;
+  }
+
+  /* Интерактивные пилюли */
+  .inline-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin: 0 2px;
+    vertical-align: middle;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .pill-opt {
+    padding: 1px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: var(--accent-light);
+  }
+
+  .pill-opt.selected {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Задание 2: Картинка комнаты + предложения */
+  .room-layout {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .room-illustration {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .room-illustration svg {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .room-caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .room-sentences {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .room-row {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 15.5px;
+  }
+
+  .room-text {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .room-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .r-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .r-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .r-btn.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Проверка */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #1d4ed8;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  @media (max-width: 660px) {
+    .people-grid {
+      grid-template-columns: 1fr;
+    }
+    .container {
+      padding: 20px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-title">
+      <h1>Описание внешности и интерьера</h1>
+      <p>Конструкции he is / he has / she is wearing и there is / there are</p>
+    </div>
+    <div class="level-badge">Level A1 • Elementary</div>
+  </div>
+
+  <details class="cheat-sheet" open>
+    <summary>📘 Краткая памятка перед выполнением (нажмите, чтобы свернуть)</summary>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <strong>he is / she is</strong>
+        Рост, возраст, телосложение и общие качества (прилагательные).
+        <div class="example">He is tall and slim. She is young.</div>
+      </div>
+      <div class="rule-box">
+        <strong>he has / she has</strong>
+        Волосы, глаза, борода, усы, очки (то, что «у человека есть»).
+        <div class="example">She has long dark hair and glasses.</div>
+      </div>
+      <div class="rule-box">
+        <strong>is wearing / there is (are)</strong>
+        <strong>is wearing</strong> — одежда на человеке сейчас.<br>
+        <strong>there is</strong> (1 предмет) / <strong>there are</strong> (много) — что находится в комнате.
+      </div>
+    </div>
+  </details>
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="section-header">
+    <div class="step-num">1</div>
+    <h2>Посмотрите на портреты и выберите верную конструкцию в описании</h2>
+  </div>
+
+  <div class="people-grid">
+    <!-- Персонаж 1: David -->
+    <div class="person-card">
+      <div class="person-top">
+        <div class="avatar-box">
+          <!-- SVG: Мужчина с короткой бородой, очками, в синем пиджаке/рубашке -->
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect width="100" height="100" fill="#e0f2fe"/>
+            <!-- Пиджак и рубашка -->
+            <path d="M18 100 C18 76, 82 76, 82 100 Z" fill="#1e3a8a"/>
+            <polygon points="42,76 58,76 50,94" fill="#ffffff"/>
+            <!-- Шея -->
+            <rect x="43" y="64" width="14" height="14" rx="4" fill="#fed7aa"/>
+            <!-- Голова -->
+            <rect x="33" y="26" width="34" height="42" rx="16" fill="#fed7aa"/>
+            <!-- Волосы -->
+            <path d="M32 38 C32 20, 68 20, 68 38 C68 30, 32 30, 32 38 Z" fill="#451a03"/>
+            <!-- Борода -->
+            <path d="M34 50 C34 68, 66 68, 66 50 L62 50 C62 61, 38 61, 38 50 Z" fill="#451a03"/>
+            <!-- Очки -->
+            <rect x="37" y="40" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <rect x="52" y="40" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="48" y1="44" x2="52" y2="44" stroke="#0f172a" stroke-width="2"/>
+            <!-- Глаза и улыбка -->
+            <circle cx="42.5" cy="44" r="1.5" fill="#0f172a"/>
+            <circle cx="57.5" cy="44" r="1.5" fill="#0f172a"/>
+            <path d="M46 56 Q50 59 54 56" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="person-meta">
+          <h3>David, 34</h3>
+          <span>Маркетолог • рост 186 см</span>
+        </div>
+      </div>
+
+      <div class="person-desc">
+        This is my colleague David. He 
+        <span class="inline-pill" data-ans="is">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> tall and friendly. He 
+        <span class="inline-pill" data-ans="has">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> short brown hair, a beard and glasses. Today he 
+        <span class="inline-pill" data-ans="is wearing">
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+          <span class="pill-opt" onclick="pickPill(this)">is wearing</span>
+        </span> a dark blue suit and a white shirt.
+      </div>
+    </div>
+
+    <!-- Персонаж 2: Clara -->
+    <div class="person-card">
+      <div class="person-top">
+        <div class="avatar-box">
+          <!-- SVG: Женщина со светлыми длинными волосами, в красном свитере -->
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect width="100" height="100" fill="#fce7f3"/>
+            <!-- Длинные светлые волосы сзади -->
+            <path d="M26 36 C24 65, 22 82, 28 86 L72 86 C78 82, 76 65, 74 36 Z" fill="#eab308"/>
+            <!-- Красный свитер -->
+            <path d="M20 100 C20 76, 80 76, 80 100 Z" fill="#dc2626"/>
+            <!-- Шея -->
+            <rect x="44" y="64" width="12" height="14" rx="4" fill="#ffedd5"/>
+            <!-- Лицо -->
+            <rect x="34" y="28" width="32" height="40" rx="15" fill="#ffedd5"/>
+            <!-- Челка / верх волос -->
+            <path d="M32 42 C32 20, 68 20, 68 42 C63 29, 37 29, 32 42 Z" fill="#eab308"/>
+            <!-- Голубые глаза -->
+            <circle cx="43" cy="45" r="2" fill="#2563eb"/>
+            <circle cx="57" cy="45" r="2" fill="#2563eb"/>
+            <!-- Улыбка -->
+            <path d="M45 55 Q50 60 55 55" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="person-meta">
+          <h3>Clara, 28</h3>
+          <span>Дизайнер • светлые волосы</span>
+        </div>
+      </div>
+
+      <div class="person-desc">
+        Clara is my sister. She 
+        <span class="inline-pill" data-ans="is">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> young and slim. She 
+        <span class="inline-pill" data-ans="has">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> long blonde hair and blue eyes. In this photo, she 
+        <span class="inline-pill" data-ans="is wearing">
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">is wearing</span>
+        </span> a warm red sweater.
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="section-header">
+    <div class="step-num">2</div>
+    <h2>Опишите комнату на картинке: выберите <em>there is</em> или <em>there are</em> (и отрицания)</h2>
+  </div>
+
+  <div class="room-layout">
+    <div class="room-illustration">
+      <!-- Векторная иллюстрация современной гостиной / рабочего уголка -->
+      <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg">
+        <!-- Стена и пол -->
+        <rect x="0" y="0" width="640" height="215" fill="#f1f5f9"/>
+        <rect x="0" y="215" width="640" height="55" fill="#cbd5e1"/>
+        <line x1="0" y1="215" x2="640" y2="215" stroke="#94a3b8" stroke-width="2"/>
+
+        <!-- Окно слева (1 большое окно) -->
+        <rect x="45" y="30" width="125" height="115" rx="4" fill="#bae6fd" stroke="#475569" stroke-width="4"/>
+        <line x1="107.5" y1="30" x2="107.5" y2="145" stroke="#475569" stroke-width="3"/>
+        <line x1="45" y1="88" x2="170" y2="88" stroke="#475569" stroke-width="3"/>
+
+        <!-- Две картины на стене (2 pictures) -->
+        <rect x="220" y="42" width="65" height="50" rx="3" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+        <circle cx="242" cy="60" r="7" fill="#f59e0b"/>
+        <polygon points="228,85 252,65 276,85" fill="#10b981"/>
+
+        <rect x="305" y="42" width="65" height="50" rx="3" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+        <rect x="322" y="55" width="30" height="24" rx="2" fill="#3b82f6"/>
+
+        <!-- Настенные часы (1 clock) -->
+        <circle cx="435" cy="65" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+        <line x1="435" y1="65" x2="435" y2="50" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="435" y1="65" x2="447" y2="65" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Диван (1 sofa) + 3 подушки (3 cushions) -->
+        <rect x="195" y="155" width="210" height="55" rx="10" fill="#2563eb"/>
+        <rect x="185" y="170" width="20" height="45" rx="6" fill="#1d4ed8"/>
+        <rect x="395" y="170" width="20" height="45" rx="6" fill="#1d4ed8"/>
+        <rect x="200" y="195" width="200" height="20" rx="5" fill="#1e40af"/>
+        <!-- 3 подушки -->
+        <rect x="215" y="165" width="34" height="28" rx="6" fill="#fde047"/>
+        <rect x="283" y="165" width="34" height="28" rx="6" fill="#fde047"/>
+        <rect x="350" y="165" width="34" height="28" rx="6" fill="#fde047"/>
+
+        <!-- Торшер справа от дивана (1 lamp) -->
+        <line x1="455" y1="115" x2="455" y2="218" stroke="#334155" stroke-width="4"/>
+        <ellipse cx="455" cy="218" rx="18" ry="4" fill="#334155"/>
+        <polygon points="435,118 475,118 467,85 443,85" fill="#f97316"/>
+
+        <!-- Книжный шкаф справа с книгами (many books) и растением (1 plant) -->
+        <rect x="505" y="75" width="95" height="143" rx="4" fill="#78350f"/>
+        <rect x="513" y="85" width="79" height="36" fill="#fef3c7"/>
+        <rect x="513" y="129" width="79" height="36" fill="#fef3c7"/>
+        <rect x="513" y="173" width="79" height="36" fill="#fef3c7"/>
+        <!-- Книги на полках -->
+        <rect x="518" y="95" width="10" height="26" fill="#dc2626"/>
+        <rect x="530" y="92" width="12" height="29" fill="#2563eb"/>
+        <rect x="544" y="97" width="10" height="24" fill="#16a34a"/>
+        <rect x="562" y="138" width="11" height="27" fill="#7c3aed"/>
+        <rect x="575" y="135" width="12" height="30" fill="#ea580c"/>
+        <!-- Растение на верхней части шкафа -->
+        <polygon points="540,75 566,75 562,55 544,55" fill="#d97706"/>
+        <circle cx="546" cy="47" r="10" fill="#15803d"/>
+        <circle cx="560" cy="47" r="10" fill="#16a34a"/>
+        <circle cx="553" cy="38" r="10" fill="#22c55e"/>
+
+        <!-- Ковёр под диваном (1 rug) -->
+        <ellipse cx="300" cy="240" rx="145" ry="16" fill="#94a3b8"/>
+        <ellipse cx="300" cy="240" rx="130" ry="11" fill="#e2e8f0"/>
+      </svg>
+      <div class="room-caption">Внимательно рассмотрите детали на иллюстрации (окно, картины, подушки, диван, книги, телевизор).</div>
+    </div>
+
+    <div class="room-sentences">
+      <div class="room-row" data-ans="There is">
+        <div class="room-text">7. _______________ a big blue sofa in the middle of the room.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There is</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There are</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There are">
+        <div class="room-text">8. _______________ three yellow cushions on the sofa.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There is</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There are</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There are">
+        <div class="room-text">9. _______________ two pictures on the wall above the sofa.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There is</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There are</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There is">
+        <div class="room-text">10. _______________ a round clock next to the pictures.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There is</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There are</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There aren't">
+        <div class="room-text">11. Look at the floor: _______________ any chairs in this room.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There isn't</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There aren't</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There are">
+        <div class="room-text">12. _______________ some colourful books in the bookcase on the right.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There is</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There are</button>
+        </div>
+      </div>
+
+      <div class="room-row" data-ans="There isn't">
+        <div class="room-text">13. _______________ a TV in the living room.</div>
+        <div class="room-btns">
+          <button class="r-btn" onclick="pickRoomBtn(this)">There isn't</button>
+          <button class="r-btn" onclick="pickRoomBtn(this)">There aren't</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="checkAll()">Проверить ответы</button>
+    <button class="btn-secondary" onclick="resetAll()">Сбросить</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function pickRoomBtn(btn) {
+    const row = btn.closest('.room-row');
+    row.querySelectorAll('.r-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 13;
+
+    document.querySelectorAll('.inline-pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans').toLowerCase();
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    document.querySelectorAll('.room-row').forEach(row => {
+      const ans = row.getAttribute('data-ans').toLowerCase();
+      const sel = row.querySelector('.r-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerText = `Отличный результат! ${score} из ${total} правильных ответов.`;
+    } else if (score >= 9) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerText = `Хороший результат: ${score} из ${total}. Обратите внимание на пункты, отмеченные красным.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerText = `Результат: ${score} из ${total}. Сверьтесь с памяткой вверху страницы и попробуйте снова.`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.pill-opt, .r-btn').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
