@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA VI: Vice City — Present Simple vs Present Continuous</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+
+  :root {
+    --bg-dark: #0d061a;
+    --card-bg: #170d2b;
+    --card-inner: #21133d;
+    --pink: #ff2a85;
+    --orange: #ff7b00;
+    --cyan: #00f0ff;
+    --yellow: #ffd60a;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: rgba(255, 42, 133, 0.35);
+    --success: #10b981;
+    --error: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #2b1055 0%, #0d061a 70%);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 14px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 40px rgba(255, 42, 133, 0.2), 0 0 80px rgba(0, 240, 255, 0.08);
+    overflow: hidden;
+  }
+
+  /* Баннер в стиле GTA VI / Vice City */
+  .hero-banner {
+    position: relative;
+    background: linear-gradient(135deg, #ff7b00 0%, #ff2a85 52%, #5b21b6 100%);
+    padding: 28px 32px 24px 32px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--cyan);
+  }
+
+  .hero-svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: 320px;
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .game-tag {
+    display: inline-block;
+    background: rgba(13, 6, 26, 0.78);
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 2px 3px 0px rgba(13, 6, 26, 0.65);
+  }
+
+  .hero-banner p {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff3f8;
+    max-width: 560px;
+  }
+
+  .content-body {
+    padding: 28px 32px 34px 32px;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: var(--card-inner);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.cheat-sheet summary {
+    font-weight: 700;
+    color: var(--cyan);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .rule-box {
+    background: rgba(13, 6, 26, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+  }
+
+  .rule-box h3 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    color: var(--yellow);
+  }
+
+  .rule-box.cont h3 {
+    color: var(--pink);
+  }
+
+  .markers {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--cyan);
+    margin: 6px 0;
+  }
+
+  .formula-list {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+
+  /* Заголовки миссий */
+  .mission-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 16px 0;
+  }
+
+  .mission-badge {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(255, 42, 133, 0.4);
+  }
+
+  .mission-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* Миссия 1: Сюжетный текст */
+  .story-box {
+    background: var(--card-inner);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 22px;
+    font-size: 16px;
+    line-height: 2.45;
+  }
+
+  .story-box p {
+    margin: 0 0 14px 0;
+  }
+
+  .story-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .inline-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #0d061a;
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+    padding: 2px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .pill-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--orange);
+    padding: 0 5px;
+  }
+
+  .pill-opt {
+    padding: 1px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: rgba(255, 42, 133, 0.25);
+  }
+
+  .pill-opt.selected {
+    background: var(--pink);
+    color: #ffffff;
+  }
+
+  /* Миссия 2: Карточки (+, -, ?) */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .task-card {
+    background: var(--card-inner);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .type-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--yellow);
+  }
+
+  .card-hint-ru {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .card-sentence {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .card-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .c-btn {
+    flex: 1;
+    min-width: 110px;
+    background: #0d061a;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .c-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.15);
+  }
+
+  .c-btn.selected {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #0d061a;
+    font-weight: 700;
+  }
+
+  .explain-box {
+    display: none;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+  }
+
+  /* Миссия 3: Ввод текста */
+  .input-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input-row {
+    background: var(--card-inner);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 15.5px;
+  }
+
+  .input-row input {
+    background: #0d061a;
+    border: 1px solid var(--orange);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #ffffff;
+    width: 175px;
+    margin: 0 4px;
+    outline: none;
+  }
+
+  .input-row input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+  }
+
+  .verb-clue {
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .input-feedback {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #fecaca;
+  }
+
+  /* Проверка */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255, 42, 133, 0.4);
+    transition: transform 0.12s;
+  }
+
+  .btn-check:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-reset {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-reset:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .rules-grid, .cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .content-body {
+      padding: 20px 16px 26px 16px;
+    }
+    .hero-banner {
+      padding: 22px 18px;
+    }
+    .hero-banner h1 {
+      font-size: 22px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Шапка GTA VI / Vice City -->
+  <div class="hero-banner">
+    <svg class="hero-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- Неоновое солнце -->
+      <circle cx="210" cy="115" r="75" fill="#ffd60a" opacity="0.6"/>
+      <rect x="130" y="105" width="160" height="5" fill="#ff2a85"/>
+      <rect x="130" y="120" width="160" height="6" fill="#ff2a85"/>
+      <rect x="130" y="136" width="160" height="8" fill="#5b21b6"/>
+      <!-- Силуэты пальм -->
+      <path d="M245 180 Q240 120 225 75" stroke="#0d061a" stroke-width="6" fill="none"/>
+      <path d="M225 75 Q195 65 180 85 Q205 78 225 75 Z" fill="#0d061a"/>
+      <path d="M225 75 Q205 45 185 52 Q210 58 225 75 Z" fill="#0d061a"/>
+      <path d="M225 75 Q250 48 270 58 Q245 62 225 75 Z" fill="#0d061a"/>
+      <path d="M225 75 Q260 72 275 92 Q250 82 225 75 Z" fill="#0d061a"/>
+
+      <path d="M285 180 Q282 135 272 95" stroke="#0d061a" stroke-width="5" fill="none"/>
+      <path d="M272 95 Q245 88 235 104 Q255 98 272 95 Z" fill="#0d061a"/>
+      <path d="M272 95 Q295 75 312 84 Q290 88 272 95 Z" fill="#0d061a"/>
+      <path d="M272 95 Q300 98 310 114 Q290 104 272 95 Z" fill="#0d061a"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="game-tag">LEONIDA • VICE CITY MISSION</div>
+      <h1>Present Simple vs Continuous</h1>
+      <p>Прокачай грамматику на улицах Вайс-Сити вместе с Люсией и Джейсоном: отличай привычки от событий прямо сейчас.</p>
+    </div>
+  </div>
+
+  <div class="content-body">
+    <!-- Шпаргалка -->
+    <details class="cheat-sheet" open>
+      <summary>🌴 Шпаргалка Вайс-Сити (нажмите, чтобы свернуть)</summary>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>Present Simple (Регулярно / Факты)</h3>
+          <div class="markers">always, usually, often, every day, never</div>
+          <ul class="formula-list">
+            <li><strong>+</strong> I/we/you/they <strong>V1</strong> • He/she/it <strong>V-s</strong></li>
+            <li><strong>−</strong> <strong>don't / doesn't</strong> + V1</li>
+            <li><strong>?</strong> <strong>Do / Does</strong> + подлежащее + V1?</li>
+          </ul>
+        </div>
+        <div class="rule-box cont">
+          <h3>Present Continuous (Прямо сейчас)</h3>
+          <div class="markers">now, right now, at the moment, Look!, Listen!</div>
+          <ul class="formula-list">
+            <li><strong>+</strong> <strong>am / is / are</strong> + V-ing</li>
+            <li><strong>−</strong> <strong>am not / isn't / aren't</strong> + V-ing</li>
+            <li><strong>?</strong> <strong>Am / Is / Are</strong> + подлежащее + V-ing?</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- МИССИЯ 1 -->
+    <div class="mission-header">
+      <span class="mission-badge">MISSION 01</span>
+      <h2>Ночной Вайс-Сити: выберите верное время в истории (8 баллов)</h2>
+    </div>
+
+    <div class="story-box">
+      <p>
+        Lucia and Jason live in Leonida. Usually they 
+        <span class="inline-pill" data-ans="work">
+          <span class="pill-num">1</span>
+          <span class="pill-opt" onclick="pickPill(this)">work</span>
+          <span class="pill-opt" onclick="pickPill(this)">are working</span>
+        </span> at a small garage near the beach, and Jason 
+        <span class="inline-pill" data-ans="fixes">
+          <span class="pill-num">2</span>
+          <span class="pill-opt" onclick="pickPill(this)">fixes</span>
+          <span class="pill-opt" onclick="pickPill(this)">is fixing</span>
+        </span> sports cars every day. They 
+        <span class="inline-pill" data-ans="don't like">
+          <span class="pill-num">3</span>
+          <span class="pill-opt" onclick="pickPill(this)">don't like</span>
+          <span class="pill-opt" onclick="pickPill(this)">aren't liking</span>
+        </span> boring routines.
+      </p>
+      <p>
+        However, tonight everything is different! Look! Jason 
+        <span class="inline-pill" data-ans="is driving">
+          <span class="pill-num">4</span>
+          <span class="pill-opt" onclick="pickPill(this)">drives</span>
+          <span class="pill-opt" onclick="pickPill(this)">is driving</span>
+        </span> a fast neon cabriolet down Ocean Drive right now. Lucia 
+        <span class="inline-pill" data-ans="is looking">
+          <span class="pill-num">5</span>
+          <span class="pill-opt" onclick="pickPill(this)">looks</span>
+          <span class="pill-opt" onclick="pickPill(this)">is looking</span>
+        </span> at the map on her phone because three police helicopters 
+        <span class="inline-pill" data-ans="are flying">
+          <span class="pill-num">6</span>
+          <span class="pill-opt" onclick="pickPill(this)">fly</span>
+          <span class="pill-opt" onclick="pickPill(this)">are flying</span>
+        </span> above the city at the moment! Listen! The police radio 
+        <span class="inline-pill" data-ans="is making">
+          <span class="pill-num">7</span>
+          <span class="pill-opt" onclick="pickPill(this)">makes</span>
+          <span class="pill-opt" onclick="pickPill(this)">is making</span>
+        </span> loud noises, but Jason 
+        <span class="inline-pill" data-ans="doesn't stop">
+          <span class="pill-num">8</span>
+          <span class="pill-opt" onclick="pickPill(this)">doesn't stop</span>
+          <span class="pill-opt" onclick="pickPill(this)">isn't stopping</span>
+        </span> the car — he never gives up!
+      </p>
+    </div>
+
+    <!-- МИССИЯ 2 -->
+    <div class="mission-header">
+      <span class="mission-badge">MISSION 02</span>
+      <h2>Улики и радиоэфир: утверждения, отрицания и вопросы (8 баллов)</h2>
+    </div>
+
+    <div class="cards-grid">
+      <!-- 9 -->
+      <div class="task-card" data-ans="Are you watching" data-explain="Слово «now» (сейчас) + вопрос к «you» → нужна форма Are you watching.">
+        <div class="card-top">
+          <span class="card-num">#9</span>
+          <span class="type-tag">❓ Вопрос • Сейчас</span>
+        </div>
+        <div class="card-hint-ru">Ты смотришь новости по ТВ прямо сейчас?</div>
+        <div class="card-sentence">_____ the Weazel News on TV now?</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">Do you watch</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">Are you watching</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="task-card" data-ans="doesn't rain" data-explain="Слово «often» (часто) описывает обычный климат → Present Simple с doesn't + V1.">
+        <div class="card-top">
+          <span class="card-num">#10</span>
+          <span class="type-tag">➖ Отрицание • Регулярно</span>
+        </div>
+        <div class="card-hint-ru">В Леониде летом часто не идут дожди.</div>
+        <div class="card-sentence">It _____ often in Leonida in summer.</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">doesn't rain</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">isn't raining</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="task-card" data-ans="Does Lucia know" data-explain="Глагол «know» (знать) не используется в Continuous, а вопрос для «she» строится через Does.">
+        <div class="card-top">
+          <span class="card-num">#11</span>
+          <span class="type-tag">❓ Вопрос • Факт</span>
+        </div>
+        <div class="card-hint-ru">Люсия знает короткую дорогу в порт?</div>
+        <div class="card-sentence">_____ the shortcut to the port?</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">Does Lucia know</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">Is Lucia knowing</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 12 -->
+      <div class="task-card" data-ans="aren't sleeping" data-explain="«At the moment» (в данный момент) + «they» → отрицание aren't sleeping.">
+        <div class="card-top">
+          <span class="card-num">#12</span>
+          <span class="type-tag">➖ Отрицание • Сейчас</span>
+        </div>
+        <div class="card-hint-ru">Охранники не спят в данный момент.</div>
+        <div class="card-sentence">The guards _____ at the moment.</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">don't sleep</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">aren't sleeping</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 13 -->
+      <div class="task-card" data-ans="opens" data-explain="Расписание работы клуба («every night») → Present Simple, для «it» добавляем окончание -s.">
+        <div class="card-top">
+          <span class="card-num">#13</span>
+          <span class="type-tag">➕ Утверждение • Расписание</span>
+        </div>
+        <div class="card-hint-ru">Ночной клуб открывается в 10 вечера каждый вечер.</div>
+        <div class="card-sentence">The club _____ at 10 p.m. every night.</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">opens</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">is opening</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 14 -->
+      <div class="task-card" data-ans="is wearing" data-explain="Описание одежды человека в конкретный момент («today») → Present Continuous.">
+        <div class="card-top">
+          <span class="card-num">#14</span>
+          <span class="type-tag">➕ Утверждение • Сегодня</span>
+        </div>
+        <div class="card-hint-ru">Сегодня на Джейсоне чёрная кожаная куртка.</div>
+        <div class="card-sentence">Today Jason _____ a black leather jacket.</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">wears</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">is wearing</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 15 -->
+      <div class="task-card" data-ans="Where are they going" data-explain="«Right now» (прямо сейчас) → вопрос в Present Continuous: Where are they going?">
+        <div class="card-top">
+          <span class="card-num">#15</span>
+          <span class="type-tag">❓ Вопрос • Сейчас</span>
+        </div>
+        <div class="card-hint-ru">Куда они едут прямо сейчас?</div>
+        <div class="card-sentence">_____ right now?</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">Where do they go</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">Where are they going</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+
+      <!-- 16 -->
+      <div class="task-card" data-ans="don't trust" data-explain="Слово «always» + глагол состояния «trust» (доверять) → Present Simple: don't trust.">
+        <div class="card-top">
+          <span class="card-num">#16</span>
+          <span class="type-tag">➖ Отрицание • Всегда</span>
+        </div>
+        <div class="card-hint-ru">Мы не всегда доверяем незнакомцам в Вайс-Сити.</div>
+        <div class="card-sentence">We _____ strangers in Vice City.</div>
+        <div class="card-options">
+          <button class="c-btn" onclick="pickCardBtn(this)">don't trust</button>
+          <button class="c-btn" onclick="pickCardBtn(this)">aren't trusting</button>
+        </div>
+        <div class="explain-box"></div>
+      </div>
+    </div>
+
+    <!-- МИССИЯ 3 -->
+    <div class="mission-header">
+      <span class="mission-badge">MISSION 03</span>
+      <h2>Hard Mode: впишите глагол в правильной форме с клавиатуры (4 балла)</h2>
+    </div>
+
+    <div class="input-list">
+      <div class="input-row" data-ans="is raining" data-hint="Look! — действие происходит прямо сейчас → is raining">
+        17. Look outside! It <input type="text" placeholder="..."> <span class="verb-clue">(rain)</span> heavily in Vice City right now.
+        <div class="input-feedback"></div>
+      </div>
+
+      <div class="input-row" data-ans="usually drinks|drinks" data-hint="Every morning — регулярная привычка для she → drinks (или usually drinks)">
+        18. Every morning Lucia <input type="text" placeholder="..."> <span class="verb-clue">(drink)</span> a cup of strong coffee.
+        <div class="input-feedback"></div>
+      </div>
+
+      <div class="input-row" data-ans="isn't working|is not working" data-hint="At the moment + отрицание для it (телефон) → isn't working">
+        19. My phone <input type="text" placeholder="..."> <span class="verb-clue">(not / work)</span> at the moment — there is no signal.
+        <div class="input-feedback"></div>
+      </div>
+
+      <div class="input-row" data-ans="do you play" data-hint="Often — регулярное действие + вопрос к you → do you play">
+        20. How often <input type="text" placeholder="..."> <span class="verb-clue">(you / play)</span> video games with your friends?
+        <div class="input-feedback"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-check" onclick="checkMission()">Завершить миссию ⚡</button>
+      <button class="btn-reset" onclick="resetMission()">Сбросить</button>
+    </div>
+
+    <div id="score-banner"></div>
+  </div>
+</div>
+
+<script>
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function pickCardBtn(btn) {
+    const card = btn.closest('.task-card');
+    card.querySelectorAll('.c-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+    card.querySelector('.explain-box').style.display = 'none';
+  }
+
+  function normalizeText(str) {
+    return str.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  }
+
+  function checkMission() {
+    let score = 0;
+    const total = 20;
+
+    // 1. Pills
+    document.querySelectorAll('.inline-pill').forEach(pill => {
+      const ans = normalizeText(pill.getAttribute('data-ans'));
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (normalizeText(sel.innerText) === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // 2. Cards
+    document.querySelectorAll('.task-card').forEach(card => {
+      const ans = normalizeText(card.getAttribute('data-ans'));
+      const sel = card.querySelector('.c-btn.selected');
+      const exp = card.querySelector('.explain-box');
+      if (sel) {
+        if (normalizeText(sel.innerText) === ans) {
+          sel.classList.add('is-correct');
+          exp.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+          exp.innerText = '💡 ' + card.getAttribute('data-explain');
+          exp.style.display = 'block';
+        }
+      }
+    });
+
+    // 3. Inputs
+    document.querySelectorAll('.input-row').forEach(row => {
+      const validAnswers = row.getAttribute('data-ans').split('|').map(normalizeText);
+      const inp = row.querySelector('input');
+      const fb = row.querySelector('.input-feedback');
+      const userVal = normalizeText(inp.value);
+
+      inp.classList.remove('is-correct', 'is-wrong');
+      if (userVal !== '') {
+        if (validAnswers.includes(userVal)) {
+          inp.classList.add('is-correct');
+          fb.style.display = 'none';
+          score++;
+        } else {
+          inp.classList.add('is-wrong');
+          fb.innerText = '❌ Подсказка: ' + row.getAttribute('data-hint');
+          fb.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = 'rgba(16, 185, 129, 0.2)';
+      banner.style.border = '1px solid #10b981';
+      banner.style.color = '#6ee7b7';
+      banner.innerText = `MISSION PASSED! Respect +100! Результат: ${score} из ${total}.`;
+    } else if (score >= 14) {
+      banner.style.background = 'rgba(255, 214, 10, 0.15)';
+      banner.style.border = '1px solid #ffd60a';
+      banner.style.color = '#fde047';
+      banner.innerText = `Миссия выполнена: ${score} из ${total}. Проверьте подсказки к красным пунктам, чтобы добить до 100%!`;
+    } else {
+      banner.style.background = 'rgba(239, 68, 68, 0.2)';
+      banner.style.border = '1px solid #ef4444';
+      banner.style.color = '#fca5a5';
+      banner.innerText = `WASTED! Набрано ${score} из ${total}. Откройте шпаргалку Вайс-Сити вверху и попробуйте ещё раз!`;
+    }
+  }
+
+  function resetMission() {
+    document.querySelectorAll('.pill-opt, .c-btn').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.querySelectorAll('.explain-box, .input-feedback').forEach(el => {
+      el.style.display = 'none';
+    });
+    document.querySelectorAll('.input-row input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('is-correct', 'is-wrong');
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
