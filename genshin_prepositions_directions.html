@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genshin Impact: Prepositions &amp; Directions in Teyvat</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap');
+
+  :root {
+    --bg-dark: #0e1326;
+    --card-bg: #171e38;
+    --card-inner: #1f2847;
+    --gold: #e5c17b;
+    --gold-bright: #fde68a;
+    --gold-border: rgba(229, 193, 123, 0.45);
+    --anemo: #38bdf8;
+    --electro: #c084fc;
+    --pyro: #fb7185;
+    --dendro: #4ade80;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --success: #10b981;
+    --error: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #1e2952 0%, #0b0f1f 80%);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 14px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--gold-border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(229, 193, 123, 0.12);
+    overflow: hidden;
+  }
+
+  /* Шапка Genshin Impact */
+  .hero-header {
+    background: linear-gradient(135deg, #1b264f 0%, #2a1f4d 55%, #162e45 100%);
+    padding: 28px 32px 24px 32px;
+    border-bottom: 2px solid var(--gold-border);
+    position: relative;
+  }
+
+  .quest-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(229, 193, 123, 0.14);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .hero-header h1 {
+    font-family: 'Cinzel', serif;
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 10px rgba(229, 193, 123, 0.3);
+  }
+
+  .hero-header p {
+    margin: 0 0 18px 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  /* Галерея персонажей */
+  .party-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .char-chip {
+    background: rgba(14, 19, 38, 0.72);
+    border: 1px solid rgba(229, 193, 123, 0.3);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .char-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background: #0e1326;
+  }
+
+  .char-info strong {
+    display: block;
+    font-size: 13.5px;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .char-info span {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .el-anemo { color: var(--anemo); }
+  .el-electro { color: var(--electro); }
+  .el-pyro { color: var(--pyro); }
+  .el-dendro { color: var(--dendro); }
+
+  .content {
+    padding: 26px 32px 34px 32px;
+  }
+
+  /* Шпаргалка Паймон */
+  details.paimon-guide {
+    background: var(--card-inner);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+
+  details.paimon-guide summary {
+    font-weight: 800;
+    color: var(--gold-bright);
+    cursor: pointer;
+    user-select: none;
+    font-size: 15.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(229, 193, 123, 0.2);
+  }
+
+  .guide-card {
+    background: rgba(14, 19, 38, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .guide-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 14.5px;
+    color: var(--anemo);
+  }
+
+  .guide-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+
+  /* Заголовки заданий */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 16px 0;
+  }
+
+  .diamond-num {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #e5c17b, #b4883e);
+    color: #0e1326;
+    font-weight: 900;
+    font-size: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(229, 193, 123, 0.35);
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--gold-bright);
+  }
+
+  /* Задание 1: Схемы куба и шара (как на фото учебника) */
+  .diagrams-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .diag-card {
+    background: var(--card-inner);
+    border: 1px solid rgba(229, 193, 123, 0.28);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .diag-svg {
+    width: 84px;
+    height: 84px;
+    background: #121830;
+    border: 1px solid rgba(229, 193, 123, 0.35);
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .diag-body {
+    flex: 1;
+  }
+
+  .diag-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .diag-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .d-btn {
+    background: #0e1326;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f1f5f9;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .d-btn:hover {
+    border-color: var(--anemo);
+    background: rgba(56, 189, 248, 0.15);
+  }
+
+  .d-btn.selected {
+    background: var(--anemo);
+    border-color: var(--anemo);
+    color: #0e1326;
+  }
+
+  /* Задание 2: Маршруты по Тейвату (6 карточек как на фото) */
+  .routes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .route-card {
+    background: var(--card-inner);
+    border: 1px solid rgba(229, 193, 123, 0.28);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .route-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .route-map {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: #0e1326;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .route-speaker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .route-ru {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .route-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .r-btn {
+    text-align: left;
+    background: #0e1326;
+    border: 1px solid rgba(229, 193, 123, 0.35);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .r-btn:hover {
+    border-color: var(--gold-bright);
+    background: rgba(229, 193, 123, 0.12);
+  }
+
+  .r-btn.selected {
+    background: var(--gold);
+    border-color: var(--gold-bright);
+    color: #0e1326;
+  }
+
+  /* Задание 3: Диалог персонажей (Venti, Furina, Nahida, Raiden) */
+  .dialogue-card {
+    background: var(--card-inner);
+    border: 1px solid rgba(229, 193, 123, 0.32);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .msg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(14, 19, 38, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .msg-pic {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #0e1326;
+  }
+
+  .msg-body {
+    flex: 1;
+    font-size: 15px;
+    line-height: 2.2;
+  }
+
+  .msg-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    display: block;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #0e1326;
+    border: 1px solid var(--electro);
+    border-radius: 8px;
+    padding: 1px 4px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .pill-opt {
+    padding: 1px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: rgba(192, 132, 252, 0.22);
+  }
+
+  .pill-opt.selected {
+    background: var(--electro);
+    color: #0e1326;
+  }
+
+  /* Проверка */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border: 1px solid var(--gold-bright);
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    transition: transform 0.12s;
+  }
+
+  .btn-check:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-reset {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 700px) {
+    .party-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .diagrams-grid, .routes-grid {
+      grid-template-columns: 1fr;
+    }
+    .content {
+      padding: 20px 16px 28px 16px;
+    }
+    .hero-header {
+      padding: 20px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Шапка -->
+  <div class="hero-header">
+    <div class="quest-tag">✦ COMMISSION QUEST • TEYVAT NAVIGATION</div>
+    <h1>Prepositions &amp; Directions</h1>
+    <p>Помоги героям Genshin Impact разобраться с предлогами места и маршрутами по городам Тейвата!</p>
+
+    <!-- 4 персонажа в шапке -->
+    <div class="party-row">
+      <!-- Venti -->
+      <div class="char-chip">
+        <div class="char-avatar">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#064e3b"/>
+            <path d="M12 60 C12 44, 48 44, 48 60 Z" fill="#10b981"/>
+            <circle cx="30" cy="28" r="14" fill="#fde68a"/>
+            <!-- Тёмно-синие волосы + бирюзовые косички -->
+            <path d="M15 28 C15 12, 45 12, 45 28 C40 20, 20 20, 15 28 Z" fill="#1e293b"/>
+            <rect x="13" y="28" width="5" height="16" rx="2" fill="#2dd4bf"/>
+            <rect x="42" y="28" width="5" height="16" rx="2" fill="#2dd4bf"/>
+            <!-- Берет -->
+            <ellipse cx="32" cy="14" rx="15" ry="5" fill="#059669"/>
+            <circle cx="25" cy="28" r="2" fill="#059669"/>
+            <circle cx="35" cy="28" r="2" fill="#059669"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <strong>Venti</strong>
+          <span class="el-anemo">✦ Anemo</span>
+        </div>
+      </div>
+
+      <!-- Furina -->
+      <div class="char-chip">
+        <div class="char-avatar">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#1e3a8a"/>
+            <path d="M12 60 C12 44, 48 44, 48 60 Z" fill="#1d4ed8"/>
+            <circle cx="30" cy="29" r="14" fill="#ffedd5"/>
+            <!-- Светло-голубые волосы + цилиндр -->
+            <path d="M15 29 C15 14, 45 14, 45 29 C40 21, 20 21, 15 29 Z" fill="#e0f2fe"/>
+            <rect x="21" y="6" width="18" height="10" rx="2" fill="#1e40af"/>
+            <rect x="17" y="14" width="26" height="3" rx="1" fill="#38bdf8"/>
+            <circle cx="25" cy="29" r="2" fill="#0284c7"/>
+            <circle cx="35" cy="29" r="2" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <strong>Furina</strong>
+          <span class="el-anemo">✦ Hydro</span>
+        </div>
+      </div>
+
+      <!-- Nahida -->
+      <div class="char-chip">
+        <div class="char-avatar">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#14532d"/>
+            <path d="M12 60 C12 44, 48 44, 48 60 Z" fill="#ffffff"/>
+            <circle cx="30" cy="29" r="14" fill="#ffedd5"/>
+            <path d="M15 30 C15 13, 45 13, 45 30 C39 21, 21 21, 15 30 Z" fill="#f8fafc"/>
+            <polygon points="36,12 42,8 40,16" fill="#4ade80"/>
+            <circle cx="25" cy="29" r="2.2" fill="#22c55e"/>
+            <circle cx="35" cy="29" r="2.2" fill="#22c55e"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <strong>Nahida</strong>
+          <span class="el-dendro">✦ Dendro</span>
+        </div>
+      </div>
+
+      <!-- Raiden Shogun -->
+      <div class="char-chip">
+        <div class="char-avatar">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#3b0764"/>
+            <path d="M12 60 C12 44, 48 44, 48 60 Z" fill="#7e22ce"/>
+            <circle cx="30" cy="29" r="14" fill="#ffedd5"/>
+            <path d="M15 30 C15 13, 45 13, 45 30 C39 21, 21 21, 15 30 Z" fill="#6b21a8"/>
+            <circle cx="42" cy="18" r="4" fill="#f472b6"/>
+            <circle cx="25" cy="29" r="2" fill="#a855f7"/>
+            <circle cx="35" cy="29" r="2" fill="#a855f7"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <strong>Raiden</strong>
+          <span class="el-electro">✦ Electro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Шпаргалка Паймон -->
+    <details class="paimon-guide" open>
+      <summary>✨ Памятка Паймон по предлогам и маршрутам (нажмите, чтобы свернуть)</summary>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>📍 Где находится объект (как на схемах)</h3>
+          <ul>
+            <li><strong>beside / next to</strong> — рядом, сбоку вплотную</li>
+            <li><strong>near</strong> — неподалёку (на небольшом расстоянии)</li>
+            <li><strong>in front of</strong> — перед объектом</li>
+            <li><strong>opposite</strong> — напротив (через дорогу / лицом к лицу)</li>
+            <li><strong>outside</strong> — снаружи (за пределами)</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>🧭 Куда двигаться по карте</h3>
+          <ul>
+            <li><strong>through</strong> — сквозь / через (туннель, парк, портал)</li>
+            <li><strong>across</strong> — через (улицу, мост, площадь)</li>
+            <li><strong>along</strong> — вдоль (дороги, реки)</li>
+            <li><strong>past</strong> — мимо (станции, гильдии)</li>
+            <li><strong>go straight on / turn left / turn right</strong> — прямо / налево / направо</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ЗАДАНИЕ 1: Схемы со страницы учебника -->
+    <div class="section-header">
+      <div class="diamond-num">1</div>
+      <h2>Схемы Паймон: выберите предлог, который подходит к картинке (как в учебнике)</h2>
+    </div>
+
+    <div class="diagrams-grid">
+      <!-- A: opposite -->
+      <div class="diag-card" data-ans="opposite">
+        <div class="diag-svg">
+          <svg viewBox="0 0 80 80" width="74" height="74">
+            <!-- Перечёркнутый куб слева + куб + шар справа (opposite) -->
+            <rect x="8" y="30" width="18" height="18" fill="#a855f7" opacity="0.5"/>
+            <line x1="6" y1="28" x2="28" y2="50" stroke="#ef4444" stroke-width="2.5"/>
+            <line x1="28" y1="28" x2="6" y2="50" stroke="#ef4444" stroke-width="2.5"/>
+            <rect x="34" y="28" width="22" height="22" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/>
+            <circle cx="67" cy="43" r="6" fill="#fde047"/>
+          </svg>
+        </div>
+        <div class="diag-body">
+          <div class="diag-title">Схема A (напротив)</div>
+          <div class="diag-btns">
+            <button class="d-btn" onclick="pickDiag(this)">opposite</button>
+            <button class="d-btn" onclick="pickDiag(this)">through</button>
+            <button class="d-btn" onclick="pickDiag(this)">near</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- B: beside / next to -->
+      <div class="diag-card" data-ans="beside / next to">
+        <div class="diag-svg">
+          <svg viewBox="0 0 80 80" width="74" height="74">
+            <!-- Куб и шар вплотную рядом -->
+            <rect x="20" y="24" width="28" height="28" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/>
+            <circle cx="56" cy="45" r="7" fill="#fde047"/>
+          </svg>
+        </div>
+        <div class="diag-body">
+          <div class="diag-title">Схема B (рядом, вплотную)</div>
+          <div class="diag-btns">
+            <button class="d-btn" onclick="pickDiag(this)">across</button>
+            <button class="d-btn" onclick="pickDiag(this)">beside / next to</button>
+            <button class="d-btn" onclick="pickDiag(this)">outside</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C: through -->
+      <div class="diag-card" data-ans="through">
+        <div class="diag-svg">
+          <svg viewBox="0 0 80 80" width="74" height="74">
+            <!-- Стрелка проходит сквозь куб -->
+            <rect x="25" y="25" width="28" height="28" fill="#c084fc" opacity="0.85" stroke="#f3e8ff" stroke-width="1.5"/>
+            <line x1="14" y1="58" x2="64" y2="18" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="56,17 65,17 64,26" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="diag-body">
+          <div class="diag-title">Схема C (сквозь / через)</div>
+          <div class="diag-btns">
+            <button class="d-btn" onclick="pickDiag(this)">in front of</button>
+            <button class="d-btn" onclick="pickDiag(this)">near</button>
+            <button class="d-btn" onclick="pickDiag(this)">through</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- D: near -->
+      <div class="diag-card" data-ans="near">
+        <div class="diag-svg">
+          <svg viewBox="0 0 80 80" width="74" height="74">
+            <!-- Куб и шар на расстоянии -->
+            <rect x="14" y="24" width="28" height="28" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/>
+            <circle cx="62" cy="45" r="7" fill="#fde047"/>
+          </svg>
+        </div>
+        <div class="diag-body">
+          <div class="diag-title">Схема D (неподалёку)</div>
+          <div class="diag-btns">
+            <button class="d-btn" onclick="pickDiag(this)">near</button>
+            <button class="d-btn" onclick="pickDiag(this)">through</button>
+            <button class="d-btn" onclick="pickDiag(this)">opposite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2: 6 мини-карт как в упражнении 4 со страницы -->
+    <div class="section-header">
+      <div class="diamond-num">2</div>
+      <h2>Навигатор Тейвата: подберите правильную команду к каждой карте</h2>
+    </div>
+
+    <div class="routes-grid">
+      <!-- Карта 1: Turn right at the traffic lights -->
+      <div class="route-card" data-ans="Turn right at the traffic lights.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#1e293b"/>
+              <rect x="30" y="0" width="20" height="80" fill="#475569"/>
+              <rect x="0" y="30" width="80" height="20" fill="#475569"/>
+              <!-- Светофор -->
+              <rect x="52" y="16" width="6" height="14" rx="2" fill="#0f172a"/>
+              <circle cx="55" cy="19" r="1.5" fill="#ef4444"/>
+              <circle cx="55" cy="27" r="1.5" fill="#22c55e"/>
+              <!-- Стрелка направо -->
+              <path d="M40 68 L40 40 L66 40" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="60,34 67,40 60,46" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Amber (Mondstadt)</div>
+            <div class="route-ru">Поверни направо на светофоре.</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">Turn right at the traffic lights.</button>
+          <button class="r-btn" onclick="pickRoute(this)">Go past the train station.</button>
+        </div>
+      </div>
+
+      <!-- Карта 2: Turn left at the roundabout -->
+      <div class="route-card" data-ans="Turn left at the roundabout.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#14532d"/>
+              <rect x="32" y="0" width="16" height="80" fill="#475569"/>
+              <rect x="0" y="32" width="80" height="16" fill="#475569"/>
+              <!-- Круговое движение -->
+              <circle cx="40" cy="40" r="16" fill="#475569"/>
+              <circle cx="40" cy="40" r="8" fill="#22c55e"/>
+              <!-- Стрелка налево -->
+              <path d="M40 70 L40 54 A14 14 0 0 1 26 40 L12 40" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="18,34 11,40 18,46" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Navia (Fontaine)</div>
+            <div class="route-ru">Поверни налево на круговом движении.</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">Drive along the road beside the river.</button>
+          <button class="r-btn" onclick="pickRoute(this)">Turn left at the roundabout.</button>
+        </div>
+      </div>
+
+      <!-- Карта 3: Go straight on -->
+      <div class="route-card" data-ans="Go straight on. Don't turn left or right.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#1e293b"/>
+              <rect x="30" y="0" width="20" height="80" fill="#475569"/>
+              <rect x="0" y="30" width="80" height="20" fill="#475569"/>
+              <!-- Прямая стрелка вверх -->
+              <line x1="40" y1="68" x2="40" y2="14" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="34,20 40,13 46,20" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Zhongli (Liyue)</div>
+            <div class="route-ru">Иди прямо. Не поворачивай налево или направо.</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">Go straight on. Don't turn left or right.</button>
+          <button class="r-btn" onclick="pickRoute(this)">Turn right at the traffic lights.</button>
+        </div>
+      </div>
+
+      <!-- Карта 4: Drive along the road beside the river -->
+      <div class="route-card" data-ans="Drive along the road beside the river.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#14532d"/>
+              <!-- Река сверху -->
+              <path d="M0 24 Q40 16 80 24 L80 38 Q40 30 0 38 Z" fill="#38bdf8"/>
+              <!-- Дорога вдоль реки -->
+              <path d="M0 46 Q40 38 80 46 L80 62 Q40 54 0 62 Z" fill="#475569"/>
+              <line x1="14" y1="53" x2="66" y2="51" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="60,46 67,51 60,56" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Tighnari (Sumeru)</div>
+            <div class="route-ru">Езжай вдоль дороги рядом с рекой.</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">The bank is on your right.</button>
+          <button class="r-btn" onclick="pickRoute(this)">Drive along the road beside the river.</button>
+        </div>
+      </div>
+
+      <!-- Карта 5: Go past the train station -->
+      <div class="route-card" data-ans="Go past the train station.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#1e293b"/>
+              <rect x="0" y="46" width="80" height="20" fill="#475569"/>
+              <!-- Здание станции -->
+              <rect x="18" y="16" width="44" height="24" rx="3" fill="#e5c17b"/>
+              <text x="40" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#0e1326">STATION</text>
+              <!-- Стрелка мимо -->
+              <line x1="12" y1="56" x2="68" y2="56" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="62,50 69,56 62,62" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Lynette (Fontaine)</div>
+            <div class="route-ru">Пройди мимо вокзала (станции).</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">Go past the train station.</button>
+          <button class="r-btn" onclick="pickRoute(this)">Turn left at the roundabout.</button>
+        </div>
+      </div>
+
+      <!-- Карта 6: The bank is on your right -->
+      <div class="route-card" data-ans="The bank is on your right.">
+        <div class="route-top">
+          <div class="route-map">
+            <svg viewBox="0 0 80 80">
+              <rect width="80" height="80" fill="#1e293b"/>
+              <rect x="18" y="0" width="22" height="80" fill="#475569"/>
+              <!-- Здание банка справа -->
+              <rect x="46" y="24" width="26" height="32" rx="3" fill="#fb7185"/>
+              <text x="59" y="43" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">BANK</text>
+              <line x1="29" y1="66" x2="29" y2="38" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="24,44 29,37 34,44" fill="none" stroke="#ff2a85" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="route-speaker">✦ Tartaglia (Northland Bank)</div>
+            <div class="route-ru">Банк находится справа от тебя.</div>
+          </div>
+        </div>
+        <div class="route-options">
+          <button class="r-btn" onclick="pickRoute(this)">Go straight on at the traffic lights.</button>
+          <button class="r-btn" onclick="pickRoute(this)">The bank is on your right.</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3: Чат героев Тейвата -->
+    <div class="section-header">
+      <div class="diamond-num">3</div>
+      <h2>Чат отряда: выберите подходящий предлог в репликах героев</h2>
+    </div>
+
+    <div class="dialogue-card">
+      <!-- Venti -->
+      <div class="msg-row">
+        <div class="msg-pic">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#064e3b"/>
+            <circle cx="30" cy="30" r="15" fill="#fde68a"/>
+            <path d="M14 30 C14 13, 46 13, 46 30 C40 21, 20 21, 14 30 Z" fill="#1e293b"/>
+            <ellipse cx="32" cy="14" rx="15" ry="5" fill="#059669"/>
+          </svg>
+        </div>
+        <div class="msg-body">
+          <span class="msg-name">Venti (Мондштадт):</span>
+          Meet me 
+          <span class="pill" data-ans="outside">
+            <span class="pill-opt" onclick="pickPill(this)">outside</span>
+            <span class="pill-opt" onclick="pickPill(this)">through</span>
+          </span> the tavern! Don't go inside yet — I'm standing right 
+          <span class="pill" data-ans="in front of">
+            <span class="pill-opt" onclick="pickPill(this)">across</span>
+            <span class="pill-opt" onclick="pickPill(this)">in front of</span>
+          </span> the main door.
+        </div>
+      </div>
+
+      <!-- Furina -->
+      <div class="msg-row">
+        <div class="msg-pic">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#1e3a8a"/>
+            <circle cx="30" cy="30" r="15" fill="#ffedd5"/>
+            <path d="M14 30 C14 13, 46 13, 46 30 C40 21, 20 21, 14 30 Z" fill="#e0f2fe"/>
+            <rect x="20" y="6" width="20" height="10" rx="2" fill="#1e40af"/>
+          </svg>
+        </div>
+        <div class="msg-body">
+          <span class="msg-name">Furina (Кур-де-Фонтейн):</span>
+          Walk 
+          <span class="pill" data-ans="across">
+            <span class="pill-opt" onclick="pickPill(this)">across</span>
+            <span class="pill-opt" onclick="pickPill(this)">beside</span>
+          </span> the big square to the other side. The cake shop is directly 
+          <span class="pill" data-ans="opposite">
+            <span class="pill-opt" onclick="pickPill(this)">through</span>
+            <span class="pill-opt" onclick="pickPill(this)">opposite</span>
+          </span> the fountain!
+        </div>
+      </div>
+
+      <!-- Nahida -->
+      <div class="msg-row">
+        <div class="msg-pic">
+          <svg viewBox="0 0 60 60">
+            <rect width="60" height="60" fill="#14532d"/>
+            <circle cx="30" cy="30" r="15" fill="#ffedd5"/>
+            <path d="M14 30 C14 13, 46 13, 46 30 C40 21, 20 21, 14 30 Z" fill="#f8fafc"/>
+            <polygon points="36,12 42,8 40,16" fill="#4ade80"/>
+          </svg>
+        </div>
+        <div class="msg-body">
+          <span class="msg-name">Nahida (Сумеру):</span>
+          To reach the Sanctuary, go 
+          <span class="pill" data-ans="through">
+            <span class="pill-opt" onclick="pickPill(this)">through</span>
+            <span class="pill-opt" onclick="pickPill(this)">next to</span>
+          </span> the green forest tunnel and sit 
+          <span class="pill" data-ans="beside">
+            <span class="pill-opt" onclick="pickPill(this)">beside</span>
+            <span class="pill-opt" onclick="pickPill(this)">across</span>
+          </span> me on the bench.
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-check" onclick="checkQuest()">Завершить поручение ✦</button>
+      <button class="btn-reset" onclick="resetQuest()">Сбросить</button>
+    </div>
+
+    <div id="score-banner"></div>
+  </div>
+</div>
+
+<script>
+  function pickDiag(btn) {
+    const card = btn.closest('.diag-card');
+    card.querySelectorAll('.d-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickRoute(btn) {
+    const card = btn.closest('.route-card');
+    card.querySelectorAll('.r-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function checkQuest() {
+    let score = 0;
+    const total = 16;
+
+    // 1. Diagrams
+    document.querySelectorAll('.diag-card').forEach(card => {
+      const ans = card.getAttribute('data-ans').toLowerCase();
+      const sel = card.querySelector('.d-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // 2. Routes
+    document.querySelectorAll('.route-card').forEach(card => {
+      const ans = card.getAttribute('data-ans').toLowerCase();
+      const sel = card.querySelector('.r-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // 3. Dialogue pills
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans').toLowerCase();
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = 'rgba(16, 185, 129, 0.22)';
+      banner.style.border = '1px solid #10b981';
+      banner.style.color = '#6ee7b7';
+      banner.innerText = `✦ Поручение выполнено идеально! ${score} из ${total} (+60 Камней Истока)!`;
+    } else if (score >= 11) {
+      banner.style.background = 'rgba(229, 193, 123, 0.18)';
+      banner.style.border = '1px solid #e5c17b';
+      banner.style.color = '#fde68a';
+      banner.innerText = `✦ Хороший результат: ${score} из ${total}. Исправь красные карточки, чтобы забрать полную награду!`;
+    } else {
+      banner.style.background = 'rgba(239, 68, 68, 0.22)';
+      banner.style.border = '1px solid #ef4444';
+      banner.style.color = '#fca5a5';
+      banner.innerText = `✦ Набрано ${score} из ${total}. Загляни в памятку Паймон вверху и попробуй снова!`;
+    }
+  }
+
+  function resetQuest() {
+    document.querySelectorAll('.d-btn, .r-btn, .pill-opt').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Котики: Части тела + To Be / Present Simple / Present Continuous</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #fff5f7;
+    --card: #ffffff;
+    --pink: #ec4899;
+    --pink-light: #fce7f3;
+    --orange: #f97316;
+    --orange-light: #ffedd5;
+    --purple: #8b5cf6;
+    --purple-light: #ede9fe;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #fbcfe8;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(#fbcfe8 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--text);
+    margin: 0;
+    padding: 24px 14px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 24px;
+    border: 3px solid #f9a8d4;
+    box-shadow: 0 12px 32px rgba(236, 72, 153, 0.12);
+    overflow: hidden;
+  }
+
+  /* Шапка с котиками */
+  .hero-header {
+    background: linear-gradient(135deg, #fbcfe8 0%, #ffedd5 55%, #ede9fe 100%);
+    padding: 26px 30px;
+    border-bottom: 3px dashed #f472b6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    font-weight: 900;
+    color: #9d174d;
+  }
+
+  .hero-text p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #6b21a8;
+  }
+
+  .cat-parade {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .content {
+    padding: 26px 30px 34px 30px;
+  }
+
+  /* Шпаргалка */
+  details.cheat-sheet {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+  }
+
+  details.cheat-sheet summary {
+    font-weight: 800;
+    color: #b45309;
+    cursor: pointer;
+    user-select: none;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #fbbf24;
+  }
+
+  .rule-box {
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .rule-box strong {
+    display: block;
+    color: #d97706;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  /* Заголовки разделов */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 16px 0;
+  }
+
+  .paw-badge {
+    background: var(--pink);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(236, 72, 153, 0.35);
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  /* Задание 1: Анатомия котика (SVG + карточки) */
+  .anatomy-box {
+    background: #fdf2f8;
+    border: 2px solid #fbcfe8;
+    border-radius: 18px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .cat-diagram {
+    background: #ffffff;
+    border: 2px solid #f9a8d4;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .parts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .part-card {
+    background: #ffffff;
+    border: 1.5px solid #fbcfe8;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .part-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #be185d;
+    margin-bottom: 6px;
+  }
+
+  .part-btns {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .p-btn {
+    flex: 1;
+    background: #fff5f7;
+    border: 1.5px solid #f9a8d4;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .p-btn:hover {
+    background: #fce7f3;
+  }
+
+  .p-btn.selected {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #ffffff;
+  }
+
+  /* Задание 2: История про кошачье кафе */
+  .story-card {
+    background: #f5f3ff;
+    border: 2px solid #ddd6fe;
+    border-radius: 18px;
+    padding: 22px;
+    font-size: 16px;
+    line-height: 2.45;
+  }
+
+  .story-card p {
+    margin: 0 0 12px 0;
+  }
+
+  .story-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 2px 5px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .pill-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #7c3aed;
+    padding: 0 5px;
+  }
+
+  .pill-opt {
+    padding: 1px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .pill-opt:hover {
+    background: #ede9fe;
+  }
+
+  .pill-opt.selected {
+    background: var(--purple);
+    color: #ffffff;
+  }
+
+  /* Задание 3: Карточки котиков (to be / Simple / Continuous) */
+  .cats-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .cat-item {
+    background: #fff7ed;
+    border: 2px solid #fed7aa;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cat-item-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mini-cat {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cat-ru {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9a3412;
+  }
+
+  .cat-en {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .cat-choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .c-btn {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .c-btn:hover {
+    background: #ffedd5;
+  }
+
+  .c-btn.selected {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #ffffff;
+  }
+
+  .hint-box {
+    display: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Проверка */
+  .is-correct {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
+
+  .is-wrong {
+    background-color: var(--error) !important;
+    border-color: var(--error) !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(236, 72, 153, 0.35);
+    transition: transform 0.12s;
+  }
+
+  .btn-check:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #score-banner {
+    display: none;
+    margin-top: 22px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 680px) {
+    .anatomy-box, .cats-cards, .parts-grid {
+      grid-template-columns: 1fr;
+    }
+    .content {
+      padding: 20px 16px 26px 16px;
+    }
+    .hero-header {
+      padding: 20px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Шапка -->
+  <div class="hero-header">
+    <div class="hero-text">
+      <h1>🐾 Cat Academy: Body Parts &amp; Grammar</h1>
+      <p>Части тела + глагол to be, Present Simple и Present Continuous с котиками</p>
+    </div>
+
+    <!-- Три милых SVG-котика в шапке -->
+    <div class="cat-parade">
+      <!-- Рыжий котик -->
+      <svg width="58" height="58" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#fb923c" stroke-width="2.5"/>
+        <polygon points="18,34 15,12 33,24" fill="#fb923c"/>
+        <polygon points="62,34 65,12 47,24" fill="#fb923c"/>
+        <ellipse cx="40" cy="44" rx="24" ry="20" fill="#fb923c"/>
+        <circle cx="31" cy="41" r="3.2" fill="#1e293b"/>
+        <circle cx="49" cy="41" r="3.2" fill="#1e293b"/>
+        <circle cx="32" cy="40" r="1" fill="#ffffff"/>
+        <circle cx="50" cy="40" r="1" fill="#ffffff"/>
+        <polygon points="37,46 43,46 40,49" fill="#f43f5e"/>
+        <path d="M35 51 Q40 55 40 49 Q40 55 45 51" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <!-- Серый котик -->
+      <svg width="58" height="58" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+        <polygon points="18,34 15,12 33,24" fill="#94a3b8"/>
+        <polygon points="62,34 65,12 47,24" fill="#94a3b8"/>
+        <ellipse cx="40" cy="44" rx="24" ry="20" fill="#94a3b8"/>
+        <circle cx="31" cy="41" r="3.2" fill="#1e293b"/>
+        <circle cx="49" cy="41" r="3.2" fill="#1e293b"/>
+        <circle cx="32" cy="40" r="1" fill="#ffffff"/>
+        <circle cx="50" cy="40" r="1" fill="#ffffff"/>
+        <polygon points="37,46 43,46 40,49" fill="#f472b6"/>
+        <path d="M35 51 Q40 55 40 49 Q40 55 45 51" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <!-- Трёхцветный котик -->
+      <svg width="58" height="58" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+        <polygon points="18,34 15,12 33,24" fill="#334155"/>
+        <polygon points="62,34 65,12 47,24" fill="#f97316"/>
+        <ellipse cx="40" cy="44" rx="24" ry="20" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1.5"/>
+        <circle cx="31" cy="41" r="3.2" fill="#1e293b"/>
+        <circle cx="49" cy="41" r="3.2" fill="#1e293b"/>
+        <polygon points="37,46 43,46 40,49" fill="#f43f5e"/>
+        <path d="M35 51 Q40 55 40 49 Q40 55 45 51" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Шпаргалка -->
+    <details class="cheat-sheet" open>
+      <summary>🐱 Кошачья шпаргалка (нажмите, чтобы свернуть)</summary>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>1. To be (am / is / are)</strong>
+          Когда в предложении <strong>нет действия</strong> (описываем, какой котик или где он):
+          <br><em>The cat <strong>is</strong> cute. They <strong>are</strong> hungry.</em>
+        </div>
+        <div class="rule-box">
+          <strong>2. Present Simple (V1 / V-s)</strong>
+          Обычные привычки котиков (<em>every day, always, usually</em>):
+          <br><em>Cats <strong>like</strong> milk. He <strong>sleeps</strong> a lot.</em>
+        </div>
+        <div class="rule-box">
+          <strong>3. Present Continuous (am/is/are + V-ing)</strong>
+          Действие происходит <strong>прямо сейчас</strong> (<em>now, right now, Look!</em>):
+          <br><em>Look! The kitten <strong>is playing</strong> now.</em>
+        </div>
+      </div>
+    </details>
+
+    <!-- ЗАДАНИЕ 1: Части тела -->
+    <div class="section-title">
+      <div class="paw-badge">1</div>
+      <h2>Части тела (Body Parts): подпишите котика по номерам 1–6</h2>
+    </div>
+
+    <div class="anatomy-box">
+      <div class="cat-diagram">
+        <!-- SVG Котик с пронумерованными стрелками к частям тела -->
+        <svg viewBox="0 0 240 240" width="230" height="230">
+          <!-- Хвост (4 - tail) -->
+          <path d="M155 185 Q205 175 195 125 Q190 105 178 115 Q185 155 150 168" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <!-- Тело -->
+          <ellipse cx="115" cy="160" rx="45" ry="42" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+          <ellipse cx="115" cy="165" rx="26" ry="28" fill="#fff7ed"/>
+          <!-- Лапы (5 - paws / legs) -->
+          <rect x="85" y="185" width="18" height="28" rx="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <rect x="127" y="185" width="18" height="28" rx="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <!-- Голова -->
+          <ellipse cx="115" cy="88" rx="42" ry="34" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+          <!-- Уши (1 - ears) -->
+          <polygon points="78,72 72,32 102,56" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <polygon points="82,66 78,42 96,57" fill="#fbcfe8"/>
+          <polygon points="152,72 158,32 128,56" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <polygon points="148,66 152,42 134,57" fill="#fbcfe8"/>
+          <!-- Глаза (2 - eyes) -->
+          <circle cx="98" cy="84" r="6" fill="#1e293b"/>
+          <circle cx="100" cy="82" r="2" fill="#ffffff"/>
+          <circle cx="132" cy="84" r="6" fill="#1e293b"/>
+          <circle cx="134" cy="82" r="2" fill="#ffffff"/>
+          <!-- Нос (3 - nose) -->
+          <polygon points="110,94 120,94 115,100" fill="#ec4899"/>
+          <!-- Рот и усы (6 - whiskers) -->
+          <path d="M107 104 Q115 110 115 100 Q115 110 123 104" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+          <line x1="62" y1="92" x2="86" y2="95" stroke="#9a3412" stroke-width="1.5"/>
+          <line x1="62" y1="100" x2="86" y2="100" stroke="#9a3412" stroke-width="1.5"/>
+          <line x1="144" y1="95" x2="168" y2="92" stroke="#9a3412" stroke-width="1.5"/>
+          <line x1="144" y1="100" x2="168" y2="100" stroke="#9a3412" stroke-width="1.5"/>
+
+          <!-- Метки 1..6 -->
+          <!-- 1: ухо -->
+          <circle cx="52" cy="36" r="12" fill="#ec4899"/>
+          <text x="52" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">1</text>
+          <line x1="64" y1="38" x2="76" y2="44" stroke="#ec4899" stroke-width="2"/>
+
+          <!-- 2: глаз -->
+          <circle cx="44" cy="74" r="12" fill="#ec4899"/>
+          <text x="44" y="78" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">2</text>
+          <line x1="56" y1="76" x2="90" y2="83" stroke="#ec4899" stroke-width="2"/>
+
+          <!-- 3: нос -->
+          <circle cx="195" cy="74" r="12" fill="#ec4899"/>
+          <text x="195" y="78" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">3</text>
+          <line x1="183" y1="77" x2="122" y2="96" stroke="#ec4899" stroke-width="2"/>
+
+          <!-- 4: хвост -->
+          <circle cx="212" cy="132" r="12" fill="#ec4899"/>
+          <text x="212" y="136" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">4</text>
+          <line x1="200" y1="132" x2="192" y2="132" stroke="#ec4899" stroke-width="2"/>
+
+          <!-- 5: лапы -->
+          <circle cx="48" cy="202" r="12" fill="#ec4899"/>
+          <text x="48" y="206" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">5</text>
+          <line x1="60" y1="202" x2="83" y2="202" stroke="#ec4899" stroke-width="2"/>
+
+          <!-- 6: усы -->
+          <circle cx="44" cy="116" r="12" fill="#ec4899"/>
+          <text x="44" y="120" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">6</text>
+          <line x1="56" y1="112" x2="68" y2="102" stroke="#ec4899" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="parts-grid">
+        <div class="part-card" data-ans="ears">
+          <div class="part-label">1. Ушки (2 шт.)</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">ears</button>
+            <button class="p-btn" onclick="pickPart(this)">eyes</button>
+            <button class="p-btn" onclick="pickPart(this)">arms</button>
+          </div>
+        </div>
+
+        <div class="part-card" data-ans="eyes">
+          <div class="part-label">2. Глазки (2 шт.)</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">nose</button>
+            <button class="p-btn" onclick="pickPart(this)">eyes</button>
+            <button class="p-btn" onclick="pickPart(this)">ears</button>
+          </div>
+        </div>
+
+        <div class="part-card" data-ans="nose">
+          <div class="part-label">3. Розовый носик</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">mouth</button>
+            <button class="p-btn" onclick="pickPart(this)">head</button>
+            <button class="p-btn" onclick="pickPart(this)">nose</button>
+          </div>
+        </div>
+
+        <div class="part-card" data-ans="tail">
+          <div class="part-label">4. Пушистый хвост</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">tail</button>
+            <button class="p-btn" onclick="pickPart(this)">leg</button>
+            <button class="p-btn" onclick="pickPart(this)">back</button>
+          </div>
+        </div>
+
+        <div class="part-card" data-ans="paws">
+          <div class="part-label">5. Мягкие лапки</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">hands</button>
+            <button class="p-btn" onclick="pickPart(this)">paws</button>
+            <button class="p-btn" onclick="pickPart(this)">ears</button>
+          </div>
+        </div>
+
+        <div class="part-card" data-ans="whiskers">
+          <div class="part-label">6. Длинные усы</div>
+          <div class="part-btns">
+            <button class="p-btn" onclick="pickPart(this)">hair</button>
+            <button class="p-btn" onclick="pickPart(this)">teeth</button>
+            <button class="p-btn" onclick="pickPart(this)">whiskers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2: Кошачье кафе (to be / Simple / Continuous в связном тексте) -->
+    <div class="section-title">
+      <div class="paw-badge">2</div>
+      <h2>День в котокафе: выберите <em>to be</em>, <em>Present Simple</em> или <em>Present Continuous</em></h2>
+    </div>
+
+    <div class="story-card">
+      <p>
+        Welcome to the "Happy Paw" Cat Café! There 
+        <span class="pill" data-ans="are">
+          <span class="pill-num">7</span>
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">are</span>
+        </span> ten fluffy cats here. My favourite cat 
+        <span class="pill" data-ans="is">
+          <span class="pill-num">8</span>
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">does</span>
+        </span> Simba. He 
+        <span class="pill" data-ans="has">
+          <span class="pill-num">9</span>
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">has</span>
+        </span> big green eyes and a long tail. Every day Simba 
+        <span class="pill" data-ans="eats">
+          <span class="pill-num">10</span>
+          <span class="pill-opt" onclick="pickPill(this)">eats</span>
+          <span class="pill-opt" onclick="pickPill(this)">is eating</span>
+        </span> fish and 
+        <span class="pill" data-ans="drinks">
+          <span class="pill-num">11</span>
+          <span class="pill-opt" onclick="pickPill(this)">drinks</span>
+          <span class="pill-opt" onclick="pickPill(this)">is drinking</span>
+        </span> fresh water.
+      </p>
+      <p>
+        Look at him right now! Simba 
+        <span class="pill" data-ans="isn't sleeping">
+          <span class="pill-num">12</span>
+          <span class="pill-opt" onclick="pickPill(this)">doesn't sleep</span>
+          <span class="pill-opt" onclick="pickPill(this)">isn't sleeping</span>
+        </span> at the moment — he 
+        <span class="pill" data-ans="is chasing">
+          <span class="pill-num">13</span>
+          <span class="pill-opt" onclick="pickPill(this)">chases</span>
+          <span class="pill-opt" onclick="pickPill(this)">is chasing</span>
+        </span> a little toy mouse! Two other kittens 
+        <span class="pill" data-ans="are">
+          <span class="pill-num">14</span>
+          <span class="pill-opt" onclick="pickPill(this)">is</span>
+          <span class="pill-opt" onclick="pickPill(this)">are</span>
+        </span> very tired today, so they 
+        <span class="pill" data-ans="are lying">
+          <span class="pill-num">15</span>
+          <span class="pill-opt" onclick="pickPill(this)">lie</span>
+          <span class="pill-opt" onclick="pickPill(this)">are lying</span>
+        </span> on the soft sofa right now.
+      </p>
+    </div>
+
+    <!-- ЗАДАНИЕ 3: Карточки котиков -->
+    <div class="section-title">
+      <div class="paw-badge">3</div>
+      <h2>Кошачьи истории: выберите правильную форму глагола</h2>
+    </div>
+
+    <div class="cats-cards">
+      <!-- 16 -->
+      <div class="cat-item" data-ans="are" data-hint="В предложении нет глагола-действия («маленькие и смешные» — прилагательные) → нужен глагол to be (are).">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <polygon points="14,26 12,10 26,18" fill="#64748b"/>
+              <polygon points="46,26 48,10 34,18" fill="#64748b"/>
+              <ellipse cx="30" cy="34" rx="18" ry="15" fill="#94a3b8"/>
+              <circle cx="24" cy="32" r="2.5" fill="#0f172a"/>
+              <circle cx="36" cy="32" r="2.5" fill="#0f172a"/>
+              <polygon points="28,36 32,36 30,39" fill="#f472b6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">16. Эти котята очень маленькие и смешные!</div>
+            <div class="cat-en">These kittens _____ very small and funny!</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">is</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">are</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">do</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+
+      <!-- 17 -->
+      <div class="cat-item" data-ans="is washing" data-hint="Слово «Look!» показывает, что кошка умывается прямо сейчас → Present Continuous (is washing).">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <polygon points="14,26 12,10 26,18" fill="#f97316"/>
+              <polygon points="46,26 48,10 34,18" fill="#f97316"/>
+              <ellipse cx="30" cy="34" rx="18" ry="15" fill="#fdba74"/>
+              <path d="M21 32 Q24 29 27 32" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <path d="M33 32 Q36 29 39 32" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <ellipse cx="38" cy="41" rx="6" ry="4" fill="#fff7ed" stroke="#9a3412" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">17. Смотри! Мурка моет мордочку лапкой.</div>
+            <div class="cat-en">Look! Murka _____ her face with her paw.</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">washes</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">is washing</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+
+      <!-- 18 -->
+      <div class="cat-item" data-ans="doesn't like" data-hint="Регулярный факт/вкус кота («не любит дождь») → Present Simple для he/it строится с doesn't + V1.">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <polygon points="14,26 12,10 26,18" fill="#1e293b"/>
+              <polygon points="46,26 48,10 34,18" fill="#1e293b"/>
+              <ellipse cx="30" cy="34" rx="18" ry="15" fill="#334155"/>
+              <circle cx="24" cy="32" r="3" fill="#fde047"/>
+              <circle cx="36" cy="32" r="3" fill="#fde047"/>
+              <path d="M26 41 Q30 38 34 41" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">18. Наш кот Барсик не любит холодную погоду.</div>
+            <div class="cat-en">Our cat Barsik _____ cold weather.</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">doesn't like</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">isn't liking</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+
+      <!-- 19 -->
+      <div class="cat-item" data-ans="is" data-hint="«Где твой кот?» — нет действия, спрашиваем о местонахождении (один кот) → Is.">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <rect x="12" y="28" width="36" height="22" rx="3" fill="#d97706"/>
+              <polygon points="20,28 18,16 27,24" fill="#fb923c"/>
+              <polygon points="40,28 42,16 33,24" fill="#fb923c"/>
+              <circle cx="26" cy="24" r="2" fill="#0f172a"/>
+              <circle cx="34" cy="24" r="2" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">19. Где твой кот? — Он в коробке!</div>
+            <div class="cat-en">Where _____ your cat? — He is in the box!</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">is</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">are</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">does</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+
+      <!-- 20 -->
+      <div class="cat-item" data-ans="Are the cats eating" data-hint="«Right now» (прямо сейчас) + вопрос о котиках (they) → Are the cats eating?">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <ellipse cx="30" cy="42" rx="18" ry="7" fill="#ec4899"/>
+              <polygon points="18,28 16,14 27,22" fill="#94a3b8"/>
+              <polygon points="42,28 44,14 33,22" fill="#94a3b8"/>
+              <ellipse cx="30" cy="28" rx="14" ry="11" fill="#cbd5e1"/>
+              <circle cx="25" cy="27" r="2" fill="#0f172a"/>
+              <circle cx="35" cy="27" r="2" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">20. Котики едят свой корм прямо сейчас?</div>
+            <div class="cat-en">_____ their food right now?</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">Do the cats eat</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">Are the cats eating</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+
+      <!-- 21 -->
+      <div class="cat-item" data-ans="clean" data-hint="«Every day» (каждый день) — регулярное действие для множественного числа (cats) → clean.">
+        <div class="cat-item-top">
+          <div class="mini-cat">
+            <svg width="42" height="42" viewBox="0 0 60 60">
+              <polygon points="14,26 12,10 26,18" fill="#fde047"/>
+              <polygon points="46,26 48,10 34,18" fill="#fde047"/>
+              <ellipse cx="30" cy="34" rx="18" ry="15" fill="#fef08a"/>
+              <circle cx="24" cy="32" r="2.5" fill="#0f172a"/>
+              <circle cx="36" cy="32" r="2.5" fill="#0f172a"/>
+              <path d="M26 39 Q30 43 34 39" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-ru">21. Кошки чистят свои ушки и лапки каждый день.</div>
+            <div class="cat-en">Cats _____ their ears and paws every day.</div>
+          </div>
+        </div>
+        <div class="cat-choices">
+          <button class="c-btn" onclick="pickCatBtn(this)">clean</button>
+          <button class="c-btn" onclick="pickCatBtn(this)">are cleaning</button>
+        </div>
+        <div class="hint-box"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-check" onclick="checkAll()">Проверить ответы 🐾</button>
+      <button class="btn-reset" onclick="resetAll()">Сбросить</button>
+    </div>
+
+    <div id="score-banner"></div>
+  </div>
+</div>
+
+<script>
+  function pickPart(btn) {
+    const card = btn.closest('.part-card');
+    card.querySelectorAll('.p-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+  }
+
+  function pickPill(opt) {
+    const pill = opt.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(o => {
+      o.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    opt.classList.add('selected');
+  }
+
+  function pickCatBtn(btn) {
+    const item = btn.closest('.cat-item');
+    item.querySelectorAll('.c-btn').forEach(b => {
+      b.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    btn.classList.add('selected');
+    item.querySelector('.hint-box').style.display = 'none';
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 21;
+
+    // 1. Body parts
+    document.querySelectorAll('.part-card').forEach(card => {
+      const ans = card.getAttribute('data-ans').toLowerCase();
+      const sel = card.querySelector('.p-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // 2. Story pills
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans').toLowerCase();
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      }
+    });
+
+    // 3. Cat cards
+    document.querySelectorAll('.cat-item').forEach(item => {
+      const ans = item.getAttribute('data-ans').toLowerCase();
+      const sel = item.querySelector('.c-btn.selected');
+      const hint = item.querySelector('.hint-box');
+      if (sel) {
+        if (sel.innerText.trim().toLowerCase() === ans) {
+          sel.classList.add('is-correct');
+          hint.style.display = 'none';
+          score++;
+        } else {
+          sel.classList.add('is-wrong');
+          hint.innerText = '🐱 Подсказка: ' + item.getAttribute('data-hint');
+          hint.style.display = 'block';
+        }
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    banner.style.display = 'block';
+    if (score === total) {
+      banner.style.background = '#dcfce7';
+      banner.style.color = '#166534';
+      banner.innerText = `Мур-р-р! Идеально: ${score} из ${total} правильных ответов! 🏆🐾`;
+    } else if (score >= 15) {
+      banner.style.background = '#fef9c3';
+      banner.style.color = '#854d0e';
+      banner.innerText = `Отличная работа: ${score} из ${total}! Посмотри подсказки котиков в красных карточках.`;
+    } else {
+      banner.style.background = '#fee2e2';
+      banner.style.color = '#991b1b';
+      banner.innerText = `Набрано ${score} из ${total}. Загляни в кошачью шпаргалку вверху и попробуй ещё раз!`;
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.p-btn, .pill-opt, .c-btn').forEach(el => {
+      el.classList.remove('selected', 'is-correct', 'is-wrong');
+    });
+    document.querySelectorAll('.hint-box').forEach(h => {
+      h.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
