@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Listening & Grammar: Present Simple vs Continuous</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;700;800;900&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at top, #1e3a8a 0%, #090d16 100%);
+    color: #f8fafc;
+    margin: 0; padding: 20px;
+    display: flex; justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .snowflakes {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; opacity: 0.35;
+    background-image:
+      radial-gradient(3px 3px at 30px 40px, #fff, rgba(0,0,0,0)),
+      radial-gradient(4px 4px at 110px 160px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 210px 90px, #fff, rgba(0,0,0,0)),
+      radial-gradient(3px 3px at 290px 230px, #fff, rgba(0,0,0,0));
+    background-size: 340px 340px;
+  }
+  .container {
+    position: relative; z-index: 1;
+    max-width: 840px; width: 100%;
+    background: #172554;
+    border: 3px solid #facc15;
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 30px rgba(250, 204, 21, 0.2);
+  }
+  .ny-header {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    border: 2.5px solid #fde047;
+    border-radius: 20px;
+    padding: 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .header-main { display: flex; align-items: center; gap: 16px; }
+  .santa-icon {
+    width: 68px; height: 68px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid #fef08a;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; flex-shrink: 0;
+  }
+  .ny-header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 28px; margin: 0 0 4px; color: #fef08a; letter-spacing: 0.8px;
+  }
+  .ny-header p { margin: 0; font-size: 14.5px; color: #fee2e2; font-weight: 700; }
+  .voice-select-bar {
+    background: #0f172a;
+    border: 1.5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-size: 14px; font-weight: 700; color: #bae6fd;
+  }
+  select#voiceSelect {
+    background: #1e293b; color: #fff; border: 1.5px solid #38bdf8;
+    border-radius: 9px; padding: 6px 10px; font-family: inherit; font-size: 13.5px;
+    max-width: 280px;
+  }
+  details.cheat {
+    background: #0f172a;
+    border: 2px solid #facc15;
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+  }
+  details.cheat summary { font-weight: 800; font-size: 15.5px; cursor: pointer; color: #fef08a; }
+  .cheat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px; margin-top: 10px; font-size: 13.5px;
+  }
+  .cheat-card {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 12px; padding: 10px 12px; line-height: 1.5;
+  }
+
+  .sec-box {
+    background: #0f172a;
+    border: 2px solid #1e40af;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 900; color: #fef08a;
+    margin: 0 0 14px;
+  }
+  .num-badge {
+    background: #dc2626; color: #fff;
+    border: 1.5px solid #fde047;
+    width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+
+  .audio-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: #1e293b; border: 1.5px solid #facc15;
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .btn-play {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #fef08a; border: 1.5px solid #fde047;
+    padding: 8px 16px; border-radius: 10px; font-family: inherit;
+    font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .btn-stop {
+    background: #475569; color: #fff; border: none;
+    padding: 8px 12px; border-radius: 10px; font-family: inherit;
+    font-weight: 700; font-size: 13.5px; cursor: pointer;
+  }
+  .speed-btn {
+    background: #0f172a; border: 1.5px solid #475569; color: #cbd5e1;
+    padding: 5px 10px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .speed-btn.active { background: #eab308; color: #0f172a; border-color: #eab308; }
+  .tr-btn {
+    margin-left: auto; background: #0f172a; border: 1.5px solid #64748b; color: #e2e8f0;
+    padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .tr-box {
+    display: none; background: #1e293b; border-left: 4px solid #facc15;
+    padding: 12px 14px; border-radius: 8px; margin-bottom: 14px;
+    font-size: 14.5px; line-height: 1.6; color: #e2e8f0;
+  }
+
+  .q-card {
+    background: #1e293b; border: 1.5px solid #334155;
+    border-radius: 14px; padding: 14px; margin-bottom: 10px;
+  }
+  .q-text { font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-btn {
+    background: #0f172a; border: 1.5px solid #475569; color: #e2e8f0;
+    padding: 7px 14px; border-radius: 10px; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .opt-btn.selected { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+  .story-p {
+    background: #1e293b; border: 1.5px solid #334155;
+    border-radius: 14px; padding: 16px; font-size: 16px; line-height: 2.2; font-weight: 700;
+  }
+  input.blank {
+    background: #0f172a; border: 2px solid #38bdf8; color: #fff;
+    border-radius: 8px; padding: 3px 10px; font-family: inherit;
+    font-size: 15px; font-weight: 800; width: 135px; text-align: center; outline: none;
+  }
+
+  .pill {
+    display: inline-flex; align-items: center;
+    background: #0f172a; border: 2px solid #facc15;
+    border-radius: 12px; padding: 2px 6px; margin: 0 4px;
+  }
+  .p-opt {
+    padding: 2px 9px; border-radius: 8px; cursor: pointer; font-weight: 800; color: #fef08a;
+  }
+  .p-opt.selected { background: #ca8a04; color: #0f172a; }
+
+  .correct { background: #15803d !important; border-color: #4ade80 !important; color: #fff !important; }
+  .wrong { background: #b91c1c !important; border-color: #f87171 !important; color: #fff !important; }
+
+  .controls { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .btn-check {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #fef08a; border: 2px solid #facc15;
+    padding: 14px 30px; border-radius: 14px; font-family: inherit;
+    font-size: 17px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+  }
+  .btn-reset {
+    background: #1e293b; color: #cbd5e1; border: 1.5px solid #475569;
+    padding: 14px 22px; border-radius: 14px; font-family: inherit;
+    font-size: 15.5px; font-weight: 800; cursor: pointer;
+  }
+  #result {
+    display: none; margin-top: 18px; padding: 16px;
+    border-radius: 14px; text-align: center; font-size: 18px; font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<div class="snowflakes"></div>
+<div class="container">
+  <div class="ny-header">
+    <div class="header-main">
+      <div class="santa-icon">🎅</div>
+      <div>
+        <h1>New Year Listening & Grammar Quest</h1>
+        <p>Аудирование про Новый год + Present Simple & Continuous (15 баллов)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="voice-select-bar">
+    <span>🎙️ Диктор озвучки:</span>
+    <select id="voiceSelect"><option value="">Автовыбор (English)</option></select>
+  </div>
+
+  <details class="cheat" open>
+    <summary>🎄 Памятка: Present Simple vs Present Continuous</summary>
+    <div class="cheat-grid">
+      <div class="cheat-card"><b>Present Simple (Обычно / Каждый год):</b><br><i>usually, always, every year</i> → V1 / V-s (<i>celebrate, brings</i>)</div>
+      <div class="cheat-card"><b>Present Continuous (Прямо сейчас):</b><br><i>now, right now, at the moment, Look!</i> → am/is/are + V-ing (<i>is snowing, are wrapping</i>)</div>
+    </div>
+  </details>
+
+  <!-- AUDIO 1 -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="num-badge">1</span> Listening 1: Santa's Busy Workshop (Послушай и выбери ответ)</h2>
+    <div class="audio-bar">
+      <button class="btn-play" onclick="speakText(1)">▶ Слушать (Аудио 1)</button>
+      <button class="btn-stop" onclick="stopSpeech()">⏹ Стоп</button>
+      <button class="speed-btn" onclick="setRate(1, 0.8, this)">0.8x</button>
+      <button class="speed-btn active" onclick="setRate(1, 0.95, this)">1.0x</button>
+      <button class="tr-btn" onclick="toggleTr('tr1')">📄 Текст</button>
+    </div>
+    <div class="tr-box" id="tr1">
+      "Ho-ho-ho! Welcome to the North Pole! Every year, my elves make millions of toys for children around the world. Usually, we finish all the work at eight o'clock in the evening. However, tonight is New Year's Eve, so nobody is sleeping! Look at the elves right now: they are wrapping bright boxes and loading my red sleigh. Rudolph the reindeer isn't resting today — he is eating magic carrots before our long flight!"
+    </div>
+
+    <div class="q-card" data-type="mc" data-ans="B">
+      <div class="q-text">1. What time do the elves usually finish their work?</div>
+      <div class="opts">
+        <button class="opt-btn" data-val="A" onclick="pickBtn(this)">At midnight</button>
+        <button class="opt-btn" data-val="B" onclick="pickBtn(this)">At 8:00 in the evening</button>
+        <button class="opt-btn" data-val="C" onclick="pickBtn(this)">At 6:00 in the morning</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="A">
+      <div class="q-text">2. What are the elves doing right now?</div>
+      <div class="opts">
+        <button class="opt-btn" data-val="A" onclick="pickBtn(this)">Wrapping boxes and loading the sleigh</button>
+        <button class="opt-btn" data-val="B" onclick="pickBtn(this)">Sleeping in their beds</button>
+        <button class="opt-btn" data-val="C" onclick="pickBtn(this)">Drinking hot chocolate</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="C">
+      <div class="q-text">3. What is Rudolph the reindeer doing today?</div>
+      <div class="opts">
+        <button class="opt-btn" data-val="A" onclick="pickBtn(this)">He is resting in the snow</button>
+        <button class="opt-btn" data-val="B" onclick="pickBtn(this)">He is flying over London</button>
+        <button class="opt-btn" data-val="C" onclick="pickBtn(this)">He is eating magic carrots</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="B">
+      <div class="q-text">4. Is anyone sleeping on New Year's Eve?</div>
+      <div class="opts">
+        <button class="opt-btn" data-val="A" onclick="pickBtn(this)">Yes, Santa is sleeping</button>
+        <button class="opt-btn" data-val="B" onclick="pickBtn(this)">No, nobody is sleeping</button>
+        <button class="opt-btn" data-val="C" onclick="pickBtn(this)">Yes, the elves are sleeping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO 2 -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="num-badge">2</span> Listening 2: New Year Party in London (Впиши услышанные слова)</h2>
+    <div class="audio-bar">
+      <button class="btn-play" onclick="speakText(2)">▶ Слушать (Аудио 2)</button>
+      <button class="btn-stop" onclick="stopSpeech()">⏹ Стоп</button>
+      <button class="speed-btn" onclick="setRate(2, 0.8, this)">0.8x</button>
+      <button class="speed-btn active" onclick="setRate(2, 0.95, this)">1.0x</button>
+      <button class="tr-btn" onclick="toggleTr('tr2')">📄 Текст</button>
+    </div>
+    <div class="tr-box" id="tr2">
+      "Hi, I'm Emma from London! Every winter, my family celebrates New Year at my grandparents' house. We always bake a big chocolate cake and play board games. Right now, it is snowing outside, and my brother is decorating the Christmas tree. Listen! Our neighbors are singing holiday songs in the yard!"
+    </div>
+
+    <div class="story-p">
+      1. Every winter, Emma's family <input class="blank" data-ans="celebrates" placeholder="..."> New Year at her grandparents' house.<br>
+      2. They always <input class="blank" data-ans="bake" placeholder="..."> a big chocolate cake and play board games.<br>
+      3. Right now, it is <input class="blank" data-ans="snowing" placeholder="..."> outside.<br>
+      4. Her brother is <input class="blank" data-ans="decorating" placeholder="..."> the Christmas tree.<br>
+      5. Listen! Their neighbors are <input class="blank" data-ans="singing" placeholder="..."> holiday songs in the yard!
+    </div>
+  </div>
+
+  <!-- TASK 3: GRAMMAR CHECK -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="num-badge">3</span> Grammar Check: Выбери верную форму по контексту аудио</h2>
+    <div class="story-p">
+      1. Santa's elves always
+      <span class="pill" data-ans="work">
+        <span class="p-opt" onclick="pickPill(this)">work</span> /
+        <span class="p-opt" onclick="pickPill(this)">are working</span>
+      </span> hard in December.<br>
+      2. Look! Santa
+      <span class="pill" data-ans="is checking">
+        <span class="p-opt" onclick="pickPill(this)">checks</span> /
+        <span class="p-opt" onclick="pickPill(this)">is checking</span>
+      </span> his list of good children right now.<br>
+      3. Emma
+      <span class="pill" data-ans="doesn't live">
+        <span class="p-opt" onclick="pickPill(this)">doesn't live</span> /
+        <span class="p-opt" onclick="pickPill(this)">isn't living</span>
+      </span> at the North Pole; she lives in London.<br>
+      4. At the moment, we
+      <span class="pill" data-ans="are waiting">
+        <span class="p-opt" onclick="pickPill(this)">wait</span> /
+        <span class="p-opt" onclick="pickPill(this)">are waiting</span>
+      </span> for midnight fireworks!<br>
+      5. <span class="pill" data-ans="Does">
+        <span class="p-opt" onclick="pickPill(this)">Does</span> /
+        <span class="p-opt" onclick="pickPill(this)">Is</span>
+      </span> Rudolph like carrots? — Yes, he does!<br>
+      6. Be quiet! Grandma
+      <span class="pill" data-ans="is making">
+        <span class="p-opt" onclick="pickPill(this)">makes</span> /
+        <span class="p-opt" onclick="pickPill(this)">is making</span>
+      </span> a New Year wish right now.
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-check" onclick="checkAll()">Проверить подарки 🎁</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<script>
+  const texts = {
+    1: "Ho-ho-ho! Welcome to the North Pole! Every year, my elves make millions of toys for children around the world. Usually, we finish all the work at eight o'clock in the evening. However, tonight is New Year's Eve, so nobody is sleeping! Look at the elves right now: they are wrapping bright boxes and loading my red sleigh. Rudolph the reindeer isn't resting today — he is eating magic carrots before our long flight!",
+    2: "Hi, I'm Emma from London! Every winter, my family celebrates New Year at my grandparents' house. We always bake a big chocolate cake and play board games. Right now, it is snowing outside, and my brother is decorating the Christmas tree. Listen! Our neighbors are singing holiday songs in the yard!"
+  };
+  const rates = { 1: 0.95, 2: 0.95 };
+  let voices = [];
+
+  function loadVoices() {
+    voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+    const sel = document.getElementById('voiceSelect');
+    if (voices.length > 0) {
+      sel.innerHTML = '<option value="">Автовыбор (English)</option>';
+      voices.forEach((v, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+    }
+  }
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+
+  function setRate(id, r, btn) {
+    rates[id] = r;
+    btn.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function stopSpeech() { window.speechSynthesis.cancel(); }
+  function speakText(id) {
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(texts[id]);
+    const idx = document.getElementById('voiceSelect').value;
+    if (idx !== "" && voices[idx]) {
+      u.voice = voices[idx];
+    } else {
+      u.lang = 'en-GB';
+    }
+    u.rate = rates[id];
+    window.speechSynthesis.speak(u);
+  }
+  function toggleTr(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+  function pickBtn(btn) {
+    btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+  function pickPill(el) {
+    el.parentElement.querySelectorAll('.p-opt').forEach(p => p.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+  function checkAll() {
+    let score = 0, total = 15;
+    document.querySelectorAll('.q-card').forEach(c => {
+      const ans = c.getAttribute('data-ans');
+      const sel = c.querySelector('.opt-btn.selected');
+      if (sel) {
+        if (sel.getAttribute('data-val') === ans) { sel.classList.add('correct'); score++; }
+        else sel.classList.add('wrong');
+      }
+    });
+    document.querySelectorAll('input.blank').forEach(inp => {
+      inp.classList.remove('correct', 'wrong');
+      if (inp.value.trim().toLowerCase() === inp.getAttribute('data-ans')) {
+        inp.classList.add('correct'); score++;
+      } else {
+        inp.classList.add('wrong');
+      }
+    });
+    document.querySelectorAll('.pill').forEach(p => {
+      const ans = p.getAttribute('data-ans');
+      const sel = p.querySelector('.p-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) { sel.classList.add('correct'); score++; }
+        else sel.classList.add('wrong');
+      }
+    });
+    const res = document.getElementById('result');
+    res.style.display = 'block';
+    res.style.background = score >= 12 ? 'rgba(22, 163, 74, 0.25)' : 'rgba(250, 204, 21, 0.2)';
+    res.style.border = score >= 12 ? '2px solid #4ade80' : '2px solid #facc15';
+    res.style.color = score >= 12 ? '#bbf7d0' : '#fef08a';
+    res.innerHTML = `🎅 С Новым годом! Результат: ${score} из ${total} баллов! 🎁`;
+  }
+  function resetAll() {
+    stopSpeech();
+    document.querySelectorAll('.opt-btn, .p-opt').forEach(el => el.classList.remove('selected', 'correct', 'wrong'));
+    document.querySelectorAll('input.blank').forEach(i => { i.value = ''; i.classList.remove('correct', 'wrong'); });
+    document.getElementById('result').style.display = 'none';
+  }
+</script>
+</body>
+</html>
