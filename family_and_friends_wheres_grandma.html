@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family and Friends: Where's Grandma? (Rooms & Grammar)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, #cffafe 0%, #fef9c3 100%);
+    margin: 0; padding: 20px;
+    display: flex; justify-content: center;
+    color: #1e293b;
+  }
+  .page {
+    max-width: 800px; width: 100%;
+    background: #ffffff;
+    border-radius: 28px;
+    border: 4px solid #06b6d4;
+    padding: 26px;
+    box-shadow: 0 18px 40px rgba(6, 182, 212, 0.2);
+  }
+  .top-banner {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    margin-bottom: 20px;
+    border: 3px solid #ffedd5;
+  }
+  .top-banner h1 {
+    font-family: 'Fredoka', sans-serif;
+    margin: 0 0 4px; font-size: 24px; letter-spacing: 0.4px;
+  }
+  .top-banner p { margin: 0; font-size: 15px; font-weight: 700; }
+  .stars-badge {
+    background: #fef08a; color: #854d0e;
+    font-family: 'Fredoka', sans-serif;
+    padding: 8px 16px; border-radius: 999px; font-size: 17px;
+  }
+
+  /* Textbook "Let's learn!" turquoise box */
+  .lets-learn {
+    background: #06b6d4;
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 3px solid #0891b2;
+  }
+  .ll-tag {
+    display: inline-block;
+    background: #0e7490;
+    color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    padding: 5px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 2px solid #cffafe;
+  }
+  .ll-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .ll-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  .red-g { color: #e11d48; font-weight: 900; }
+  .ru-sub { display: block; font-size: 12.5px; color: #64748b; font-weight: 700; margin-top: 4px; }
+
+  .rooms-bar {
+    background: #fefce8;
+    border: 2.5px dashed #eab308;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #713f12;
+  }
+  .rooms-list {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+  }
+  .room-chip {
+    background: #fff; border: 1.5px solid #fde047;
+    padding: 4px 10px; border-radius: 10px; font-size: 13.5px;
+  }
+
+  .sec-head {
+    display: flex; align-items: center; gap: 12px; margin: 22px 0 14px;
+  }
+  .sec-num {
+    background: #e11d48; color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; flex-shrink: 0;
+  }
+  .sec-head h2 { margin: 0; font-size: 19px; font-weight: 900; color: #0f172a; }
+
+  /* Task 1: Room Cards */
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .room-card {
+    background: #f0fdfa;
+    border: 2.5px solid #5eead4;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+  }
+  .scene-art {
+    background: #ffffff;
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .scene-emojis { font-size: 38px; line-height: 1.2; }
+  .scene-label {
+    display: inline-block;
+    background: #ccfbf1; color: #0f766e;
+    font-size: 12.5px; font-weight: 900;
+    padding: 2px 10px; border-radius: 999px; margin-top: 4px;
+  }
+  .q-ask { font-size: 16px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+  .q-ru { font-size: 13px; color: #64748b; font-weight: 700; margin-bottom: 10px; }
+  .btn-col { display: flex; flex-direction: column; gap: 6px; }
+  .choice-btn {
+    background: #fff; border: 2px solid #cbd5e1;
+    border-radius: 12px; padding: 7px 10px;
+    font-family: inherit; font-size: 14.5px; font-weight: 800; color: #1e293b; cursor: pointer;
+  }
+  .choice-btn.selected { background: #0891b2; border-color: #0e7490; color: #fff; }
+
+  /* Task 2: Inline Story Pills */
+  .dialogue-box {
+    background: #fff1f2;
+    border: 2.5px solid #fda4af;
+    border-radius: 20px;
+    padding: 18px;
+    font-size: 17px;
+    line-height: 2.3;
+    font-weight: 800;
+  }
+  .pill {
+    display: inline-flex; align-items: center;
+    background: #fff; border: 2px solid #f43f5e;
+    border-radius: 12px; padding: 2px 6px; margin: 0 3px;
+  }
+  .p-opt {
+    padding: 2px 9px; border-radius: 8px; cursor: pointer; font-weight: 900; color: #be123c;
+  }
+  .p-opt.selected { background: #e11d48; color: #fff; }
+
+  /* Task 3: Mini Dialogues */
+  .mini-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .mini-card {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .mini-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .mini-icon { font-size: 34px; }
+  .mini-q { font-size: 15.5px; font-weight: 900; }
+  .mini-ru { font-size: 13px; color: #475569; font-weight: 700; }
+  .mini-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+  .correct { background: #16a34a !important; border-color: #15803d !important; color: #fff !important; }
+  .wrong { background: #dc2626 !important; border-color: #b91c1c !important; color: #fff !important; }
+
+  .footer-bar { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+  .btn-check {
+    background: #06b6d4; color: #fff; border: none;
+    padding: 14px 30px; border-radius: 16px;
+    font-family: 'Fredoka', sans-serif; font-size: 19px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(6, 182, 212, 0.35);
+  }
+  .btn-reset {
+    background: #e2e8f0; color: #475569; border: none;
+    padding: 14px 22px; border-radius: 16px;
+    font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  #result-box {
+    display: none; margin-top: 18px; padding: 16px;
+    border-radius: 16px; text-align: center; font-size: 19px; font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-banner">
+    <div>
+      <h1>Family and Friends: Where's Grandma?</h1>
+      <p>Урок 2 • Грамматика: Где кто находится в доме? (16 звёзд)</p>
+    </div>
+    <div class="stars-badge">⭐ 16 Stars</div>
+  </div>
+
+  <!-- Let's learn! block mirroring the textbook -->
+  <div class="lets-learn">
+    <div class="ll-tag">Let's learn! (Запомни правило)</div>
+    <div class="ll-grid">
+      <div class="ll-card">
+        <span class="red-g">Where's</span> Grandma?<br>
+        <span class="red-g">She's</span> in the dining room.
+        <span class="ru-sub">Один человек → Where's / She's / He's</span>
+      </div>
+      <div class="ll-card">
+        <span class="red-g">Is she</span> in the kitchen?<br>
+        <span class="red-g">No, she isn't.</span>
+        <span class="ru-sub">Вопрос про одного → Is he / Is she...?</span>
+      </div>
+      <div class="ll-card">
+        <span class="red-g">Where are</span> Dad and Billy?<br>
+        <span class="red-g">They're</span> in the dining room too.
+        <span class="ru-sub">Много людей (they're = they are) → Where are</span>
+      </div>
+      <div class="ll-card">
+        <span class="red-g">Are they</span> in the living room?<br>
+        <span class="red-g">No, they aren't.</span>
+        <span class="ru-sub">Вопрос про двоих и больше → Are they...?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rooms-bar">
+    🏠 Словарь комнат (подсказка):
+    <div class="rooms-list">
+      <span class="room-chip">🍳 <b>kitchen</b> — кухня</span>
+      <span class="room-chip">🎂 <b>dining room</b> — столовая</span>
+      <span class="room-chip">🛋️ <b>living room</b> — гостиная</span>
+      <span class="room-chip">🛏️ <b>bedroom</b> — спальня</span>
+      <span class="room-chip">🛁 <b>bathroom</b> — ванная</span>
+      <span class="room-chip">🌳 <b>garden</b> — сад</span>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <h2>Посмотри на картинку и ответь на вопрос (Yes или No)!</h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="room-card" data-ans="No, she isn't.">
+      <div class="scene-art">
+        <div class="scene-emojis">👵🎂🎈</div>
+        <div class="scene-label">Dining room (Столовая)</div>
+      </div>
+      <div class="q-ask">Is Grandma in the kitchen?</div>
+      <div class="q-ru">Бабушка на кухне?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, she is.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, she isn't.</button>
+      </div>
+    </div>
+
+    <div class="room-card" data-ans="Yes, they are.">
+      <div class="scene-art">
+        <div class="scene-emojis">👨👦🍽️</div>
+        <div class="scene-label">Dining room (Столовая)</div>
+      </div>
+      <div class="q-ask">Are Dad and Billy in the dining room?</div>
+      <div class="q-ru">Папа и Билли в столовой?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, they are.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, they aren't.</button>
+      </div>
+    </div>
+
+    <div class="room-card" data-ans="No, they aren't.">
+      <div class="scene-art">
+        <div class="scene-emojis">👩👴🌷</div>
+        <div class="scene-label">Garden (Сад)</div>
+      </div>
+      <div class="q-ask">Are Mom and Grandpa in the living room?</div>
+      <div class="q-ru">Мама и дедушка в гостиной?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, they are.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, they aren't.</button>
+      </div>
+    </div>
+
+    <div class="room-card" data-ans="Yes, he is.">
+      <div class="scene-art">
+        <div class="scene-emojis">👦📺🛋️</div>
+        <div class="scene-label">Living room (Гостиная)</div>
+      </div>
+      <div class="q-ask">Is Tim in the living room?</div>
+      <div class="q-ru">Тим в гостиной?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, he is.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, he isn't.</button>
+      </div>
+    </div>
+
+    <div class="room-card" data-ans="No, she isn't.">
+      <div class="scene-art">
+        <div class="scene-emojis">👧😴🛏️</div>
+        <div class="scene-label">Bedroom (Спальня)</div>
+      </div>
+      <div class="q-ask">Is Rosy in the bathroom?</div>
+      <div class="q-ru">Рози в ванной?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, she is.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, she isn't.</button>
+      </div>
+    </div>
+
+    <div class="room-card" data-ans="Yes, they are.">
+      <div class="scene-art">
+        <div class="scene-emojis">🐱🐶🍳</div>
+        <div class="scene-label">Kitchen (Кухня)</div>
+      </div>
+      <div class="q-ask">Are the cat and the dog in the kitchen?</div>
+      <div class="q-ru">Кот и собака на кухне?</div>
+      <div class="btn-col">
+        <button class="choice-btn" onclick="pickChoice(this)">Yes, they are.</button>
+        <button class="choice-btn" onclick="pickChoice(this)">No, they aren't.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <h2>Выбери правильное слово в диалоге (один человек или много)!</h2>
+  </div>
+
+  <div class="dialogue-box">
+    1. <b>Rosy:</b>
+    <span class="pill" data-ans="Where's">
+      <span class="p-opt" onclick="pickPill(this)">Where's</span> /
+      <span class="p-opt" onclick="pickPill(this)">Where are</span>
+    </span> Grandma? (Где бабушка? — она одна)<br>
+
+    2. <b>Mom:</b>
+    <span class="pill" data-ans="She's">
+      <span class="p-opt" onclick="pickPill(this)">She's</span> /
+      <span class="p-opt" onclick="pickPill(this)">They're</span>
+    </span> in the dining room with a big cake! (Она в столовой)<br>
+
+    3. <b>Rosy:</b>
+    <span class="pill" data-ans="Where are">
+      <span class="p-opt" onclick="pickPill(this)">Where's</span> /
+      <span class="p-opt" onclick="pickPill(this)">Where are</span>
+    </span> Dad and Billy? (Где папа и Билли? — их двое)<br>
+
+    4. <b>Mom:</b>
+    <span class="pill" data-ans="They're">
+      <span class="p-opt" onclick="pickPill(this)">He's</span> /
+      <span class="p-opt" onclick="pickPill(this)">They're</span>
+    </span> in the dining room too! (Они тоже в столовой)<br>
+
+    5. <b>Tim:</b>
+    <span class="pill" data-ans="Is">
+      <span class="p-opt" onclick="pickPill(this)">Is</span> /
+      <span class="p-opt" onclick="pickPill(this)">Are</span>
+    </span> Grandpa in the kitchen? (Дедушка на кухне? — он один)<br>
+
+    6. <b>Mom:</b> No,
+    <span class="pill" data-ans="he isn't">
+      <span class="p-opt" onclick="pickPill(this)">he isn't</span> /
+      <span class="p-opt" onclick="pickPill(this)">they aren't</span>
+    </span>. He is in the garden! (Нет, он в саду)
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <h2>Подбери правильный вопрос к картинке!</h2>
+  </div>
+
+  <div class="mini-grid">
+    <div class="mini-card" data-ans="Where's Billy?">
+      <div class="mini-top">
+        <div class="mini-icon">👦🛁</div>
+        <div>
+          <div class="mini-q">Ответ: He's in the bathroom.</div>
+          <div class="mini-ru">Какой вопрос задали про Билли?</div>
+        </div>
+      </div>
+      <div class="mini-opts">
+        <button class="choice-btn" onclick="pickChoice(this)">Where's Billy?</button>
+        <button class="choice-btn" onclick="pickChoice(this)">Where are Billy?</button>
+      </div>
+    </div>
+
+    <div class="mini-card" data-ans="Are they in the bedroom?">
+      <div class="mini-top">
+        <div class="mini-icon">👧👦🛏️</div>
+        <div>
+          <div class="mini-q">Ответ: Yes, they are.</div>
+          <div class="mini-ru">Спроси: «Они в спальне?»</div>
+        </div>
+      </div>
+      <div class="mini-opts">
+        <button class="choice-btn" onclick="pickChoice(this)">Is she in the bedroom?</button>
+        <button class="choice-btn" onclick="pickChoice(this)">Are they in the bedroom?</button>
+      </div>
+    </div>
+
+    <div class="mini-card" data-ans="Is she in the kitchen?">
+      <div class="mini-top">
+        <div class="mini-icon">👩🍳</div>
+        <div>
+          <div class="mini-q">Ответ: Yes, she is.</div>
+          <div class="mini-ru">Спроси: «Она на кухне?»</div>
+        </div>
+      </div>
+      <div class="mini-opts">
+        <button class="choice-btn" onclick="pickChoice(this)">Is she in the kitchen?</button>
+        <button class="choice-btn" onclick="pickChoice(this)">Are they in the kitchen?</button>
+      </div>
+    </div>
+
+    <div class="mini-card" data-ans="Where are Rosy and Tim?">
+      <div class="mini-top">
+        <div class="mini-icon">👧👦🌳</div>
+        <div>
+          <div class="mini-q">Ответ: They're in the garden.</div>
+          <div class="mini-ru">Спроси: «Где Рози и Тим?»</div>
+        </div>
+      </div>
+      <div class="mini-opts">
+        <button class="choice-btn" onclick="pickChoice(this)">Where's Rosy and Tim?</button>
+        <button class="choice-btn" onclick="pickChoice(this)">Where are Rosy and Tim?</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <button class="btn-check" onclick="checkAll()">Проверить звёзды ⭐</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+  <div id="result-box"></div>
+</div>
+
+<script>
+  function pickChoice(btn) {
+    btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+  function pickPill(el) {
+    el.parentElement.querySelectorAll('.p-opt').forEach(p => p.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+  function checkAll() {
+    let score = 0, total = 16;
+    document.querySelectorAll('.room-card, .mini-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const sel = card.querySelector('.choice-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) { sel.classList.add('correct'); score++; }
+        else sel.classList.add('wrong');
+      }
+    });
+    document.querySelectorAll('.pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.p-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) { sel.classList.add('correct'); score++; }
+        else sel.classList.add('wrong');
+      }
+    });
+    const res = document.getElementById('result-box');
+    res.style.display = 'block';
+    res.style.background = score >= 13 ? '#dcfce7' : '#fef9c3';
+    res.style.color = score >= 13 ? '#166534' : '#854d0e';
+    res.innerHTML = `🎉 Молодец! Ты заработал ${score} из ${total} звёзд! ⭐`;
+  }
+  function resetAll() {
+    document.querySelectorAll('.choice-btn, .p-opt').forEach(el => el.classList.remove('selected', 'correct', 'wrong'));
+    document.getElementById('result-box').style.display = 'none';
+  }
+</script>
+</body>
+</html>

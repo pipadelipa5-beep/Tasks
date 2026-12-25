@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genshin Impact: Directions & Map Listening</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #172554 0%, #090d16 100%);
+    color: #f8fafc;
+    margin: 0; padding: 20px;
+    display: flex; justify-content: center;
+  }
+  .container {
+    max-width: 860px; width: 100%;
+    background: #0f172a;
+    border: 2px solid #eab308;
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 25px rgba(234, 179, 8, 0.15);
+  }
+  .header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1.5px solid #ca8a04;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+  .primo-badge {
+    width: 68px; height: 68px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    border: 2px solid #fef08a;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; flex-shrink: 0;
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    margin: 0 0 6px; font-size: 21px; color: #fef08a; letter-spacing: 0.5px;
+  }
+  .header p { margin: 0; font-size: 14px; color: #cbd5e1; }
+  details.cheat {
+    background: #1e293b;
+    border: 1.5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  details.cheat summary { font-weight: 700; cursor: pointer; color: #7dd3fc; }
+  .cheat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px; margin-top: 10px; font-size: 13.5px;
+  }
+  .cheat-item { background: #0f172a; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; }
+  .map-card {
+    background: #1e293b;
+    border: 2px solid #ca8a04;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .map-caption {
+    font-family: 'Cinzel', serif;
+    color: #fde047; font-size: 15px; font-weight: 700; margin-bottom: 10px;
+  }
+  svg.teyvat-map {
+    width: 100%; max-width: 760px; height: auto;
+    border-radius: 14px; border: 2px solid #475569; background: #14532d;
+  }
+  .sec-box {
+    background: #1e293b;
+    border: 1.5px solid #334155;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .sec-title {
+    font-size: 17px; font-weight: 800; margin: 0 0 14px;
+    display: flex; align-items: center; gap: 10px; color: #fef08a;
+  }
+  .badge {
+    background: #eab308; color: #0f172a;
+    padding: 3px 10px; border-radius: 8px; font-size: 13px; font-weight: 900;
+  }
+  .audio-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: #0f172a; border: 1.5px solid #ca8a04;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .btn-play {
+    background: linear-gradient(135deg, #eab308, #ca8a04); color: #0f172a;
+    border: none; padding: 8px 16px; border-radius: 9px; font-weight: 800; cursor: pointer;
+  }
+  .btn-stop {
+    background: #475569; color: #fff; border: none;
+    padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
+  }
+  .speed-btn {
+    background: #1e293b; border: 1px solid #64748b; color: #cbd5e1;
+    padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .speed-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+  .tr-btn {
+    margin-left: auto; background: #1e293b; border: 1px solid #94a3b8; color: #e2e8f0;
+    padding: 5px 11px; border-radius: 7px; font-size: 12px; cursor: pointer;
+  }
+  .tr-box {
+    display: none; background: #0f172a; border-left: 3px solid #eab308;
+    padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; line-height: 1.6; color: #e2e8f0;
+  }
+  .q-card {
+    background: #0f172a; border: 1px solid #334155;
+    border-radius: 12px; padding: 14px; margin-bottom: 10px;
+  }
+  .q-text { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    background: #1e293b; border: 1.5px solid #475569; color: #f8fafc;
+    padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  .opt.selected { background: #0284c7; border-color: #38bdf8; }
+  select.inline-sel {
+    background: #1e293b; border: 1.5px solid #eab308; color: #fef08a;
+    padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; margin: 0 4px;
+  }
+  .correct { background: #15803d !important; border-color: #4ade80 !important; color: #fff !important; }
+  .wrong { background: #b91c1c !important; border-color: #f87171 !important; color: #fff !important; }
+  .controls { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+  .btn-check {
+    background: linear-gradient(135deg, #eab308, #d97706); color: #0f172a;
+    border: none; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .btn-reset {
+    background: #334155; color: #e2e8f0; border: none;
+    padding: 14px 20px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #result {
+    display: none; margin-top: 18px; padding: 16px; border-radius: 12px;
+    text-align: center; font-size: 17px; font-weight: 800;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="primo-badge">✦</div>
+    <div>
+      <h1>Genshin Impact: Teyvat Map & Directions</h1>
+      <p>Интерактивная карта Мондштадта • Аудирование + Направления (11 баллов)</p>
+    </div>
+  </div>
+
+  <details class="cheat" open>
+    <summary>🧭 Памятка Паймон: Направления и предлоги (Directions)</summary>
+    <div class="cheat-grid">
+      <div class="cheat-card"><b>Go straight on</b> — иди прямо</div>
+      <div class="cheat-card"><b>Turn left / right</b> — поверни налево / направо</div>
+      <div class="cheat-card"><b>At the roundabout</b> — на круговом движении</div>
+      <div class="cheat-card"><b>Go past ...</b> — пройди мимо ...</div>
+      <div class="cheat-card"><b>Go across the bridge</b> — перейди через мост</div>
+      <div class="cheat-card"><b>Opposite / Beside</b> — напротив / рядом с</div>
+    </div>
+  </details>
+
+  <!-- INTERACTIVE SVG MAP -->
+  <div class="map-card">
+    <div class="map-caption">🗺️ MONDSTADT QUEST MAP (Start at the Teleport Waypoint ★)</div>
+    <svg class="teyvat-map" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grass background -->
+      <rect width="760" height="400" fill="#1b4332"/>
+      <!-- River -->
+      <path d="M 480 0 L 480 400" stroke="#0284c7" stroke-width="34"/>
+      <path d="M 480 0 L 480 400" stroke="#38bdf8" stroke-width="26" stroke-dasharray="12,8" opacity="0.5"/>
+      <text x="480" y="35" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(90 480,35)">CIDER RIVER</text>
+
+      <!-- Main Horizontal Road -->
+      <rect x="40" y="185" width="680" height="30" fill="#475569"/>
+      <line x1="40" y1="200" x2="720" y2="200" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,10"/>
+
+      <!-- Vertical Road Left -->
+      <rect x="195" y="40" width="28" height="320" fill="#475569"/>
+      <line x1="209" y1="40" x2="209" y2="360" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,10"/>
+
+      <!-- Roundabout at (350, 200) -->
+      <circle cx="350" cy="200" r="34" fill="#475569"/>
+      <circle cx="350" cy="200" r="15" fill="#22c55e" stroke="#fef08a" stroke-width="2"/>
+      <rect x="337" y="40" width="26" height="130" fill="#475569"/>
+      <rect x="337" y="230" width="26" height="130" fill="#475569"/>
+
+      <!-- Bridge over river -->
+      <rect x="455" y="180" width="50" height="40" fill="#b45309" stroke="#fde047" stroke-width="2"/>
+      <text x="480" y="172" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">BRIDGE</text>
+
+      <!-- Vertical Road Right (after bridge) -->
+      <rect x="595" y="50" width="26" height="300" fill="#475569"/>
+
+      <!-- START: Teleport Waypoint -->
+      <rect x="30" y="130" width="120" height="44" rx="8" fill="#0ea5e9" stroke="#fff" stroke-width="2"/>
+      <text x="90" y="150" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">★ START</text>
+      <text x="90" y="165" fill="#e0f2fe" font-size="11" text-anchor="middle">Teleport Waypoint</text>
+
+      <!-- Good Hunter Cafe -->
+      <rect x="55" y="230" width="125" height="48" rx="8" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+      <text x="117" y="252" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">🍗 Good Hunter</text>
+      <text x="117" y="268" fill="#fef3c7" font-size="11" text-anchor="middle">Cafe</text>
+
+      <!-- Adventurers Guild -->
+      <rect x="235" y="65" width="90" height="52" rx="8" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+      <text x="280" y="88" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">⚔️ Adventurers'</text>
+      <text x="280" y="104" fill="#dcfce7" font-size="11" text-anchor="middle">Guild</text>
+
+      <!-- POINT X (Top above roundabout) -->
+      <rect x="375" y="55" width="85" height="52" rx="10" fill="#7c3aed" stroke="#facc15" stroke-width="2.5"/>
+      <text x="417" y="80" fill="#fef08a" font-size="15" font-weight="bold" text-anchor="middle">POINT X</text>
+      <text x="417" y="96" fill="#e9d5ff" font-size="11" text-anchor="middle">Chest #1</text>
+
+      <!-- POINT Y (Bottom below roundabout) -->
+      <rect x="235" y="285" width="90" height="52" rx="10" fill="#7c3aed" stroke="#facc15" stroke-width="2.5"/>
+      <text x="280" y="310" fill="#fef08a" font-size="15" font-weight="bold" text-anchor="middle">POINT Y</text>
+      <text x="280" y="326" fill="#e9d5ff" font-size="11" text-anchor="middle">Chest #2</text>
+
+      <!-- Cat's Tail Tavern -->
+      <rect x="520" y="115" width="65" height="56" rx="8" fill="#be185d" stroke="#fbcfe8" stroke-width="1.5"/>
+      <text x="552" y="140" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">🐱 Cat's</text>
+      <text x="552" y="155" fill="#fce7f3" font-size="11" text-anchor="middle">Tail</text>
+
+      <!-- POINT Z (Far right) -->
+      <rect x="635" y="245" width="95" height="56" rx="10" fill="#7c3aed" stroke="#facc15" stroke-width="2.5"/>
+      <text x="682" y="270" fill="#fef08a" font-size="15" font-weight="bold" text-anchor="middle">POINT Z</text>
+      <text x="682" y="286" fill="#e9d5ff" font-size="11" text-anchor="middle">Chest #3</text>
+
+      <!-- Knights Library -->
+      <rect x="635" y="95" width="95" height="52" rx="8" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="682" y="118" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">📚 Knights</text>
+      <text x="682" y="134" fill="#dbeafe" font-size="11" text-anchor="middle">Library</text>
+    </svg>
+  </div>
+
+  <!-- TASK 1: MAP LISTENING -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="badge">01</span> Listening 1: Amber's Treasure Hunt (Следи по карте и найди точки X, Y, Z)</h2>
+    <div class="audio-bar">
+      <button class="btn-play" onclick="speakText(1)">▶ Слушать (Аудио 1)</button>
+      <button class="btn-stop" onclick="stopSpeech()">⏹ Стоп</button>
+      <button class="speed-btn" onclick="setRate(1, 0.8, this)">0.8x</button>
+      <button class="speed-btn active" onclick="setRate(1, 0.95, this)">1.0x</button>
+      <button class="tr-btn" onclick="toggleTr('tr1')">📄 Текст</button>
+    </div>
+    <div class="tr-box" id="tr1">
+      "Traveler, listen carefully! Start at the Teleport Waypoint. First, go straight on to the roundabout and turn left. Go past the Adventurers' Guild, and you will see Chest number one on your right! Second, go back to the roundabout and go straight across it to the south. Chest number two is on your right, opposite the road! Finally, from the roundabout, go east across the bridge over Cider River. Go past Cat's Tail Tavern, turn right at the next road, and Chest number three is on your left!"
+    </div>
+
+    <div class="q-card" data-type="mc" data-ans="X">
+      <div class="q-text">1. Where is Chest number one (past the Adventurers' Guild)?</div>
+      <div class="opts">
+        <button class="opt" data-val="X" onclick="pickOpt(this)">Point X</button>
+        <button class="opt" data-val="Y" onclick="pickOpt(this)">Point Y</button>
+        <button class="opt" data-val="Z" onclick="pickOpt(this)">Point Z</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="Y">
+      <div class="q-text">2. Where is Chest number two (south of the roundabout)?</div>
+      <div class="opts">
+        <button class="opt" data-val="X" onclick="pickOpt(this)">Point X</button>
+        <button class="opt" data-val="Y" onclick="pickOpt(this)">Point Y</button>
+        <button class="opt" data-val="Z" onclick="pickOpt(this)">Point Z</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="Z">
+      <div class="q-text">3. Where is Chest number three (across the bridge, past Cat's Tail)?</div>
+      <div class="opts">
+        <button class="opt" data-val="X" onclick="pickOpt(this)">Point X</button>
+        <button class="opt" data-val="Y" onclick="pickOpt(this)">Point Y</button>
+        <button class="opt" data-val="Z" onclick="pickOpt(this)">Point Z</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2: AUDIO 2 -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="badge">02</span> Listening 2: Venti's Shortcuts (Выбери услышанное слово)</h2>
+    <div class="audio-bar">
+      <button class="btn-play" onclick="speakText(2)">▶ Слушать (Аудио 2)</button>
+      <button class="btn-stop" onclick="stopSpeech()">⏹ Стоп</button>
+      <button class="speed-btn" onclick="setRate(2, 0.8, this)">0.8x</button>
+      <button class="speed-btn active" onclick="setRate(2, 0.95, this)">1.0x</button>
+      <button class="tr-btn" onclick="toggleTr('tr2')">📄 Текст</button>
+    </div>
+    <div class="tr-box" id="tr2">
+      "In Mondstadt, Good Hunter Cafe is opposite the Teleport Waypoint. If you want to visit the Knights Library, walk across the bridge, go straight on, and turn left! The library is beside the river path, and there is a big statue in front of the door."
+    </div>
+
+    <div class="q-card" data-type="sel" data-ans="opposite">
+      <div class="q-text">
+        1. Good Hunter Cafe is <select class="inline-sel"><option value="">---</option><option value="opposite">opposite</option><option value="through">through</option><option value="between">between</option></select> the Teleport Waypoint.
+      </div>
+    </div>
+    <div class="q-card" data-type="sel" data-ans="across">
+      <div class="q-text">
+        2. Walk <select class="inline-sel"><option value="">---</option><option value="along">along</option><option value="across">across</option><option value="under">under</option></select> the bridge, go straight on, and turn left!
+      </div>
+    </div>
+    <div class="q-card" data-type="sel" data-ans="in front of">
+      <div class="q-text">
+        3. There is a big statue <select class="inline-sel"><option value="">---</option><option value="behind">behind</option><option value="in front of">in front of</option><option value="outside">outside</option></select> the door.
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 3: QUICK PRACTICE -->
+  <div class="sec-box">
+    <h2 class="sec-title"><span class="badge">03</span> Quest Check: Закрепление фраз</h2>
+    <div class="q-card" data-type="mc" data-ans="B">
+      <div class="q-text">1. Как сказать по-английски «Поверни направо на круговом движении»?</div>
+      <div class="opts">
+        <button class="opt" data-val="A" onclick="pickOpt(this)">Turn left in the roundabout</button>
+        <button class="opt" data-val="B" onclick="pickOpt(this)">Turn right at the roundabout</button>
+        <button class="opt" data-val="C" onclick="pickOpt(this)">Go past the roundabout</button>
+      </div>
+    </div>
+    <div class="q-card" data-type="mc" data-ans="A">
+      <div class="q-text">2. Как сказать «Пройди мимо таверны»?</div>
+      <div class="opts">
+        <button class="opt" data-val="A" onclick="pickOpt(this)">Go past the tavern</button>
+        <button class="opt" data-val="B" onclick="pickOpt(this)">Go through the tavern</button>
+        <button class="opt" data-val="C" onclick="pickOpt(this)">Go across the tavern</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-check" onclick="checkAll()">Завершить квест ✦</button>
+    <button class="btn-reset" onclick="resetAll()">Сбросить 🔄</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<script>
+  const texts = {
+    1: "Traveler, listen carefully! Start at the Teleport Waypoint. First, go straight on to the roundabout and turn left. Go past the Adventurers' Guild, and you will see Chest number one on your right! Second, go back to the roundabout and go straight across it to the south. Chest number two is on your right, opposite the road! Finally, from the roundabout, go east across the bridge over Cider River. Go past Cat's Tail Tavern, turn right at the next road, and Chest number three is on your left!",
+    2: "In Mondstadt, Good Hunter Cafe is opposite the Teleport Waypoint. If you want to visit the Knights Library, walk across the bridge, go straight on, and turn left! The library is beside the river path, and there is a big statue in front of the door."
+  };
+  const rates = { 1: 0.95, 2: 0.95 };
+
+  function setRate(id, r, btn) {
+    rates[id] = r;
+    btn.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function stopSpeech() { window.speechSynthesis.cancel(); }
+  function speakText(id) {
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(texts[id]);
+    u.lang = 'en-GB';
+    u.rate = rates[id];
+    window.speechSynthesis.speak(u);
+  }
+  function toggleTr(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+  function pickOpt(btn) {
+    btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+  function checkAll() {
+    let score = 0, total = 8;
+    document.querySelectorAll('.q-card[data-type="mc"]').forEach(c => {
+      const ans = c.getAttribute('data-ans');
+      const sel = c.querySelector('.opt.selected');
+      if (sel) {
+        if (sel.getAttribute('data-val') === ans) { sel.classList.add('correct'); score++; }
+        else sel.classList.add('wrong');
+      }
+    });
+    document.querySelectorAll('select.inline-sel').forEach(s => {
+      const ans = s.closest('.q-card').getAttribute('data-ans');
+      s.classList.remove('correct', 'wrong');
+      if (s.value === ans) { s.classList.add('correct'); score++; }
+      else s.classList.add('wrong');
+    });
+    const res = document.getElementById('result');
+    res.style.display = 'block';
+    res.style.background = score >= 6 ? 'rgba(22, 163, 74, 0.25)' : 'rgba(234, 179, 8, 0.25)';
+    res.style.color = score >= 6 ? '#86efac' : '#fef08a';
+    res.innerHTML = `✦ Награда получена! Результат: ${score} из ${total} баллов!`;
+  }
+  function resetAll() {
+    stopSpeech();
+    document.querySelectorAll('.opt').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    document.querySelectorAll('select.inline-sel').forEach(s => { s.value = ''; s.classList.remove('correct', 'wrong'); });
+    document.getElementById('result').style.display = 'none';
+  }
+</script>
+</body>
+</html>
