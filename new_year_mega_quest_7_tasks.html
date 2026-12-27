@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Mega Quest | 7 Interactive Tasks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+  :root {
+    --bg-deep: #0b192c;
+    --bg-card: #132743;
+    --card-light: #1b365d;
+    --gold: #fbbf24;
+    --gold-light: #fde68a;
+    --red: #e11d48;
+    --green: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border-gold: rgba(251, 191, 36, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at top, #1e3a5f 0%, #091322 100%);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px 14px 50px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -30px;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 20px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .garland {
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 0 14px;
+    margin-bottom: 10px;
+  }
+
+  .bulb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    animation: glow 1.6s infinite alternate;
+  }
+
+  .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.4s; }
+  .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 12px #10b981; animation-delay: 0.8s; }
+  .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.2s; }
+
+  @keyframes glow {
+    0% { opacity: 0.45; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #991b1b 0%, #be123c 50%, #7f1d1d 100%);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(11, 25, 44, 0.75);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .hero p {
+    margin: 0 auto 16px;
+    max-width: 620px;
+    color: #fee2e2;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .student-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .student-bar input {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 8px 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+    width: 240px;
+  }
+
+  .student-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .vocab-section, .task-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-num {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0b192c;
+    font-weight: 900;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold-light);
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .vocab-card {
+    background: var(--card-light);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .vocab-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    background: #234575;
+  }
+
+  .vocab-emoji {
+    font-size: 32px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .vocab-en {
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffffff;
+    display: block;
+  }
+
+  .vocab-sound {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    background: rgba(251, 191, 36, 0.18);
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* Task 1: Riddles */
+  .riddle-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .riddle-item {
+    background: var(--card-light);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .riddle-text {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    background: #0f213a;
+    color: #f1f5f9;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--gold);
+  }
+
+  .opt-btn.selected {
+    background: #d97706;
+    border-color: var(--gold-light);
+    color: #0b192c;
+  }
+
+  /* Task 2: Letter to Santa */
+  .letter-box {
+    background: #fefce8;
+    color: #1e293b;
+    border-radius: 18px;
+    padding: 22px;
+    border: 3px dashed #dc2626;
+    font-size: 17px;
+    line-height: 2.1;
+    font-weight: 700;
+  }
+
+  .inline-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #dc2626;
+    border-radius: 10px;
+    padding: 2px 6px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .pill-opt {
+    padding: 1px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #991b1b;
+    font-weight: 800;
+    transition: 0.15s;
+    user-select: none;
+  }
+
+  .pill-opt:hover {
+    background: #fee2e2;
+  }
+
+  .pill-opt.selected {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .pill-sep {
+    color: #cbd5e1;
+    margin: 0 2px;
+  }
+
+  /* Task 3: Traditions */
+  .traditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .country-card {
+    background: var(--card-light);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .country-flag {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .country-desc {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  select.tradition-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 2px solid #475569;
+    background: #0f213a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Task 4 & 5: Inputs & Scrambled Words */
+  .wish-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .wish-item {
+    background: var(--card-light);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .wish-input {
+    background: #0f213a;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    width: 160px;
+    text-align: center;
+    outline: none;
+  }
+
+  .wish-input:focus {
+    border-color: var(--gold);
+  }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: rgba(15, 33, 58, 0.7);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px dashed var(--gold);
+  }
+
+  .bank-tag {
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--gold-light);
+    padding: 4px 11px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .anagram-badge {
+    background: #0f213a;
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+
+  /* Task 6: Odd One Out */
+  .odd-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .odd-row {
+    background: var(--card-light);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .odd-num {
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-right: 6px;
+  }
+
+  /* Task 7: True or False */
+  .tf-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .tf-item {
+    background: var(--card-light);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tf-statement {
+    font-size: 16px;
+    font-weight: 700;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tf-btn {
+    background: #0f213a;
+    color: #f1f5f9;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 7px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .tf-btn.selected {
+    background: #d97706;
+    border-color: var(--gold-light);
+    color: #0b192c;
+  }
+
+  /* Validation states */
+  .correct {
+    background-color: #16a34a !important;
+    border-color: #22c55e !important;
+    color: #ffffff !important;
+  }
+
+  .wrong {
+    background-color: #dc2626 !important;
+    border-color: #f87171 !important;
+    color: #ffffff !important;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 15px 32px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.4);
+    transition: transform 0.15s;
+  }
+
+  .btn-main:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-reset {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 2px solid #475569;
+    border-radius: 16px;
+    padding: 15px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .result-banner {
+    display: none;
+    margin-top: 24px;
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+  }
+
+  .result-banner h3 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--gold-light);
+  }
+
+  .result-banner p {
+    margin: 0;
+    font-size: 17px;
+    color: #ecfdf5;
+  }
+</style>
+</head>
+<body>
+
+<div class="snowflakes" id="snowContainer"></div>
+
+<div class="container">
+  <div class="garland">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-badge">🎄 Special Holiday Lesson • 7 Tasks 🎄</div>
+    <h1>New Year Mega Quest ✨</h1>
+    <p>Complete 7 festive challenges: solve winter riddles, fill in Santa's letter, explore world traditions, unscramble holiday words, spot the odd one out and check New Year facts!</p>
+    <div class="student-bar">
+      <input type="text" placeholder="Student's Name">
+    </div>
+  </div>
+
+  <!-- Vocabulary -->
+  <div class="vocab-section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">★</div>
+        <div>
+          <h2>New Year Vocabulary</h2>
+          <p class="section-sub">Click on any card to listen to the pronunciation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-grid">
+      <div class="vocab-card" onclick="speakWord('Christmas tree')">
+        <span class="vocab-emoji">🎄</span>
+        <span class="vocab-en">Christmas tree</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('fireworks')">
+        <span class="vocab-emoji">🎆</span>
+        <span class="vocab-en">fireworks</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('presents')">
+        <span class="vocab-emoji">🎁</span>
+        <span class="vocab-en">presents</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('sparkler')">
+        <span class="vocab-emoji">✨</span>
+        <span class="vocab-en">sparkler</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('midnight')">
+        <span class="vocab-emoji">🕛</span>
+        <span class="vocab-en">midnight</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('snowman')">
+        <span class="vocab-emoji">⛄</span>
+        <span class="vocab-en">snowman</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('sleigh')">
+        <span class="vocab-emoji">🛷</span>
+        <span class="vocab-en">sleigh</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+      <div class="vocab-card" onclick="speakWord('make a wish')">
+        <span class="vocab-emoji">🌠</span>
+        <span class="vocab-en">make a wish</span>
+        <span class="vocab-sound">🔊 Listen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 1 -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">1</div>
+        <div>
+          <h2>Winter Riddles</h2>
+          <p class="section-sub">Read the clue and choose the right answer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="riddle-list">
+      <div class="riddle-item" data-ans="fireworks">
+        <div class="riddle-text">1. They are bright, colourful and very noisy in the night sky at 12 o'clock!</div>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">snowballs</button>
+          <button class="opt-btn" onclick="pickOpt(this)">fireworks</button>
+          <button class="opt-btn" onclick="pickOpt(this)">mittens</button>
+        </div>
+      </div>
+
+      <div class="riddle-item" data-ans="snowman">
+        <div class="riddle-text">2. Children make him in the yard. He has a carrot nose and a warm scarf, but he doesn't like the sun!</div>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">reindeer</button>
+          <button class="opt-btn" onclick="pickOpt(this)">gingerbread man</button>
+          <button class="opt-btn" onclick="pickOpt(this)">snowman</button>
+        </div>
+      </div>
+
+      <div class="riddle-item" data-ans="midnight">
+        <div class="riddle-text">3. It is the exact time when the old year ends and the New Year begins.</div>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">midnight</button>
+          <button class="opt-btn" onclick="pickOpt(this)">morning</button>
+          <button class="opt-btn" onclick="pickOpt(this)">afternoon</button>
+        </div>
+      </div>
+
+      <div class="riddle-item" data-ans="presents">
+        <div class="riddle-text">4. They sit in bright boxes with ribbons under the green tree. Everyone loves opening them!</div>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">candles</button>
+          <button class="opt-btn" onclick="pickOpt(this)">presents</button>
+          <button class="opt-btn" onclick="pickOpt(this)">icicles</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 2 -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">2</div>
+        <div>
+          <h2>A Letter to Santa</h2>
+          <p class="section-sub">Tap the correct word in each box</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-box">
+      Dear Santa,<br>
+      Hello from a snowy winter evening! Today is December 31st, and our family is ready for the holiday. We have a tall 
+      <span class="inline-pill" data-ans="Christmas tree">
+        <span class="pill-opt" onclick="pickPill(this)">Christmas tree</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">palm tree</span>
+      </span> in the living room with shiny balls and lights. Outside, it is 
+      <span class="inline-pill" data-ans="snowing">
+        <span class="pill-opt" onclick="pickPill(this)">sunny</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">snowing</span>
+      </span>, and everything looks like a fairy tale! Tonight we are going to eat tangerines and 
+      <span class="inline-pill" data-ans="watch">
+        <span class="pill-opt" onclick="pickPill(this)">watch</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">swim</span>
+      </span> holiday movies. At 12 o'clock, I want to light a 
+      <span class="inline-pill" data-ans="sparkler">
+        <span class="pill-opt" onclick="pickPill(this)">snowman</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">sparkler</span>
+      </span> and 
+      <span class="inline-pill" data-ans="make a wish">
+        <span class="pill-opt" onclick="pickPill(this)">make a wish</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">do homework</span>
+      </span>! Thank you for bringing 
+      <span class="inline-pill" data-ans="presents">
+        <span class="pill-opt" onclick="pickPill(this)">presents</span>
+        <span class="pill-sep">/</span>
+        <span class="pill-opt" onclick="pickPill(this)">umbrellas</span>
+      </span> in your magic sleigh.<br>
+      Happy New Year! ✨
+    </div>
+  </div>
+
+  <!-- Task 3 -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">3</div>
+        <div>
+          <h2>New Year Around the World</h2>
+          <p class="section-sub">Match each New Year tradition to the right country</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="traditions-grid">
+      <div class="country-card" data-ans="Spain">
+        <div>
+          <div class="country-flag">🍇 🕛</div>
+          <div class="country-desc">
+            People eat <strong>12 green grapes</strong> at midnight — one grape for each chime of the clock for good luck!
+          </div>
+        </div>
+        <select class="tradition-select">
+          <option value="">-- Choose a country --</option>
+          <option value="Spain">Spain</option>
+          <option value="Japan">Japan</option>
+          <option value="Italy">Italy</option>
+        </select>
+      </div>
+
+      <div class="country-card" data-ans="Japan">
+        <div>
+          <div class="country-flag">🔔 🏯</div>
+          <div class="country-desc">
+            Temples ring their big bells <strong>108 times</strong> to welcome the New Year with a clean heart.
+          </div>
+        </div>
+        <select class="tradition-select">
+          <option value="">-- Choose a country --</option>
+          <option value="Brazil">Brazil</option>
+          <option value="Japan">Japan</option>
+          <option value="Great Britain">Great Britain</option>
+        </select>
+      </div>
+
+      <div class="country-card" data-ans="Great Britain">
+        <div>
+          <div class="country-flag">🚪 🎁</div>
+          <div class="country-desc">
+            In the <strong>"First Footing"</strong> tradition, the first guest to enter the house brings coal, bread and salt for luck.
+          </div>
+        </div>
+        <select class="tradition-select">
+          <option value="">-- Choose a country --</option>
+          <option value="Spain">Spain</option>
+          <option value="Great Britain">Great Britain</option>
+          <option value="Australia">Australia</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 4 -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">4</div>
+        <div>
+          <h2>Holiday Wishes</h2>
+          <p class="section-sub">Complete the New Year wishes using the words from the box</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="word-bank">
+      <span class="bank-tag">dreams</span>
+      <span class="bank-tag">year</span>
+      <span class="bank-tag">magic</span>
+      <span class="bank-tag">luck</span>
+    </div>
+
+    <div class="wish-list">
+      <div class="wish-item">
+        <span>1. Wishing you a Happy New <input type="text" class="wish-input text-check" data-ans="year" placeholder="...">!</span>
+      </div>
+      <div class="wish-item">
+        <span>2. May all your <input type="text" class="wish-input text-check" data-ans="dreams" placeholder="..."> come true!</span>
+      </div>
+      <div class="wish-item">
+        <span>3. Good <input type="text" class="wish-input text-check" data-ans="luck" placeholder="..."> and happiness in 2027!</span>
+      </div>
+      <div class="wish-item">
+        <span>4. Have a winter full of <input type="text" class="wish-input text-check" data-ans="magic" placeholder="..."> and joy!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 5: Scrambled Words -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">5</div>
+        <div>
+          <h2>Unscramble the Holiday Words</h2>
+          <p class="section-sub">Put the letters in the correct order to spell a winter word</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-list">
+      <div class="wish-item">
+        <span>1. ⛄ <span class="anagram-badge">N W O S M A N</span></span>
+        <input type="text" class="wish-input text-check" data-ans="snowman" placeholder="Type word...">
+      </div>
+      <div class="wish-item">
+        <span>2. 🛷 <span class="anagram-badge">G H I E L S</span></span>
+        <input type="text" class="wish-input text-check" data-ans="sleigh" placeholder="Type word...">
+      </div>
+      <div class="wish-item">
+        <span>3. 🧤 <span class="anagram-badge">T E M T I N S</span></span>
+        <input type="text" class="wish-input text-check" data-ans="mittens" placeholder="Type word...">
+      </div>
+      <div class="wish-item">
+        <span>4. 🦌 <span class="anagram-badge">E R D I E N E R</span></span>
+        <input type="text" class="wish-input text-check" data-ans="reindeer" placeholder="Type word...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 6: Odd One Out -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">6</div>
+        <div>
+          <h2>Odd One Out</h2>
+          <p class="section-sub">Find the word that does NOT belong to the winter/holiday group</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="odd-grid">
+      <div class="odd-row" data-ans="sunglasses">
+        <span class="odd-num">1.</span>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">scarf</button>
+          <button class="opt-btn" onclick="pickOpt(this)">mittens</button>
+          <button class="opt-btn" onclick="pickOpt(this)">sunglasses</button>
+          <button class="opt-btn" onclick="pickOpt(this)">coat</button>
+        </div>
+      </div>
+
+      <div class="odd-row" data-ans="watermelon">
+        <span class="odd-num">2.</span>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">tangerines</button>
+          <button class="opt-btn" onclick="pickOpt(this)">gingerbread</button>
+          <button class="opt-btn" onclick="pickOpt(this)">candy cane</button>
+          <button class="opt-btn" onclick="pickOpt(this)">watermelon</button>
+        </div>
+      </div>
+
+      <div class="odd-row" data-ans="July">
+        <span class="odd-num">3.</span>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">December</button>
+          <button class="opt-btn" onclick="pickOpt(this)">July</button>
+          <button class="opt-btn" onclick="pickOpt(this)">January</button>
+          <button class="opt-btn" onclick="pickOpt(this)">February</button>
+        </div>
+      </div>
+
+      <div class="odd-row" data-ans="dolphin">
+        <span class="odd-num">4.</span>
+        <div class="options-row">
+          <button class="opt-btn" onclick="pickOpt(this)">reindeer</button>
+          <button class="opt-btn" onclick="pickOpt(this)">polar bear</button>
+          <button class="opt-btn" onclick="pickOpt(this)">penguin</button>
+          <button class="opt-btn" onclick="pickOpt(this)">dolphin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 7: True or False -->
+  <div class="task-card">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num">7</div>
+        <div>
+          <h2>New Year Quiz: True or False?</h2>
+          <p class="section-sub">Decide if each holiday fact is True or False</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-list">
+      <div class="tf-item" data-ans="False">
+        <div class="tf-statement">1. In Australia, New Year's Day is in the middle of a cold snowy winter.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this)">True</button>
+          <button class="tf-btn" onclick="pickTF(this)">False</button>
+        </div>
+      </div>
+
+      <div class="tf-item" data-ans="True">
+        <div class="tf-statement">2. Santa's famous reindeer with a bright red nose is called Rudolph.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this)">True</button>
+          <button class="tf-btn" onclick="pickTF(this)">False</button>
+        </div>
+      </div>
+
+      <div class="tf-item" data-ans="False">
+        <div class="tf-statement">3. New Year's Eve is celebrated on the 1st of January.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this)">True</button>
+          <button class="tf-btn" onclick="pickTF(this)">False</button>
+        </div>
+      </div>
+
+      <div class="tf-item" data-ans="True">
+        <div class="tf-statement">4. People around the world often make New Year's resolutions — promises for the coming year.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this)">True</button>
+          <button class="tf-btn" onclick="pickTF(this)">False</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="actions">
+    <button class="btn-main" onclick="checkAll()">Check All 7 Tasks 🎄</button>
+    <button class="btn-reset" onclick="resetAll()">Reset 🔄</button>
+  </div>
+
+  <div class="result-banner" id="resultBanner">
+    <h3 id="resultTitle"></h3>
+    <p id="resultText"></p>
+  </div>
+</div>
+
+<script>
+  const snowContainer = document.getElementById('snowContainer');
+  const snowChars = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 28; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerText = snowChars[Math.floor(Math.random() * snowChars.length)];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (Math.random() * 14 + 12) + 'px';
+    flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+    flake.style.animationDelay = (Math.random() * 5) + 's';
+    snowContainer.appendChild(flake);
+  }
+
+  function speakWord(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function pickOpt(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function pickPill(el) {
+    const pill = el.parentElement;
+    pill.querySelectorAll('.pill-opt').forEach(p => p.classList.remove('selected', 'correct', 'wrong'));
+    el.classList.add('selected');
+  }
+
+  function pickTF(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkAll() {
+    let score = 0;
+    const total = 29; // 4 + 6 + 3 + 4 + 4 + 4 + 4
+
+    // Task 1 & Task 6 (.opt-btn)
+    document.querySelectorAll('.riddle-item, .odd-row').forEach(item => {
+      const ans = item.getAttribute('data-ans');
+      const sel = item.querySelector('.opt-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 2 (.inline-pill)
+    document.querySelectorAll('.inline-pill').forEach(pill => {
+      const ans = pill.getAttribute('data-ans');
+      const sel = pill.querySelector('.pill-opt.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 3 (.country-card)
+    document.querySelectorAll('.country-card').forEach(card => {
+      const ans = card.getAttribute('data-ans');
+      const select = card.querySelector('.tradition-select');
+      select.classList.remove('correct', 'wrong');
+      if (select.value !== '') {
+        if (select.value === ans) {
+          select.classList.add('correct');
+          score++;
+        } else {
+          select.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 4 & Task 5 (.text-check)
+    document.querySelectorAll('.text-check').forEach(inp => {
+      const ans = inp.getAttribute('data-ans').toLowerCase();
+      const val = inp.value.trim().toLowerCase();
+      inp.classList.remove('correct', 'wrong');
+      if (val !== '') {
+        if (val === ans) {
+          inp.classList.add('correct');
+          score++;
+        } else {
+          inp.classList.add('wrong');
+        }
+      }
+    });
+
+    // Task 7 (.tf-item)
+    document.querySelectorAll('.tf-item').forEach(item => {
+      const ans = item.getAttribute('data-ans');
+      const sel = item.querySelector('.tf-btn.selected');
+      if (sel) {
+        if (sel.innerText.trim() === ans) {
+          sel.classList.add('correct');
+          score++;
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+
+    const banner = document.getElementById('resultBanner');
+    const title = document.getElementById('resultTitle');
+    const text = document.getElementById('resultText');
+    banner.style.display = 'block';
+
+    if (score === total) {
+      title.innerText = `🎉 Happy New Year! ${score} / ${total}!`;
+      text.innerText = 'Unbelievable! You solved all 7 New Year tasks without a single mistake!';
+    } else if (score >= 20) {
+      title.innerText = `🎄 Awesome job! Score: ${score} / ${total}`;
+      text.innerText = 'Great result! Check the red boxes and fix any small mistakes.';
+    } else {
+      title.innerText = `⛄ Your score: ${score} / ${total}`;
+      text.innerText = 'Nice start! Review the vocabulary cards at the top and try again.';
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.opt-btn, .pill-opt, .tf-btn').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+    });
+    document.querySelectorAll('.tradition-select').forEach(sel => {
+      sel.value = '';
+      sel.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.text-check').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.getElementById('resultBanner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
